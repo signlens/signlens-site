@@ -1,0 +1,177 @@
+// For wallet teams: what the engine behind the extension gives a wallet, the
+// API to try it with, and why display rules alone do not replace it.
+import { html } from '../html.ts';
+import type { Page } from '../page.ts';
+import { load } from '../shown.ts';
+import { API, CONTACT_EMAIL, REPOSITORY } from '../site.ts';
+
+/** The transaction the examples ask about: an owner change, which a balance preview shows nothing of. */
+const EXAMPLE = 'token-account-handed-over';
+
+/** The request as a wallet would send it, for a shell. */
+export function curl(): string {
+    const { tx } = load(EXAMPLE);
+    return `curl ${API}/v2/explain \\
+  -H 'Content-Type: application/json' \\
+  -d '{"transaction": "${tx.base64}",
+       "own_keys": ["${tx.signer}"]}'`;
+}
+
+/** What the API answered for it, cut down to what a wallet shows first. */
+export function answer(): string {
+    const { explanation } = load(EXAMPLE).recording;
+    const finding = explanation.findings[0];
+    const short = {
+        schema: explanation.schema,
+        verdict: explanation.verdict,
+        summary: { text: explanation.summary?.text },
+        findings: finding ? [{ code: finding.code, severity: finding.severity, message: { text: finding.message.text } }] : [],
+    };
+    return JSON.stringify(short, null, 2);
+}
+
+/** Why a wallet that reads display rules itself does not get the same result; the home page and the FAQ say it shorter. */
+export const WHY_NOT_ALONE: [string, string][] = [
+    [
+        'A standard is a format, not the descriptions',
+        "sRFC 39 says how a program may describe its instructions. Someone still has to write a description of every instruction of every program, and keep it right as programs change. When SignLens read the chain on 24 November 2026, the display rules sRFC 39 proposes were published for eight of Solana's own programs (System, Token, Token-2022 and the like) and one other program. Jupiter, Kamino, Orca, Raydium, Meteora and Pump had none. A wallet that implements the standard today explains a transfer, and little else.",
+    ],
+    [
+        'Many programs will never describe themselves',
+        "A good part of what people sign goes through routers whose authors publish no interface at all: trading terminals, aggregators' own routers, exchange proxies. SignLens reads them from a layout worked out from their transactions on chain, and checks each reading against what those transactions moved.",
+    ],
+    [
+        "A program's own description is its author's word",
+        "Display rules are written by whoever wrote the program, and a drainer can describe its program as harmless. The standard's own discussion leaves open who vouches for a description. Every description SignLens uses is reviewed, dated and tested against real mainnet transactions, and a program it has none for is blocked, not guessed at.",
+    ],
+    [
+        'Describing is not judging',
+        "A display rule says what an instruction is called and how to show its fields. It does not say that this transaction hands your token account to a stranger, approves an unlimited amount, never expires, pays a swap's output to someone else, or sends to an address that imitates one you know. Those findings, and the verdict they add up to, come from a model of what a transaction does to the signer, which is most of the engine.",
+    ],
+    [
+        'It has to be kept up',
+        "Routers are upgraded without notice and new programs take over traffic within weeks. SignLens measures what share of ordinary users' transactions it fully explains on dated samples of mainnet, publishes the result, and works through what is left.",
+    ],
+];
+
+export function forWalletsPage(): Page {
+    const body = html`<h1>SignLens for wallets</h1>
+<p class="lead">The engine behind the SignLens extension is available to wallets. Give it the transaction a dapp wants signed, and it answers with what your wallet can show before the user signs: a verdict, a one-line summary, the findings, and each effect in words. You can try it now on a free API, with no key and no sign-up.</p>
+<h2 id="try">Try it</h2>
+<p>This transaction changes the owner of the signer's USDC account. Nothing leaves the wallet, so a balance preview shows no change. Ask the API about it:</p>
+<pre tabindex="0" aria-label="The request">${curl()}</pre>
+<p>The answer, cut down here to its first fields:</p>
+<pre tabindex="0" aria-label="The answer">${answer()}</pre>
+<p>The whole document also carries every instruction decoded, the effects as sentences with their amounts and addresses as values, the fee, how long the signature stays valid, and the text ready to show. <a href="/api">The API reference</a> has the request's fields, the limits and the errors.</p>
+<h2 id="get">What a wallet gets</h2>
+<ul>
+<li><b>Explanations of 56 Solana programs</b>, among them Jupiter, Kamino, Meteora, Raydium, Orca, Pump and the routers trading terminals use: <a href="/#works-with">the list</a>. An unknown program is reported as unknown, never guessed at.</li>
+<li><b>Findings a balance preview cannot give</b>: <a href="/warnings/token-account-owner-change">accounts given away</a>, <a href="/warnings/unlimited-token-approval">unlimited approvals</a>, <a href="/warnings/durable-nonce">signatures that never expire</a>, <a href="/warnings/address-poisoning">lookalike addresses</a>, <a href="/warnings/swap-output-elsewhere">a swap paid to someone else</a>, and a simulation that disagrees with what the bytes say.</li>
+<li><b>Names checked by address</b>: a token is called USDC only when its address is Circle's.</li>
+<li><b>A document, not a picture</b>: every sentence comes with its parts, so your wallet shows it in its own design. It is worded in English or in Simplified Chinese, which a native speaker reviewed.</li>
+<li><b>Both transaction formats</b>, the versioned one with lookup tables and the newer v1.</li>
+</ul>
+<h2 id="ways">Two ways to use it</h2>
+<dl class="facts">
+<dt>The API</dt>
+<dd>What the extension itself uses, at <code>${API.replace('https://', '')}</code>. Free to try at ten requests a minute for each address, with no key. Call it from your app or your server. For more than that, write to us.</dd>
+<dt>Inside your wallet</dt>
+<dd>The engine is one library with no network access of its own: your wallet hands it the bytes and gets the document back, so nothing leaves the device. It builds as WebAssembly for a browser extension or a desktop app, about 840 KB before the program descriptions, and as a native library for iOS and Android. This is by agreement with SignLens: write to us.</dd>
+</dl>
+<h2 id="hardware">Hardware wallets</h2>
+<p>A hardware wallet is a device and the app that talks to it. SignLens works in the app: on the desktop, the phone or the browser extension, it explains the transaction before the app sends it to the device, through the API or with the engine built in. That is where most of the reading happens today, since a device's screen has room for a few lines. SignLens does not run on a device's own chip.</p>
+<p>The extension already works this way in front of any wallet, a hardware wallet's browser extension included: <a href="/faq#ledger">with a Ledger or another hardware wallet</a>.</p>
+<h2 id="srfc-39">Why not read sRFC 39's display rules yourself?</h2>
+<p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft standard for programs to say how their instructions should be shown. A wallet can implement it, and should when programs publish under it. It does not give a wallet what SignLens does:</p>
+<dl class="facts">${WHY_NOT_ALONE.map(([name, text]) => html`<dt>${name}</dt><dd>${text}</dd>`)}</dl>
+<p>The two fit together: a standard for how descriptions are written, and a reviewed, tested library of them with the checks on top. <a href="/compare">How SignLens compares</a> with Ledger's clear signing and with wallet previews.</p>
+<h2 id="open">What is open, and what is not</h2>
+<p>The extension is open source under the Apache 2.0 licence (<a href="${REPOSITORY}">its repository</a>), and each release is built reproducibly, so anyone can check what it sends and that it passes a request on unchanged. The engine and its library of program descriptions are SignLens's own work and are not public: they are what the API serves and what a wallet licenses.</p>
+<h2 id="contact">Talk to us</h2>
+<p>Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> about higher limits, running the engine inside your wallet, a program you need explained, or a language.</p>`;
+    return {
+        path: '/for-wallets',
+        title: 'SignLens for wallets: a clear-signing engine and API',
+        description:
+            'A free API and an embeddable engine that explain Solana transactions for wallets: verdict, findings and effects. Why sRFC 39 alone is not enough.',
+        updated: '2026-11-29',
+        body,
+    };
+}
+
+const FIELDS: [string, string][] = [
+    ['transaction', 'The transaction to explain, in base64: its signatures and its message, signed or not. The only field you must send.'],
+    [
+        'own_keys',
+        "The user's own addresses, at most 8, so that the explanation can say \"you\" and tell the user's accounts from a stranger's.",
+    ],
+    [
+        'loaded_writable, loaded_readonly',
+        "The addresses the transaction's lookup tables load, in the message's order, as you read them from an RPC. Without them an instruction that names a loaded address cannot be fully explained.",
+    ],
+    [
+        'locale',
+        'The languages the user prefers, as BCP 47 tags in order, at most 8. The explanation is worded in the first one SignLens has, and in English otherwise.',
+    ],
+    ['render', 'Set to true to get <code>text</code>, the whole explanation as plain text, for a wallet that shows text only.'],
+    [
+        'simulation',
+        "What you saw when you simulated the transaction: whether it failed, and each account's balance change. The engine holds it against what the bytes say and reports a disagreement; it can never improve the verdict.",
+    ],
+    [
+        'contacts',
+        "The user's address book, at most 64 names and addresses, so that transfers name who is paid and lookalikes of a contact are found. A stand-in can be sent in place of each name.",
+    ],
+    ['token_hints', 'Symbols and decimals for tokens the verified list lacks, shown as "claimed, unverified".'],
+    [
+        'accounts',
+        'Accounts an earlier answer asked for in <code>wanted_accounts</code>, such as a multisig proposal, as your RPC returned them.',
+    ],
+];
+
+export function apiPage(): Page {
+    const body = html`<h1>The SignLens API</h1>
+<p class="lead">The API the SignLens extension uses is open to try: send a Solana transaction, get its explanation as JSON. No key, no sign-up. <a href="/for-wallets">What it is for</a>.</p>
+<h2 id="explain">Explain a transaction</h2>
+<p><code>POST ${API}/v2/explain</code>, with a JSON body and <code>Content-Type: application/json</code>:</p>
+<pre tabindex="0" aria-label="The request">${curl()}</pre>
+<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Field</th><th scope="col" role="columnheader">What it is</th></tr></thead>
+<tbody role="rowgroup">${FIELDS.map(([name, what]) => html`<tr role="row"><td role="cell" data-label="Field"><code>${name}</code></td><td role="cell" data-label="What it is">${html([what] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
+</table></div>
+<p>Every field but <code>transaction</code> is optional. A field the API does not know is an error, so that a misspelt one is not silently dropped. A request is at most 512 KiB.</p>
+<h2 id="answer">The answer</h2>
+<p>A document with <code>"schema": "signlens-explanation/2"</code>:</p>
+<pre tabindex="0" aria-label="The answer">${answer()}</pre>
+<dl class="facts">
+<dt><code>verdict</code></dt><dd><code>ok</code>, <code>warn</code> or <code>block</code>. Block means a critical finding, or an instruction the engine cannot explain, such as one of a program it has no description of.</dd>
+<dt><code>summary</code></dt><dd>One line saying what the transaction does.</dd>
+<dt><code>findings</code></dt><dd>What the user should read before signing, each with a stable <code>code</code> and a <code>severity</code>: <code>critical</code>, <code>high</code>, <code>warning</code> or <code>info</code>.</dd>
+<dt><code>effects</code></dt><dd>What the transaction does, as sentences and as values: what is sent, received, approved, created, closed or handed over.</dd>
+<dt><code>actions</code>, <code>sections</code></dt><dd>Each instruction decoded, with its program and fields, then the signers, the fee and how long the signature stays valid.</dd>
+<dt><code>locale</code></dt><dd>The language the document is worded in, and how many messages fell back to English.</dd>
+<dt><code>raw.digest</code></dt><dd>The SHA-256 of the message that was explained, to check that the answer is about the bytes you sent.</dd>
+</dl>
+<p>Each message has its <code>text</code> and its <code>parts</code>, in which an amount, a token or an address is a value of its own, so that a wallet can draw it its own way.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Ten explanations a minute for each client address. Past that the answer is <code>429</code> with <code>Retry-After</code>. For more, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
+<li>The API answers no cross-origin request from a web page's script: call it from your server, your app, or an extension's background.</li>
+<li>A <code>POST</code> must say <code>Content-Type: application/json</code>, or it is refused with <code>415</code>.</li>
+<li>This is a beta: it comes with no promise of availability. A client must treat anything but a <code>200</code> as "no explanation", never as a pass.</li>
+</ul>
+<h2 id="errors">Errors</h2>
+<p>An error is <code>{"schema": "signlens-api-error/1", "error": {"code": "…", "message": "…"}}</code>, with status <code>400</code> for a request the engine refuses and <code>429</code> for one past a limit. Act on the <code>code</code>; the <code>message</code> is written to be shown.</p>
+<h2 id="status">What is running</h2>
+<p><code>GET ${API}/v1/health</code> answers the engine's version, the build, how many programs its descriptions cover and the languages it carries.</p>
+<h2 id="kept">What is kept</h2>
+<p>For each request the API logs the time, the verdict, the finding codes, the program names and a hash of the transaction's message, not the transaction. <a href="/privacy">The privacy page</a> has the rest.</p>`;
+    return {
+        path: '/api',
+        title: 'The SignLens API: explain a Solana transaction',
+        description:
+            'POST a Solana transaction, get its explanation as JSON: verdict, summary, findings and effects. Free to try, no key. Fields, limits and errors.',
+        updated: '2026-11-29',
+        body,
+    };
+}

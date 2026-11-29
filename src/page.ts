@@ -45,6 +45,7 @@ const NAV: [string, string][] = [
     ['/incidents/', 'Incidents'],
     ['/how-it-works', 'How it works'],
     ['/faq', 'FAQ'],
+    ['/for-wallets', 'For wallets'],
 ];
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -115,6 +116,8 @@ ${page.sources ? html`<h2>Sources</h2><ul class="sources">${page.sources.map(([l
 <a href="/install">Install</a>
 <a href="/clear-signing">Clear signing on Solana</a>
 <a href="/compare">Compared with wallet previews</a>
+<a href="/for-wallets">For wallets</a>
+<a href="/api">API</a>
 <a href="/privacy">Privacy</a>
 <a href="/security">Security</a>
 <a href="${REPOSITORY}">Source on GitHub</a>

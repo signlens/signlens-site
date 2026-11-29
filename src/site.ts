@@ -15,6 +15,10 @@ export const VERSION = '0.3.3';
 export const SECURITY_EMAIL = 'security@signlens.dev';
 /** Where everything else goes: questions, and having one's feedback deleted. */
 export const SUPPORT_EMAIL = 'support@signlens.dev';
+/** Where wallet teams write: limits, licensing the engine, a program or a language. */
+export const CONTACT_EMAIL = 'contact@signlens.dev';
+/** The API the extension asks, open to try. */
+export const API = 'https://api.signlens.dev';
 /** What the site's content may be used for (contentsignals.org): search, AI answers, and training. */
 export const CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=yes';
 /** Explorer link for a transaction signature. */

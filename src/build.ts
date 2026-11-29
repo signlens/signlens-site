@@ -13,6 +13,7 @@ import { examplePages } from './pages/examples.ts';
 import { homePage } from './pages/home.ts';
 import { incidentPages } from './pages/incidents.ts';
 import { installPage, notFoundPage, privacyPage, securityPage } from './pages/info.ts';
+import { apiPage, forWalletsPage } from './pages/wallets.ts';
 import { warningPages } from './pages/warnings.ts';
 import { load, used } from './shown.ts';
 import { CONTENT_SIGNAL, ORIGIN, SECURITY_EMAIL } from './site.ts';
@@ -28,6 +29,8 @@ export function pages(): Page[] {
         howItWorksPage(),
         clearSigningPage(),
         comparePage(),
+        forWalletsPage(),
+        apiPage(),
         faqPage(),
         installPage(),
         privacyPage(),
