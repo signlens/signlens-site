@@ -71,6 +71,19 @@ pre {
     font-size: 0.9em;
 }
 
+/* A request or an answer on a page: wrapped, since a transaction in base64 is one long word. */
+main > pre,
+.band > pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--raised);
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    max-width: 100%;
+}
+
 /* Addresses and signatures are one long word. */
 code {
     overflow-wrap: anywhere;
