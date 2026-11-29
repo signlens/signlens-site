@@ -60,13 +60,23 @@ export function homePage(): Page {
 <p class="lead">${NAME} is a free Solana transaction explainer: a browser extension that says in plain words what each transaction does before your wallet signs it, and blocks the ones it cannot read.</p>
 ${installButtons()}
 <ul class="trust"><li>Holds no keys</li><li><a href="${REPOSITORY}">Open-source extension</a>, built reproducibly</li><li>Works with the wallet you already use: Phantom, Backpack, Solflare and others</li></ul>
-<p class="muted fine">Beta, version ${VERSION}, for Chrome, Brave, Edge and Firefox on a computer. <a href="/privacy">The explanation is computed on SignLens's server</a> for now.</p>
+<p class="muted fine">The extension is a beta, version ${VERSION}, for Chrome, Brave, Edge and Firefox on a computer; <a href="/privacy">it asks SignLens's server for the explanation</a>. Building a wallet? <a href="#for-wallets">The same engine, by API or inside your app</a>.</p>
 </div>
 <div class="contrast">
 <div class="preview"><p class="label">A balance preview shows</p><p class="nothing">No tokens leave your wallet</p></div>
 <p class="label">SignLens shows, for the same transaction</p>
 ${verdictCard(handover, html`A constructed transaction, built to show this case: <a href="/warnings/token-account-owner-change">a signature that gives an account away</a>.`)}
 </div>
+</section>
+<section class="band">
+<h2 id="for-wallets">Building a wallet? The same engine, on a free API</h2>
+<p>The extension is one way to use ${NAME}. The engine behind it is available to wallets: send it the transaction a dapp wants signed and it answers with a verdict, a summary, the findings and each effect in words, as JSON for your own screen. It answers on a free API with no key. It also runs inside a wallet, fully offline: the engine is one library with no network access, built as WebAssembly for desktop and browser apps and as a native library for iOS and Android, which wallet teams license. For a hardware wallet it works in the app that talks to the device.</p>
+<pre tabindex="0" aria-label="A request to the API">${curl()}</pre>
+<pre tabindex="0" aria-label="The answer, cut down">${answer()}</pre>
+<h3>Why a wallet does not get this by implementing sRFC 39</h3>
+<p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft standard for programs to describe their own instructions. It is a format; ${NAME} is the reviewed descriptions and the checks.</p>
+<ul>${WHY_NOT_ALONE.map(([name, text]) => html`<li><b>${name}.</b> ${text.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.')}</li>`)}</ul>
+<p>The extension is open source so that anyone can check what it does. The engine and its descriptions are ${NAME}'s own work: served by the API at <code>${API.replace('https://', '')}</code>, and licensed to wallets. <a href="/for-wallets">${NAME} for wallets</a>, <a href="/api">the API reference</a>, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
 </section>
 <section class="band how">
 <div>
@@ -107,23 +117,13 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 <p>A program not on the list is shown as unknown, and its transaction blocked. SignLens is not affiliated with any of these projects; their names are their owners' trademarks.</p>
 </section>
 <section class="band">
-<h2 id="for-wallets">Building a wallet? The same engine, on a free API</h2>
-<p>The extension is one way to use ${NAME}. The engine behind it is available to wallets: send it the transaction a dapp wants signed and it answers with a verdict, a summary, the findings and each effect in words, as JSON for your own screen. It answers on a free API with no key, and can run inside a wallet with no network access, by agreement. For a hardware wallet it works in the app that talks to the device.</p>
-<pre tabindex="0" aria-label="A request to the API">${curl()}</pre>
-<pre tabindex="0" aria-label="The answer, cut down">${answer()}</pre>
-<h3>Why a wallet does not get this by implementing sRFC 39</h3>
-<p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft standard for programs to describe their own instructions. It is a format; ${NAME} is the reviewed descriptions and the checks.</p>
-<ul>${WHY_NOT_ALONE.map(([name, text]) => html`<li><b>${name}.</b> ${text.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.')}</li>`)}</ul>
-<p>The extension is open source so that anyone can check what it does. The engine and its descriptions are ${NAME}'s own work: served by the API at <code>${API.replace('https://', '')}</code>, and licensed to wallets. <a href="/for-wallets">${NAME} for wallets</a>, <a href="/api">the API reference</a>, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
-</section>
-<section class="band">
 <h2>What it isn't</h2>
 <ul>
 <li><b>Not a wallet.</b> It holds no keys and signs nothing. Your wallet still asks you for every signature, as it did before.</li>
 <li><b>Not a guarantee.</b> OK means SignLens read every instruction and found nothing to warn about, not that a trade is a good one or a token worth holding. If an explanation looks wrong, press Wrong under it and say why.</li>
 <li><b>Not a guess.</b> What it cannot read, it says it cannot read, and a program it does not know blocks the request. A simulation, or an account it reads, is shown as the claim of the Solana node that gave it, not as fact.</li>
-<li><b>Not offline, in this beta.</b> The explanation is computed on SignLens's server, which sees the transaction; <a href="/privacy">the privacy page</a> says what it keeps.</li>
-<li><b>Not on every chain yet.</b> SignLens explains Solana mainnet today and is built to take on other chains; Ethereum is next. It runs in Chrome, Brave, Edge and Firefox on a computer.</li>
+<li><b>The extension is not offline, in this beta.</b> It asks SignLens's server for the explanation, and the server sees the transaction; <a href="/privacy">the privacy page</a> says what it keeps. The engine itself needs no network, and <a href="/for-wallets#ways">runs offline inside a wallet</a>.</li>
+<li><b>Not on every chain yet.</b> SignLens explains Solana mainnet today. Ethereum and Base are built and being tested with real wallets, and come next. It runs in Chrome, Brave, Edge and Firefox on a computer.</li>
 </ul>
 </section>
 <section class="band get">

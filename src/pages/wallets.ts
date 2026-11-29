@@ -76,7 +76,7 @@ export function forWalletsPage(): Page {
 <dt>The API</dt>
 <dd>What the extension itself uses, at <code>${API.replace('https://', '')}</code>. Free to try at ten requests a minute for each address, with no key. Call it from your app or your server. For more than that, write to us.</dd>
 <dt>Inside your wallet</dt>
-<dd>The engine is one library with no network access of its own: your wallet hands it the bytes and gets the document back, so nothing leaves the device. It builds as WebAssembly for a browser extension or a desktop app, about 840 KB before the program descriptions, and as a native library for iOS and Android. This is by agreement with SignLens: write to us.</dd>
+<dd>The engine is one library with no network access of its own: your wallet hands it the bytes and gets the document back, so nothing leaves the device. It builds as WebAssembly for a browser extension or a desktop app, about 840 KB before the program descriptions, and as a native library for iOS and Android. Wallet teams license it from SignLens: write to us.</dd>
 </dl>
 <h2 id="hardware">Hardware wallets</h2>
 <p>A hardware wallet is a device and the app that talks to it. SignLens works in the app: on the desktop, the phone or the browser extension, it explains the transaction before the app sends it to the device, through the API or with the engine built in. That is where most of the reading happens today, since a device's screen has room for a few lines. SignLens does not run on a device's own chip.</p>
