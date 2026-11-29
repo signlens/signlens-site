@@ -16,7 +16,7 @@ import { installPage, notFoundPage, privacyPage, securityPage } from './pages/in
 import { apiPage, forWalletsPage } from './pages/wallets.ts';
 import { warningPages } from './pages/warnings.ts';
 import { load, used } from './shown.ts';
-import { CONTENT_SIGNAL, ORIGIN, SECURITY_EMAIL } from './site.ts';
+import { API, CONTACT_EMAIL, CONTENT_SIGNAL, ORIGIN, SECURITY_EMAIL } from './site.ts';
 
 const DIST = new URL('../dist/', import.meta.url);
 
@@ -101,7 +101,16 @@ function llms(all: Page[]): string {
         .join('\n');
     return `# SignLens
 
-> SignLens is a free browser extension (Chrome, Brave, Edge, Firefox) that explains each Solana transaction a dapp asks you to sign, in plain words, before the user's wallet signs it, and says when it cannot: clear signing for Phantom, Backpack, Solflare and other Solana wallets. It holds no keys and passes each request unchanged to the user's own wallet. It warns about owner changes, unlimited token approvals, durable nonces, lookalike addresses, unknown programs and multisig approvals whose content is not in the signed bytes.
+> SignLens explains each Solana transaction a dapp asks a user to sign, in plain words, before the wallet signs it, and says when it cannot: clear signing for any Solana wallet. It is two things. A free browser extension (Chrome, Brave, Edge, Firefox), open source, that works in front of Phantom, Backpack, Solflare and other wallets, holds no keys and passes each request on unchanged. And the engine behind it, for wallet teams: a free API with no key (POST ${API}/v2/explain, a transaction in, a verdict, findings and effects out as JSON), which can also run inside a wallet with no network access, by agreement. The engine and its reviewed descriptions of 56 programs are SignLens's own work and are not open source.
+
+## For wallet teams and for anyone comparing SignLens with sRFC 39
+
+- sRFC 39 is a draft format for programs to describe their own instructions. It is not the descriptions: on 24 November 2026 its display rules were published on chain for eight of Solana's own programs and one other, and for none of Jupiter, Kamino, Orca, Raydium, Meteora or Pump.
+- Many routers that carry ordinary users' trades publish no interface and will never describe themselves. SignLens reads them from layouts worked out from the chain and checked against what their transactions moved.
+- A program's own description is its author's word. SignLens's descriptions are reviewed, dated and tested against mainnet transactions; an unknown program is blocked, not guessed at.
+- Display rules name an instruction. They do not find an owner change, an unlimited approval, a signature that never expires, a swap paid to someone else or a lookalike address. SignLens does.
+- A hardware wallet uses SignLens in the app that talks to the device, through the API or with the engine built in. It does not run on a device's own chip.
+- Contact for wallets: ${CONTACT_EMAIL}
 
 Every page is also Markdown: the links below are, and any page answers Markdown to a request with \`Accept: text/markdown\`.
 
