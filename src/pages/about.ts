@@ -4,7 +4,7 @@ import { VERIFIED_BADGE } from '../explanation.ts';
 import { type Html, html } from '../html.ts';
 import { article, type Page, published } from '../page.ts';
 import { shown } from '../shown.ts';
-import { REPOSITORY, SECURITY_EMAIL } from '../site.ts';
+import { API, CONTACT_EMAIL, REPOSITORY, SECURITY_EMAIL } from '../site.ts';
 
 export function howItWorksPage(): Page {
     const body = html`<h1>How SignLens works</h1>
@@ -202,7 +202,7 @@ const FAQ: { id: string; name: string; questions: [string, string, string | Html
                 'What is SignLens?',
                 'A free browser extension for Chrome, Brave, Edge and Firefox that explains, in plain words, each Solana transaction a dapp asks you to sign, before your wallet signs it, and warns about what a balance preview cannot show.',
             ],
-            ['cost', 'Does it cost anything?', 'No. SignLens is free, and the extension is open source under the Apache 2.0 licence.'],
+            ['cost', 'Does it cost anything?', 'No. The extension is free, and open source under the Apache 2.0 licence.'],
             ['phone', 'Does it work on my phone?', 'No. It is an extension for desktop Chrome, Brave, Edge and Firefox.'],
             ['chains', 'Which chains?', 'Solana mainnet today. SignLens is built so that other chains can be added, and Ethereum is next.'],
             [
@@ -303,6 +303,33 @@ const FAQ: { id: string; name: string; questions: [string, string, string | Html
                 'What if the SignLens server is down?',
                 'The window says it has no explanation, and the request is treated as blocked, never passed as safe. You can still choose to continue.',
             ],
+        ],
+    },
+    {
+        id: 'for-wallets',
+        name: 'For wallet teams',
+        questions: [
+            [
+                'api',
+                'Is there an API? Can a wallet use SignLens without the extension?',
+                html`Yes. The engine behind the extension answers on a free API, with no key: send a transaction to <code>${API.replace('https://', '')}/v2/explain</code> and get the verdict, the summary, the findings and the effects as JSON. It can also run inside a wallet, with no network access, by agreement. <a href="/for-wallets">SignLens for wallets</a> has an example to paste, and <a href="/api">the API reference</a> the fields and limits.`,
+            ],
+            [
+                'srfc-39-enough',
+                "Can't a wallet just implement sRFC 39 and get the same?",
+                html`No. sRFC 39 is a draft format for programs to describe their own instructions; it is not the descriptions. On 24 November 2026 its display rules were published on chain for eight of Solana's own programs and one other, and for none of Jupiter, Kamino, Orca, Raydium, Meteora or Pump. Many routers publish no interface at all and never will. A program's own description is its author's word, a drainer's included. And a display rule names an instruction; it does not find the owner change, the unlimited approval or the signature that never expires. <a href="/for-wallets#srfc-39">The reasons at length</a>.`,
+            ],
+            [
+                'open-source',
+                'Is SignLens open source?',
+                html`The extension is, under the Apache 2.0 licence, and each release is built reproducibly, so anyone can check what it sends and that it changes nothing (<a href="${REPOSITORY}">its repository</a>). The engine and its reviewed descriptions of programs are not public: they are SignLens's own work, served by the API and licensed to wallets.`,
+            ],
+            [
+                'hardware-wallet-team',
+                'We make a hardware wallet. Where does SignLens fit?',
+                html`In your app: the desktop, phone or browser app that talks to the device explains the transaction before it sends it there, through the API or with the engine built in, which needs no network. SignLens does not run on a device's own chip. <a href="/for-wallets#hardware">More</a>.`,
+            ],
+            ['contact', 'Who do we talk to?', html`Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`],
         ],
     },
     {
