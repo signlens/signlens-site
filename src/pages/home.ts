@@ -4,8 +4,9 @@ import { findingLine, summaryHtml, VERIFIED_BADGE, verdictCard } from '../explan
 import { html } from '../html.ts';
 import { installButtons, type Page } from '../page.ts';
 import { load } from '../shown.ts';
-import { CHROME, FIREFOX, NAME, ORIGIN, RELEASES, REPOSITORY, VERSION } from '../site.ts';
+import { API, CHROME, CONTACT_EMAIL, FIREFOX, NAME, ORIGIN, RELEASES, REPOSITORY, VERSION } from '../site.ts';
 import { INCIDENTS } from './incidents.ts';
+import { answer, curl, WHY_NOT_ALONE } from './wallets.ts';
 import { WARNINGS } from './warnings.ts';
 
 /** What a balance preview shows leaving the wallet, beside what SignLens says, for the table. */
@@ -58,7 +59,7 @@ export function homePage(): Page {
 <h1>Know what you're signing on Solana</h1>
 <p class="lead">${NAME} is a free Solana transaction explainer: a browser extension that says in plain words what each transaction does before your wallet signs it, and blocks the ones it cannot read.</p>
 ${installButtons()}
-<ul class="trust"><li>Holds no keys</li><li><a href="${REPOSITORY}">Open source</a></li><li>Works with the wallet you already use: Phantom, Backpack, Solflare and others</li></ul>
+<ul class="trust"><li>Holds no keys</li><li><a href="${REPOSITORY}">Open-source extension</a>, built reproducibly</li><li>Works with the wallet you already use: Phantom, Backpack, Solflare and others</li></ul>
 <p class="muted fine">Beta, version ${VERSION}, for Chrome, Brave, Edge and Firefox on a computer. <a href="/privacy">The explanation is computed on SignLens's server</a> for now.</p>
 </div>
 <div class="contrast">
@@ -106,6 +107,16 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 <p>A program not on the list is shown as unknown, and its transaction blocked. SignLens is not affiliated with any of these projects; their names are their owners' trademarks.</p>
 </section>
 <section class="band">
+<h2 id="for-wallets">Building a wallet? The same engine, on a free API</h2>
+<p>The extension is one way to use ${NAME}. The engine behind it is available to wallets: send it the transaction a dapp wants signed and it answers with a verdict, a summary, the findings and each effect in words, as JSON for your own screen. It answers on a free API with no key, and can run inside a wallet with no network access, by agreement. For a hardware wallet it works in the app that talks to the device.</p>
+<pre tabindex="0" aria-label="A request to the API">${curl()}</pre>
+<pre tabindex="0" aria-label="The answer, cut down">${answer()}</pre>
+<h3>Why a wallet does not get this by implementing sRFC 39</h3>
+<p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft standard for programs to describe their own instructions. It is a format; ${NAME} is the reviewed descriptions and the checks.</p>
+<ul>${WHY_NOT_ALONE.map(([name, text]) => html`<li><b>${name}.</b> ${text.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.')}</li>`)}</ul>
+<p>The extension is open source so that anyone can check what it does. The engine and its descriptions are ${NAME}'s own work: served by the API at <code>${API.replace('https://', '')}</code>, and licensed to wallets. <a href="/for-wallets">${NAME} for wallets</a>, <a href="/api">the API reference</a>, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+</section>
+<section class="band">
 <h2>What it isn't</h2>
 <ul>
 <li><b>Not a wallet.</b> It holds no keys and signs nothing. Your wallet still asks you for every signature, as it did before.</li>
@@ -126,7 +137,7 @@ ${installButtons()}
         title: 'SignLens: Solana transaction explainer for your wallet',
         description:
             'A free browser extension that explains, in plain words, each Solana transaction a dapp asks you to sign. Works with Phantom, Backpack and Solflare.',
-        updated: '2026-11-10',
+        updated: '2026-11-29',
         wide: true,
         body,
         jsonLd: {
