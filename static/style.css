@@ -159,6 +159,10 @@ header.site .bar {
     text-decoration: none;
 }
 
+.brand img {
+    display: block;
+}
+
 header.site nav {
     display: flex;
     flex-wrap: wrap;
