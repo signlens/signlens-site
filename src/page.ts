@@ -1,6 +1,6 @@
 // A page of the site, and the shell every page is rendered in.
 import { type Html, html, raw } from './html.ts';
-import { CHROME, FIREFOX, NAME, ORIGIN, REPOSITORY } from './site.ts';
+import { CHROME, CONTACT_EMAIL, FIREFOX, NAME, ORIGIN, REPOSITORY } from './site.ts';
 
 export interface Page {
     /** The URL path: `/`, `/faq`, `/examples/`; a path ending in `/` is a section's index. */
@@ -47,6 +47,9 @@ const NAV: [string, string][] = [
     ['/faq', 'FAQ'],
     ['/for-wallets', 'For wallets'],
 ];
+
+/** The API's page ends with whom to write to, not with the extension; the page for wallets says it itself. */
+const FOR_WALLETS = ['/api'];
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -108,7 +111,13 @@ ${page.jsonLd ? raw(`<script type="application/ld+json">${JSON.stringify(page.js
 </div></header>
 <main id="main"${page.wide ? raw(' class="wide"') : ''}>
 ${page.body}
-${page.hidden || page.path === '/' || page.path === '/install' ? '' : html`<p class="next">Try it: <a href="/install">install SignLens</a> for Chrome or Firefox.</p>`}
+${
+    page.hidden || page.path === '/' || page.path === '/install' || page.path === '/for-wallets'
+        ? ''
+        : FOR_WALLETS.includes(page.path)
+          ? html`<p class="next">Building a wallet? Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`
+          : html`<p class="next">Try it: <a href="/install">install SignLens</a> for Chrome or Firefox.</p>`
+}
 ${page.sources ? html`<h2>Sources</h2><ul class="sources">${page.sources.map(([label, url]) => html`<li><a href="${url}">${label}</a></li>`)}</ul>` : ''}
 </main>
 <footer class="site"><div class="bar">
