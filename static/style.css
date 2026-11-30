@@ -655,6 +655,12 @@ figure.explanation ol {
     overflow-wrap: anywhere;
 }
 
+/* The severity is each finding's mark, as in the window: no bullet beside it. */
+figure.explanation ul.findings {
+    list-style: none;
+    padding-left: 1rem;
+}
+
 ul.findings li {
     margin: 0.25rem 0;
 }
