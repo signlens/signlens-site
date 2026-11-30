@@ -51,6 +51,10 @@ export const WHY_NOT_ALONE: [string, string][] = [
         "A display rule says what an instruction is called and how to show its fields. It does not say that this transaction hands your token account to a stranger, approves an unlimited amount, never expires, pays a swap's output to someone else, or sends to an address that imitates one you know. Those findings, and the verdict they add up to, come from a model of what a transaction does to the signer, which is most of the engine.",
     ],
     [
+        'One language for each program',
+        'A display rule holds one text for each instruction and each field, in the language its authors wrote it in, and the standard has no place for a translation. When the question came up in its discussion, the answer proposed was to leave translation out of scope. SignLens words every explanation itself, so a sentence is translated once and reviewed, whatever program it describes: in English and in Simplified Chinese today, which a native speaker reviewed, with more languages planned.',
+    ],
+    [
         'It has to be kept up',
         "Routers are upgraded without notice and new programs take over traffic within weeks. SignLens measures what share of ordinary users' transactions it fully explains on dated samples of mainnet, publishes the result with the sample's signatures, and works through what is left.",
     ],

@@ -19,6 +19,7 @@ ${row(`Of ${C.sample} ordinary users' transactions, ${C.date}`, `${C.share} full
 ${row('Where the descriptions come from', 'Written and reviewed by SignLens, tested on mainnet transactions', `Reviewed and signed by Ledger: ${C.ledger.programs} programs`, "Each program's own authors; on chain for eight of Solana's own programs and one other")}
 ${row('Routers that publish no interface', 'Read from layouts worked out from the chain', 'Not listed', 'None')}
 ${row("Names the user's own token accounts, and warns when a swap pays someone else's", 'Yes', 'Not found in its public code or list', 'Not part of the standard')}
+${row('Languages', 'English and Simplified Chinese, the Chinese reviewed by a native speaker; more are planned', 'English: one text for each label in its public list and app code, with no field for a language', "One text for each label, in its author's language; translation is not part of the standard")}
 ${row('Where it runs', "In the wallet's app or extension: an API, or a library with no network access", "On a Ledger device, with Ledger's app", 'Wherever a wallet implements it')}
 </tbody></table></div>`;
 }
