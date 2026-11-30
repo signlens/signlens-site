@@ -49,7 +49,7 @@ const NAV: [string, string][] = [
 ];
 
 /** The API's page ends with whom to write to, not with the extension; the page for wallets says it itself. */
-const FOR_WALLETS = ['/api'];
+const FOR_WALLETS = ['/api', '/coverage'];
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 

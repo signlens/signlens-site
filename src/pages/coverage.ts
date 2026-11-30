@@ -1,0 +1,92 @@
+// What share of ordinary users' transactions the engine explains, on a dated
+// sample anyone can fetch again, and the same sample held against Ledger's
+// catalog and against the display rules published on chain.
+
+import { COVERAGE as C } from '../coverage.ts';
+import type { Html } from '../html.ts';
+import { html } from '../html.ts';
+import type { Page } from '../page.ts';
+import { API } from '../site.ts';
+
+/** The three-way comparison, shown here and on the home page. */
+export function comparisonTable(): Html {
+    const row = (what: string, signlens: string, ledger: string, srfc: string): Html =>
+        html`<tr role="row"><td role="cell" data-label="">${what}</td><td role="cell" data-label="SignLens">${signlens}</td><td role="cell" data-label="Ledger's clear signing">${ledger}</td><td role="cell" data-label="sRFC 39 alone">${srfc}</td></tr>`;
+    return html`<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"></th><th scope="col" role="columnheader">SignLens</th><th scope="col" role="columnheader">Ledger's clear signing</th><th scope="col" role="columnheader">sRFC 39 alone</th></tr></thead>
+<tbody role="rowgroup">
+${row(`Of ${C.sample} ordinary users' transactions, ${C.date}`, `${C.share} fully explained`, `${C.ledger.share} at most`, `${C.srfc39.share} at most`)}
+${row('Where the descriptions come from', 'Written and reviewed by SignLens, tested on mainnet transactions', `Reviewed and signed by Ledger: ${C.ledger.programs} programs`, "Each program's own authors; on chain for eight of Solana's own programs and one other")}
+${row('Routers that publish no interface', 'Read from layouts worked out from the chain', 'Not listed', 'None')}
+${row("Names the user's own token accounts, and warns when a swap pays someone else's", 'Yes', 'Not found in its public code or list', 'Not part of the standard')}
+${row('Where it runs', "In the wallet's app or extension: an API, or a library with no network access", "On a Ledger device, with Ledger's app", 'Wherever a wallet implements it')}
+</tbody></table></div>`;
+}
+
+export function coveragePage(): Page {
+    const body = html`<h1>Coverage: what share of Solana transactions SignLens explains</h1>
+<p class="lead">On ${C.date}, SignLens fully explained ${C.explained} of ${C.sample} transactions that ordinary users signed on Solana mainnet: ${C.share}. Held against the same transactions, the programs Ledger's clear signing describes cover at most ${C.ledger.share}, and the display rules published on chain under sRFC 39 at most ${C.srfc39.share}. The sample's signatures are on this page, so that anyone can check the figure.</p>
+${comparisonTable()}
+<p class="fine">The sources and the limits of each figure are below. Ledger's and sRFC 39's are upper bounds.</p>
+<h2 id="result">The result</h2>
+<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Of ${C.sample} transactions</th><th scope="col" role="columnheader">Fully explained</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="How">With the contents of the transaction's lookup tables</td><td role="cell" data-label="Fully explained">${C.explained} (${C.share})</td></tr>
+<tr role="row"><td role="cell" data-label="How">From the signed bytes alone</td><td role="cell" data-label="Fully explained">${C.bytesOnly} (${C.bytesOnlyShare})</td></tr>
+</tbody></table></div>
+<p>A transaction counts as fully explained when the engine reports nothing it could not read: no unknown program, no instruction or route it could not decode, no amount or account it could not work out. A warning about what a transaction does is the explanation working, and does not count against it. One unreadable instruction among ten makes the whole transaction count as not explained.</p>
+<p>The stricter the test for an ordinary user, the higher the share:</p>
+<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">The signer's transactions in the hour before</th><th scope="col" role="columnheader">Transactions</th><th scope="col" role="columnheader">Fully explained</th></tr></thead>
+<tbody role="rowgroup">${C.byActivity.map(([under, n, share]) => html`<tr role="row"><td role="cell" data-label="In the hour before">Fewer than ${under}</td><td role="cell" data-label="Transactions">${n}</td><td role="cell" data-label="Fully explained">${share}</td></tr>`)}</tbody></table></div>
+<h2 id="sample">How the sample was drawn</h2>
+<ul>
+<li>${String(C.blocks)} blocks chosen at random from Solana mainnet between 29 November 17:44 and 30 November 09:44 UTC.</li>
+<li>From each block, the successful transactions with one signer that are not votes, whose signer has no other transaction in the same block: a person does not sign twice in one block.</li>
+<li>Of those, in random order, the ones whose signer had fewer than 30 transactions in the hour before, which leaves out most bots. Up to ten are kept from each block, so that no block dominates.</li>
+</ul>
+<p>The sample is what people signed that day, not a list of programs SignLens chose: 42% of it is PumpSwap, 7% Meteora's DAMM v2, 5% a memecoin router with no published interface, 5% Jupiter. The rule for an ordinary user is rough. Some bots pass it, and they are counted.</p>
+<h2 id="rest">What it does not explain</h2>
+<p>${C.unexplained} transactions. ${C.unknownProgram} of them call a program SignLens has no description of, and those are spread over about two hundred programs, most of which appear three times or fewer in the sample. The largest, a trading terminal's own router, is 81 of them. SignLens does not guess at these: it says the program is unknown, and the extension blocks the request.</p>
+<p>Fully explained is not the same as easy to read. Seven in ten of the explained transactions trade a token that is on no verified list, and SignLens shows such a token by its address, with the amount in the token's smallest units.</p>
+<h2 id="ledger">Compared with Ledger's clear signing</h2>
+<p>Ledger's Solana app has shown the transactions of programs Ledger has reviewed in words since 16 November 2026. Ledger serves the list of those programs and their instructions publicly. On ${C.date} it named ${String(C.ledger.programs)} programs. A transaction is counted for Ledger when every instruction it carries belongs to a listed program and is one of that program's listed instructions.</p>
+<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Of ${C.sample} transactions</th><th scope="col" role="columnheader">Transactions</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="">SignLens fully explains</td><td role="cell" data-label="Transactions">${C.explained} (${C.share})</td></tr>
+<tr role="row"><td role="cell" data-label="">Ledger could show in words, at most</td><td role="cell" data-label="Transactions">${C.ledger.covered} (${C.ledger.share})</td></tr>
+<tr role="row"><td role="cell" data-label="">Both</td><td role="cell" data-label="Transactions">${C.ledger.both}</td></tr>
+<tr role="row"><td role="cell" data-label="">Only SignLens</td><td role="cell" data-label="Transactions">${C.ledger.onlySignLens}</td></tr>
+<tr role="row"><td role="cell" data-label="">Only Ledger</td><td role="cell" data-label="Transactions">${String(C.ledger.onlyLedger)}</td></tr>
+</tbody></table></div>
+<p>Of the transactions Ledger could show, SignLens fully explains ${C.ledger.bothShare}. Of the ${C.ledger.lacksProgram} that call a program Ledger does not list, SignLens fully explains ${C.ledger.onlySignLensShare}. Most of those are PumpSwap, Pump.fun and the routers that trading sites use. The ${String(C.ledger.onlyLedger)} that only Ledger covers are swaps through three routers SignLens otherwise describes (two through DFlow, one through OKX, one through Titan), each with a detail it does not yet read, so it refuses them instead of guessing.</p>
+<p>Ledger's figure is an upper bound, and it measures something different. It comes from Ledger's list, not from a device: it leaves out what a device's memory and its handling of lookup tables and of the newer v1 transaction format do to the figure. And what Ledger does show, it shows on the device's own screen, which a compromised computer cannot change. SignLens runs on the computer or the phone. The two answer different threats and work together: <a href="/faq#ledger">SignLens with a Ledger</a>.</p>
+<p>One more difference is in what is said, not in how much. From the user's address SignLens works out which token accounts are theirs, calls them so, and warns when a swap pays its output to an account that is not. In Ledger's public code and list we found the user's accounts used to hide plumbing steps, and no such label or warning. Ledger's shipped app is not public, so this is what its public material shows, as of ${C.date}.</p>
+<h2 id="srfc-39">Compared with sRFC 39 alone</h2>
+<p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft standard under which a program publishes how its instructions should be shown. When SignLens read the chain on ${C.srfc39.read}, such display rules were published for eight of Solana's own programs (System, Token, Token-2022, Associated Token, Stake, Address Lookup Table, Compute Budget and Memo) and one other program. ${C.srfc39.covered} of the sample's transactions (${C.srfc39.share}) call only those eight: plain transfers and the like. That is the most a wallet could show from the standard alone, and it counts every instruction of those programs whether or not a rule covers it. <a href="/for-wallets#srfc-39">Why the standard alone is not enough</a>.</p>
+<h2 id="check">Check it yourself</h2>
+<p><a href="${C.file}">The ${C.sample} signatures</a>, one to a line with the block each came from. Fetch any of them from a Solana node and ask <a href="/api">the API</a> about it: the answer's findings say what, if anything, was not read.</p>
+<p>The figure is for the engine that <code>${API.replace('https://', '')}</code> served on ${C.date}. Programs change and new ones take over traffic within weeks, so a figure like this goes stale: earlier samples of about a thousand transactions gave 81% in October 2026 and 94% on 7 November, and this page is replaced when a new sample is measured.</p>`;
+    return {
+        path: '/coverage',
+        title: 'Coverage: 94.1% of 9,940 Solana transactions explained',
+        description:
+            "SignLens fully explains 94.1% of 9,940 ordinary users' Solana transactions, 30 November 2026. Ledger's clear signing: at most 40.2%. sRFC 39 alone: 23.3%.",
+        updated: C.iso,
+        body,
+        sources: [
+            [
+                'Ledger: Solana clear signing, from multiple instructions to one intent (16 November 2026)',
+                'https://www.ledger.com/blog-solana-clear-signing',
+            ],
+            [
+                "Ledger's public list of Solana programs (Crypto Asset List service)",
+                'https://global.api.prd.ledger.com/cal/v1/solana_programs?output=id,chain_id,program_name,version&ref=branch:main',
+            ],
+            ['LedgerHQ/app-solana (public source of the Solana app)', 'https://github.com/LedgerHQ/app-solana'],
+            ['sRFC 39: Solana Clear Sign (draft)', 'https://github.com/solana-foundation/SRFCs/discussions/4'],
+        ],
+    };
+}

@@ -9,6 +9,7 @@ import { dirname } from 'node:path';
 import { markdown } from './markdown.ts';
 import { fileFor, markdownFor, type Page, render } from './page.ts';
 import { clearSigningPage, comparePage, faqPage, howItWorksPage } from './pages/about.ts';
+import { coveragePage } from './pages/coverage.ts';
 import { examplePages } from './pages/examples.ts';
 import { homePage } from './pages/home.ts';
 import { incidentPages } from './pages/incidents.ts';
@@ -29,6 +30,7 @@ export function pages(): Page[] {
         howItWorksPage(),
         clearSigningPage(),
         comparePage(),
+        coveragePage(),
         forWalletsPage(),
         apiPage(),
         faqPage(),
