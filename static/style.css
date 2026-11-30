@@ -173,6 +173,7 @@ header.site nav a[aria-current='page'] {
 /* The way in, where every page has it. */
 header.site nav a.cta,
 header.site nav a.cta:hover {
+    text-decoration: none;
     padding: 0.25rem 0.8rem;
     border-radius: 0.5rem;
     background: var(--fill);
@@ -259,6 +260,16 @@ div.actions {
 .button.primary {
     background: var(--fill);
     color: var(--on-fill);
+}
+
+.button:hover,
+header.site nav a.cta:hover {
+    filter: brightness(0.92);
+}
+
+.button:active,
+header.site nav a.cta:active {
+    filter: brightness(0.82);
 }
 
 .fine {
