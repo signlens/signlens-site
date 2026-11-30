@@ -35,6 +35,6 @@ export const COVERAGE = {
         onlySignLensShare: '90.3%',
         onlyLedger: 4,
     },
-    /** Transactions that call only the programs with display rules on chain (read 24 November 2026). */
-    srfc39: { covered: '2,313', share: '23.3%', read: '24 November 2026' },
+    /** Transactions that call only the nine programs with display rules on chain, as read that day. */
+    srfc39: { covered: '2,314', share: '23.3%', read: '30 November 2026' },
 } as const;

@@ -36,7 +36,7 @@ export function answer(): string {
 export const WHY_NOT_ALONE: [string, string][] = [
     [
         'A standard is a format, not the descriptions',
-        "sRFC 39 says how a program may describe its instructions. Someone still has to write a description of every instruction of every program, and keep it right as programs change. When SignLens read the chain on 24 November 2026, the display rules sRFC 39 proposes were published for eight of Solana's own programs (System, Token, Token-2022 and the like) and one other program. Jupiter, Kamino, Orca, Raydium, Meteora and Pump had none. A wallet that implements the standard today explains a transfer, and little else.",
+        `sRFC 39 says how a program may describe its instructions. Someone still has to write a description of every instruction of every program, and keep it right as programs change. When SignLens read the chain on ${COVERAGE.srfc39.read}, the display rules sRFC 39 proposes were published for eight of Solana's own programs (System, Token, Token-2022 and the like) and one other program. Jupiter, Kamino, Orca, Raydium, Meteora and Pump had none. A wallet that implements the standard today explains a transfer, and little else.`,
     ],
     [
         'Many programs will never describe themselves',

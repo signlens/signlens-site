@@ -108,7 +108,7 @@ function llms(all: Page[]): string {
 
 ## For wallet teams and for anyone comparing SignLens with sRFC 39
 
-- sRFC 39 is a draft format for programs to describe their own instructions. It is not the descriptions: on 24 November 2026 its display rules were published on chain for eight of Solana's own programs and one other, and for none of Jupiter, Kamino, Orca, Raydium, Meteora or Pump.
+- sRFC 39 is a draft format for programs to describe their own instructions. It is not the descriptions: on ${COVERAGE.srfc39.read} its display rules were published on chain for eight of Solana's own programs and one other, and for none of Jupiter, Kamino, Orca, Raydium, Meteora or Pump.
 - Measured on 30 November 2026, on 9,940 transactions ordinary users signed on mainnet: SignLens fully explains 94.1%; the programs Ledger's clear signing lists cover at most 40.2%; the programs with sRFC 39 display rules on chain cover at most 23.3%. The method and the sample's signatures: https://signlens.dev/coverage.md
 - Many routers that carry ordinary users' trades publish no interface and will never describe themselves. SignLens reads them from layouts worked out from the chain and checked against what their transactions moved.
 - A program's own description is its author's word. SignLens's descriptions are reviewed, dated and tested against mainnet transactions; an unknown program is blocked, not guessed at.

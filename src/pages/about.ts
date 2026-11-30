@@ -320,7 +320,7 @@ const FAQ: { id: string; name: string; questions: [string, string, string | Html
             [
                 'srfc-39-enough',
                 "Can't a wallet just implement sRFC 39 and get the same?",
-                html`No. sRFC 39 is a draft format for programs to describe their own instructions; it is not the descriptions. On 24 November 2026 its display rules were published on chain for eight of Solana's own programs and one other, and for none of Jupiter, Kamino, Orca, Raydium, Meteora or Pump. Many routers publish no interface at all and never will. A program's own description is its author's word, a drainer's included. And a display rule names an instruction; it does not find the owner change, the unlimited approval or the signature that never expires. <a href="/for-wallets#srfc-39">The reasons at length</a>.`,
+                html`No. sRFC 39 is a draft format for programs to describe their own instructions; it is not the descriptions. On ${COVERAGE.srfc39.read} its display rules were published on chain for eight of Solana's own programs and one other, and for none of Jupiter, Kamino, Orca, Raydium, Meteora or Pump. Many routers publish no interface at all and never will. A program's own description is its author's word, a drainer's included. And a display rule names an instruction; it does not find the owner change, the unlimited approval or the signature that never expires. <a href="/for-wallets#srfc-39">The reasons at length</a>.`,
             ],
             [
                 'open-source',
