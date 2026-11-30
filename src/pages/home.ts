@@ -112,7 +112,7 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 </section>
 <section class="band">
 <h2 id="for-wallets">For wallets: the same engine, on a free API</h2>
-<p>The extension is one way to use ${NAME}. The engine behind it is available to wallets: send it the transaction a dapp wants signed and it answers with a verdict, a summary, the findings and each effect in words, as JSON for your own screen. It answers on a free API with no key. It also runs inside a wallet, fully offline: the engine is one library with no network access, built as WebAssembly for desktop and browser apps and as a native library for iOS and Android, which wallet teams license. For a hardware wallet it works in the app that talks to the device.</p>
+<p>The extension is one way to use ${NAME}. The engine behind it is available to wallets: send it the transaction a dapp wants signed and it answers with a verdict, a summary, the findings and each effect in words, as JSON for your own screen. Given the user's address, it works out which token accounts are theirs and names them so, which is how it catches a swap paid to someone else's account. It answers on a free API with no key. It also runs inside a wallet, fully offline: the engine is one library with no network access, built as WebAssembly for desktop and browser apps and as a native library for iOS and Android, which wallet teams license. For a hardware wallet it works in the app that talks to the device.</p>
 <pre tabindex="0" aria-label="A request to the API">${curl()}</pre>
 <pre tabindex="0" aria-label="The answer, cut down">${answer()}</pre>
 <h3>Why a wallet does not get this by implementing sRFC 39</h3>

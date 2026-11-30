@@ -67,6 +67,7 @@ export function forWalletsPage(): Page {
 <ul>
 <li><b>Explanations of 56 Solana programs</b>, among them Jupiter, Kamino, Meteora, Raydium, Orca, Pump and the routers trading terminals use: <a href="/#works-with">the list</a>. An unknown program is reported as unknown, never guessed at.</li>
 <li><b>Findings a balance preview cannot give</b>: <a href="/warnings/token-account-owner-change">accounts given away</a>, <a href="/warnings/unlimited-token-approval">unlimited approvals</a>, <a href="/warnings/durable-nonce">signatures that never expire</a>, <a href="/warnings/address-poisoning">lookalike addresses</a>, <a href="/warnings/swap-output-elsewhere">a swap paid to someone else</a>, and a simulation that disagrees with what the bytes say.</li>
+<li><b>The user's own accounts, worked out and named</b>: from the wallet address you send, the engine derives the user's token accounts and calls them theirs ("Your USDC account"), by arithmetic and not on the dapp's word. That is how it can say that a swap pays its output to an account that is not the user's, or that the account being handed over is the user's own.</li>
 <li><b>Names checked by address</b>: a token is called USDC only when its address is Circle's.</li>
 <li><b>A document, not a picture</b>: every sentence comes with its parts, so your wallet shows it in its own design. It is worded in English or in Simplified Chinese, which a native speaker reviewed.</li>
 <li><b>Both transaction formats</b>, the versioned one with lookup tables and the newer v1.</li>
@@ -103,7 +104,7 @@ const FIELDS: [string, string][] = [
     ['transaction', 'The transaction to explain, in base64: its signatures and its message, signed or not. The only field you must send.'],
     [
         'own_keys',
-        "The user's own addresses, at most 8, so that the explanation can say \"you\" and tell the user's accounts from a stranger's.",
+        "The user's own addresses, at most 8. The explanation says \"you\" for them, and the engine derives their token accounts, so that it can tell the user's accounts from a stranger's.",
     ],
     [
         'loaded_writable, loaded_readonly',
