@@ -190,16 +190,16 @@ header.site nav a.cta:hover {
 
     header.site nav {
         margin-left: 0;
-        gap: 0 1rem;
+        gap: 0.35rem 1rem;
         font-size: 0.95rem;
     }
 
     header.site nav a {
-        padding: 0.15rem 0;
+        padding: 0.3rem 0;
     }
 
     header.site nav a.cta {
-        padding: 0.15rem 0.7rem;
+        padding: 0.3rem 0.7rem;
     }
 }
 
