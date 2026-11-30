@@ -29,7 +29,7 @@ export function howItWorksPage(): Page {
 <li><b class="badge verdict-ok">OK</b>: nothing beyond notes.</li>
 <li><b class="badge verdict-warn">Warning</b>: findings to read before you approve, shown first.</li>
 <li><b class="badge verdict-block">Blocked</b>: something critical, or an instruction SignLens cannot explain, such as one of an <a href="/warnings/unknown-program">unknown program</a>. SignLens refuses it unless you choose "Continue anyway" and confirm.</li>
-<li><b class="badge">Error</b>: no explanation, because the API was away or refused. Nothing is known about the transaction, so it is treated as blocked, never as a pass. "Try again" asks once more while the request waits.</li>
+<li><b class="badge verdict-block">Error</b>: no explanation, because the API was away or refused. Nothing is known about the transaction, so it is treated as blocked, never as a pass. "Try again" asks once more while the request waits.</li>
 </ul>
 <h2>Where the words come from</h2>
 <p>Each program SignLens explains has a reviewed description of its instructions, built from the program's published interface and checked against real mainnet transactions. The badge marks a token or an account SignLens knows by its address, from a verified token list or by deriving it, not by the name it gives itself. The engine words every sentence, in English, or in Simplified Chinese, reviewed by a native speaker, when your browser asks for it. A simulation is a claim by the Solana node that ran it: SignLens holds it against the decoded instructions, and more leaving than they state is a finding.</p>
