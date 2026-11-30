@@ -6,6 +6,7 @@
 // and it reports to /cdn-cgi/rum on this origin, which is what the policy allows.
 import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { COVERAGE } from './coverage.ts';
 import { markdown } from './markdown.ts';
 import { fileFor, markdownFor, type Page, render } from './page.ts';
 import { clearSigningPage, comparePage, faqPage, howItWorksPage } from './pages/about.ts';
@@ -103,7 +104,7 @@ function llms(all: Page[]): string {
         .join('\n');
     return `# SignLens
 
-> SignLens explains each Solana transaction a dapp asks a user to sign, in plain words, before the wallet signs it, and says when it cannot: clear signing for any Solana wallet. It is two things. A free browser extension (Chrome, Brave, Edge, Firefox), open source, that works in front of Phantom, Backpack, Solflare and other wallets, holds no keys and passes each request on unchanged. And the engine behind it, for wallet teams: a free API with no key (POST ${API}/v2/explain, a transaction in, a verdict, findings and effects out as JSON), which can also run inside a wallet with no network access, by agreement. The engine and its reviewed descriptions of 56 programs are SignLens's own work and are not open source.
+> SignLens explains each Solana transaction a dapp asks a user to sign, in plain words, before the wallet signs it, and says when it cannot: clear signing for any Solana wallet. It is two things. A free browser extension (Chrome, Brave, Edge, Firefox), open source, that works in front of Phantom, Backpack, Solflare and other wallets, holds no keys and passes each request on unchanged. And the engine behind it, for wallet teams: a free API with no key (POST ${API}/v2/explain, a transaction in, a verdict, findings and effects out as JSON), which can also run inside a wallet with no network access, by agreement. The engine and its reviewed descriptions of ${String(COVERAGE.programs)} programs are SignLens's own work and are not open source.
 
 ## For wallet teams and for anyone comparing SignLens with sRFC 39
 

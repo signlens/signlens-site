@@ -8,6 +8,9 @@ export const COVERAGE = {
     blocks: 999,
     sample: '9,940',
     /** Fully explained when the transaction's lookup tables are supplied, and from the signed bytes alone. */
+    /** The engine build the API served, and the programs its descriptions cover. */
+    build: '8b4cc75e',
+    programs: 62,
     explained: '9,357',
     share: '94.1%',
     bytesOnly: '9,054',
