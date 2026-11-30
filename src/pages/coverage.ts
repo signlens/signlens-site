@@ -47,10 +47,9 @@ ${comparisonTable()}
 <li>From each block, the successful transactions with one signer that are not votes, whose signer has no other transaction in the same block: a person does not sign twice in one block.</li>
 <li>Of those, in random order, the ones whose signer had fewer than 30 transactions in the hour before, which leaves out most bots. Up to ten are kept from each block, so that no block dominates.</li>
 </ul>
-<p>The sample is what people signed that day, not a list of programs SignLens chose: 42% of it is PumpSwap, 7% Meteora's DAMM v2, 5% a memecoin router with no published interface, 5% Jupiter. The rule for an ordinary user is rough. Some bots pass it, and they are counted.</p>
+<p>The sample is what people signed that day, not a list of programs SignLens chose: 42% of it is PumpSwap, 7% Meteora's DAMM v2, 5% a memecoin router with no published interface, 5% Jupiter.</p>
 <h2 id="rest">What it does not explain</h2>
 <p>${C.unexplained} transactions. ${C.unknownProgram} of them call a program SignLens has no description of, and those are spread over about two hundred programs, most of which appear three times or fewer in the sample. The largest, a trading terminal's own router, is 81 of them. SignLens does not guess at these: it says the program is unknown, and the extension blocks the request.</p>
-<p>Fully explained is not the same as easy to read. Seven in ten of the explained transactions trade a token that is on no verified list, and SignLens shows such a token by its address, with the amount in the token's smallest units.</p>
 <h2 id="ledger">Compared with Ledger's clear signing</h2>
 <p>Ledger's Solana app has shown the transactions of programs Ledger has reviewed in words since 16 November 2026. Ledger serves the list of those programs and their instructions publicly. On ${C.date} it named ${String(C.ledger.programs)} programs. A transaction is counted for Ledger when every instruction it carries belongs to a listed program and is one of that program's listed instructions.</p>
 <div class="table stack"><table role="table">
