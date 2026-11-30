@@ -128,8 +128,11 @@ img {
 .skip:focus {
     left: 1rem;
     top: 1rem;
+    z-index: 100;
     background: var(--ground);
-    padding: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--accent);
+    border-radius: 0.35rem;
 }
 
 header.site {
