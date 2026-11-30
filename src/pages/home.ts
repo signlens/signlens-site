@@ -60,7 +60,7 @@ export function homePage(): Page {
 <p class="lead">${NAME} is a free Solana transaction explainer: a browser extension that says in plain words what each transaction does before your wallet signs it, and blocks the ones it cannot read.</p>
 ${installButtons()}
 <ul class="trust"><li>Holds no keys</li><li><a href="${REPOSITORY}">Open-source extension</a>, built reproducibly</li><li>Works with the wallet you already use: Phantom, Backpack, Solflare and others</li></ul>
-<p class="muted fine">The extension is a beta, version ${VERSION}, for Chrome, Brave, Edge and Firefox on a computer; <a href="/privacy">it asks SignLens's server for the explanation</a>. Building a wallet? <a href="#for-wallets">The same engine, by API or inside your app</a>.</p>
+<p class="muted fine">The extension is a beta, version ${VERSION}, for Chrome, Brave, Edge and Firefox on a computer; <a href="/privacy">it asks SignLens's server for the explanation</a>.</p>
 </div>
 <div class="contrast">
 <div class="preview"><p class="label">A balance preview shows</p><p class="nothing">No tokens leave your wallet</p></div>
@@ -69,14 +69,8 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 </div>
 </section>
 <section class="band">
-<h2 id="for-wallets">Building a wallet? The same engine, on a free API</h2>
-<p>The extension is one way to use ${NAME}. The engine behind it is available to wallets: send it the transaction a dapp wants signed and it answers with a verdict, a summary, the findings and each effect in words, as JSON for your own screen. It answers on a free API with no key. It also runs inside a wallet, fully offline: the engine is one library with no network access, built as WebAssembly for desktop and browser apps and as a native library for iOS and Android, which wallet teams license. For a hardware wallet it works in the app that talks to the device.</p>
-<pre tabindex="0" aria-label="A request to the API">${curl()}</pre>
-<pre tabindex="0" aria-label="The answer, cut down">${answer()}</pre>
-<h3>Why a wallet does not get this by implementing sRFC 39</h3>
-<p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft standard for programs to describe their own instructions. It is a format; ${NAME} is the reviewed descriptions and the checks.</p>
-<ul>${WHY_NOT_ALONE.map(([name, text]) => html`<li><b>${name}.</b> ${text.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.')}</li>`)}</ul>
-<p>The extension is open source so that anyone can check what it does. The engine and its descriptions are ${NAME}'s own work: served by the API at <code>${API.replace('https://', '')}</code>, and licensed to wallets. <a href="/for-wallets">${NAME} for wallets</a>, <a href="/api">the API reference</a>, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+<h2>Building a wallet?</h2>
+<p>The extension is open source. The engine behind it is not: wallet teams use it through <a href="/api">a free API with no key</a>, or license it to run inside their wallet, fully offline. Implementing the draft standard sRFC 39 does not give a wallet the same. <a href="#for-wallets">Why, and an example to paste</a>.</p>
 </section>
 <section class="band how">
 <div>
@@ -115,6 +109,16 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 <p>SignLens explains the programs below, whichever site calls them: a Jupiter swap reads the same on jup.ag as in another site's swap widget.</p>
 <dl class="works">${WORKS_WITH.map(([project, what]) => html`<div><dt>${project}</dt><dd>${what}</dd></div>`)}</dl>
 <p>A program not on the list is shown as unknown, and its transaction blocked. SignLens is not affiliated with any of these projects; their names are their owners' trademarks.</p>
+</section>
+<section class="band">
+<h2 id="for-wallets">For wallets: the same engine, on a free API</h2>
+<p>The extension is one way to use ${NAME}. The engine behind it is available to wallets: send it the transaction a dapp wants signed and it answers with a verdict, a summary, the findings and each effect in words, as JSON for your own screen. It answers on a free API with no key. It also runs inside a wallet, fully offline: the engine is one library with no network access, built as WebAssembly for desktop and browser apps and as a native library for iOS and Android, which wallet teams license. For a hardware wallet it works in the app that talks to the device.</p>
+<pre tabindex="0" aria-label="A request to the API">${curl()}</pre>
+<pre tabindex="0" aria-label="The answer, cut down">${answer()}</pre>
+<h3>Why a wallet does not get this by implementing sRFC 39</h3>
+<p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft standard for programs to describe their own instructions. It is a format; ${NAME} is the reviewed descriptions and the checks.</p>
+<ul>${WHY_NOT_ALONE.map(([name, text]) => html`<li><b>${name}.</b> ${text.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.')}</li>`)}</ul>
+<p>The extension is open source so that anyone can check what it does. The engine and its descriptions are ${NAME}'s own work: served by the API at <code>${API.replace('https://', '')}</code>, and licensed to wallets. <a href="/for-wallets">${NAME} for wallets</a>, <a href="/api">the API reference</a>, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
 </section>
 <section class="band">
 <h2>What it isn't</h2>
