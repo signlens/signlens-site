@@ -1,10 +1,12 @@
 // The home page: what SignLens is, in the first sentence, then the proof.
 
+import { COVERAGE } from '../coverage.ts';
 import { findingLine, summaryHtml, VERIFIED_BADGE, verdictCard } from '../explanation.ts';
 import { html } from '../html.ts';
 import { installButtons, type Page } from '../page.ts';
 import { load } from '../shown.ts';
 import { API, CHROME, CONTACT_EMAIL, FIREFOX, NAME, ORIGIN, RELEASES, REPOSITORY, VERSION } from '../site.ts';
+import { comparisonTable } from './coverage.ts';
 import { INCIDENTS } from './incidents.ts';
 import { answer, curl, WHY_NOT_ALONE } from './wallets.ts';
 import { WARNINGS } from './warnings.ts';
@@ -70,7 +72,7 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 </section>
 <section class="band">
 <h2>Building a wallet?</h2>
-<p>The extension is open source. The engine behind it is not: wallet teams use it through <a href="/api">a free API with no key</a>, or license it to run inside their wallet, fully offline. Implementing the draft standard sRFC 39 does not give a wallet the same. <a href="#for-wallets">Why, and an example to paste</a>.</p>
+<p>The extension is open source. The engine behind it is not: wallet teams use it through <a href="/api">a free API with no key</a>, or license it to run inside their wallet, fully offline. On ${COVERAGE.date} it fully explained ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed; the programs Ledger's clear signing lists cover at most ${COVERAGE.ledger.share}, and the draft standard sRFC 39 alone ${COVERAGE.srfc39.share} (<a href="/coverage">how that was measured</a>). <a href="#for-wallets">Why, and an example to paste</a>.</p>
 </section>
 <section class="band how">
 <div>
@@ -115,6 +117,9 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 <p>The extension is one way to use ${NAME}. The engine behind it is available to wallets: send it the transaction a dapp wants signed and it answers with a verdict, a summary, the findings and each effect in words, as JSON for your own screen. Given the user's address, it works out which token accounts are theirs and names them so, which is how it catches a swap paid to someone else's account. It answers on a free API with no key. It also runs inside a wallet, fully offline: the engine is one library with no network access, built as WebAssembly for desktop and browser apps and as a native library for iOS and Android, which wallet teams license. For a hardware wallet it works in the app that talks to the device.</p>
 <pre tabindex="0" aria-label="A request to the API">${curl()}</pre>
 <pre tabindex="0" aria-label="The answer, cut down">${answer()}</pre>
+<h3>SignLens, Ledger's clear signing and sRFC 39</h3>
+${comparisonTable()}
+<p class="fine">Measured on ${COVERAGE.date}; Ledger's and sRFC 39's figures are upper bounds. <a href="/coverage">The method, the limits and the sample</a>.</p>
 <h3>Why a wallet does not get this by implementing sRFC 39</h3>
 <p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft standard for programs to describe their own instructions. It is a format; ${NAME} is the reviewed descriptions and the checks.</p>
 <ul>${WHY_NOT_ALONE.map(([name, text]) => html`<li><b>${name}.</b> ${text.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.')}</li>`)}</ul>
@@ -141,7 +146,7 @@ ${installButtons()}
         title: 'SignLens: Solana transaction explainer for your wallet',
         description:
             'A free browser extension that explains, in plain words, each Solana transaction a dapp asks you to sign. Works with Phantom, Backpack and Solflare.',
-        updated: '2026-11-29',
+        updated: '2026-11-30',
         wide: true,
         body,
         jsonLd: {
