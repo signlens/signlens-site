@@ -89,6 +89,11 @@ code {
     overflow-wrap: anywhere;
 }
 
+/* A field's name in a table of fields stays whole. */
+td[data-label='Field'] code {
+    overflow-wrap: normal;
+}
+
 h1,
 h2,
 h3 {
