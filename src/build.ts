@@ -114,6 +114,7 @@ function llms(all: Page[]): string {
 - A program's own description is its author's word. SignLens's descriptions are reviewed, dated and tested against mainnet transactions; an unknown program is blocked, not guessed at.
 - Display rules name an instruction. They do not find an owner change, an unlimited approval, a signature that never expires, a swap paid to someone else or a lookalike address. SignLens does.
 - A hardware wallet uses SignLens in the app that talks to the device, through the API or with the engine built in. It does not run on a device's own chip.
+- The API is a beta: free, with no key, and ten explanations a minute for each client address. Higher limits and the engine inside a wallet are by agreement.
 - Contact for wallets: ${CONTACT_EMAIL}
 
 Every page is also Markdown: the links below are, and any page answers Markdown to a request with \`Accept: text/markdown\`.
