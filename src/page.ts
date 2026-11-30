@@ -103,7 +103,7 @@ ${page.jsonLd ? raw(`<script type="application/ld+json">${JSON.stringify(page.js
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="site"><div class="bar">
-<a class="brand" href="/"><img src="/icon.svg" alt="" width="28" height="28">${NAME}</a>
+<a class="brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/icon.svg"><img src="/icon-light.svg" alt="" width="28" height="28"></picture>${NAME}</a>
 <nav aria-label="Site">${NAV.map(([href, label]) => html`<a href="${href}"${current(page.path, href) ? raw(' aria-current="page"') : ''}>${label}</a>`)}<a class="cta" href="/install"${current(page.path, '/install') ? raw(' aria-current="page"') : ''}>Install</a></nav>
 </div></header>
 <main id="main"${page.wide ? raw(' class="wide"') : ''}>
