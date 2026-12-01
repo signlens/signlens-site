@@ -165,7 +165,7 @@ export function apiPage(): Page {
 <li>Ten explanations a minute for each client address. Past that the answer is <code>429</code> with <code>Retry-After</code>. For more, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
 <li>The API answers no cross-origin request from a web page's script: call it from your server, your app, or an extension's background.</li>
 <li>A <code>POST</code> must say <code>Content-Type: application/json</code>, or it is refused with <code>415</code>.</li>
-<li>This is a beta: it comes with no promise of availability. A client must treat anything but a <code>200</code> as "no explanation", never as a pass.</li>
+<li>This is a beta. A client must treat anything but a <code>200</code> as "no explanation", never as a pass.</li>
 </ul>
 <h2 id="errors">Errors</h2>
 <p>An error is <code>{"schema": "signlens-api-error/1", "error": {"code": "…", "message": "…"}}</code>, with status <code>400</code> for a request the engine refuses and <code>429</code> for one past a limit. Act on the <code>code</code>; the <code>message</code> is written to be shown.</p>
