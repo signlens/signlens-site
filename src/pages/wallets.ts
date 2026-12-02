@@ -126,6 +126,10 @@ const FIELDS: [string, string][] = [
         "What you saw when you simulated the transaction: whether it failed, and each account's balance change. The engine holds it against what the bytes say and reports a disagreement; it can never improve the verdict.",
     ],
     [
+        'token_accounts',
+        'The token accounts among the accounts of the transaction, as you read them from an RPC, each with its mint. The engine tells from them which are the user\'s. <a href="#token-accounts">How to fill it</a>.',
+    ],
+    [
         'contacts',
         "The user's address book, at most 64 names and addresses, so that transfers name who is paid and lookalikes of a contact are found. A stand-in can be sent in place of each name.",
     ],
@@ -147,6 +151,20 @@ export function apiPage(): Page {
 <tbody role="rowgroup">${FIELDS.map(([name, what]) => html`<tr role="row"><td role="cell" data-label="Field"><code>${name}</code></td><td role="cell" data-label="What it is">${html([what] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
 </table></div>
 <p>Every field but <code>transaction</code> is optional. A field the API does not know is an error, so that a misspelt one is not silently dropped. A request is at most 512 KiB.</p>
+<h2 id="token-accounts">Token accounts you read</h2>
+<p>If you read the transaction's accounts from an RPC, for a simulation or a balance preview, send what you found:</p>
+<pre tabindex="0" aria-label="The token accounts field">"token_accounts": {
+  "read": [
+    { "address": "&lt;a token account&gt;", "mint": "&lt;its mint&gt;" }
+  ],
+  "unread": []
+}</pre>
+<dl class="facts">
+<dt><code>read</code></dt><dd>Each account that is a token account, of the Token program or of Token-2022, with the mint it holds. At most 256.</dd>
+<dt><code>unread</code></dt><dd>Each account you asked for and could not read, at most 256. The engine will try to derive whether any of them is the user's.</dd>
+</dl>
+<p>Read every account the transaction names, the ones its lookup tables load included; the signers and the programs it calls can be left out. An account that is not a token account goes in neither list.</p>
+<p>A mint you send is checked, not trusted: an account is called the user's only when its address follows from the user's address and that mint. The user's accounts of tokens no list names are known as theirs this way too.</p>
 <h2 id="answer">The answer</h2>
 <p>A document with <code>"schema": "signlens-explanation/2"</code>:</p>
 <pre tabindex="0" aria-label="The answer">${answer()}</pre>
@@ -178,7 +196,7 @@ export function apiPage(): Page {
         title: 'The SignLens API: explain a Solana transaction',
         description:
             'POST a Solana transaction, get its explanation as JSON: verdict, summary, findings and effects. Free to try, no key. Fields, limits and errors.',
-        updated: '2026-11-29',
+        updated: '2026-12-02',
         body,
     };
 }
