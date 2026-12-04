@@ -207,7 +207,7 @@ const FAQ: { id: string; name: string; questions: [string, string, string | Html
             ],
             ['cost', 'Does it cost anything?', 'No. The extension is free, and open source under the Apache 2.0 licence.'],
             ['phone', 'Does it work on my phone?', 'No. It is an extension for desktop Chrome, Brave, Edge and Firefox.'],
-            ['chains', 'Which chains?', 'Solana mainnet today. SignLens is built so that other chains can be added, and Ethereum is next.'],
+            ['chains', 'Which chains?', 'Solana mainnet and, early, Ethereum and Base.'],
             [
                 'language',
                 'Is SignLens in my language?',

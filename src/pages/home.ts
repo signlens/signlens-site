@@ -132,7 +132,7 @@ ${comparisonTable()}
 <li><b>Not a guarantee.</b> OK means SignLens read every instruction and found nothing to warn about, not that a trade is a good one or a token worth holding. If an explanation looks wrong, press Wrong under it and say why.</li>
 <li><b>Not a guess.</b> What it cannot read, it says it cannot read, and a program it does not know blocks the request. A simulation, or an account it reads, is shown as the claim of the Solana node that gave it, not as fact.</li>
 <li><b>The extension is not offline, in this beta.</b> It asks SignLens's server for the explanation, and the server sees the transaction; <a href="/privacy">the privacy page</a> says what it keeps. The engine itself needs no network, and <a href="/for-wallets#ways">runs offline inside a wallet</a>.</li>
-<li><b>Not on every chain yet.</b> SignLens explains Solana mainnet today. Ethereum and Base are built and being tested with real wallets, and come next. It runs in Chrome, Brave, Edge and Firefox on a computer.</li>
+<li><b>Not on every chain yet.</b> SignLens explains Solana mainnet and, early, Ethereum and Base. It runs in Chrome, Brave, Edge and Firefox on a computer.</li>
 </ul>
 </section>
 <section class="band get">
