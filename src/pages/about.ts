@@ -207,7 +207,7 @@ const FAQ: { id: string; name: string; questions: [string, string, string | Html
             [
                 'what',
                 'What is SignLens?',
-                'A free browser extension for Chrome, Brave, Edge and Firefox that explains, in plain words, each Solana transaction a dapp asks you to sign, before your wallet signs it, and warns about what a balance preview cannot show.',
+                'A free browser extension for Chrome, Brave, Edge and Firefox that explains, in plain words, each Solana transaction a dapp asks you to sign, before your wallet signs it, and warns about what a balance preview cannot show. It explains Ethereum and Base requests too, early.',
             ],
             ['cost', 'Does it cost anything?', 'No. The extension is free, and open source under the Apache 2.0 licence.'],
             ['phone', 'Does it work on my phone?', 'No. It is an extension for desktop Chrome, Brave, Edge and Firefox.'],

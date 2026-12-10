@@ -5,7 +5,7 @@ import { CHROME, FIREFOX, RELEASES, REPOSITORY, SECURITY_EMAIL, SITE_REPOSITORY,
 
 export function installPage(): Page {
     const body = html`<h1>Install SignLens</h1>
-<p class="lead">SignLens ${VERSION} is a free beta for desktop Chrome, Brave and Edge (version 111 or later) and Firefox (140 or later). It is on the Chrome Web Store and on Firefox Add-ons.</p>
+<p class="lead">SignLens ${VERSION} is a free beta for desktop Chrome, Brave and Edge (version 111 or later) and Firefox (140 or later). It is on the Chrome Web Store and on Firefox Add-ons. It explains what dapps ask you to sign on Solana and, early, on Ethereum and Base.</p>
 ${installButtons()}
 <p class="muted fine">Brave installs it from the Chrome Web Store too, and so does Edge once you choose "Allow extensions from other stores" in the banner at the top of the store.</p>
 <h2>Then connect through SignLens</h2>
@@ -25,7 +25,7 @@ ${installButtons()}
     return {
         path: '/install',
         title: 'Install SignLens for Chrome and Firefox',
-        description: `Install the SignLens ${VERSION} beta from the Chrome Web Store for Chrome, Brave and Edge, or from Firefox Add-ons, and connect it in front of your Solana wallet.`,
+        description: `Install the SignLens ${VERSION} beta from the Chrome Web Store for Chrome, Brave and Edge, or from Firefox Add-ons, and connect it in front of your wallet.`,
         updated: '2026-11-10',
         body,
     };

@@ -72,7 +72,7 @@ export function homePage(): Page {
     const body = html`<section class="hero">
 <div>
 <h1>Know what you're signing on Solana</h1>
-<p class="lead">${NAME} is a free Solana transaction explainer: a browser extension that says in plain words what each transaction does before your wallet signs it, and blocks the ones it cannot read.</p>
+<p class="lead">${NAME} is a free Solana transaction explainer: a browser extension that says in plain words what each transaction does before your wallet signs it, and blocks the ones it cannot read. It explains Ethereum and Base requests too, early.</p>
 ${installButtons()}
 <ul class="trust"><li>Holds no keys</li><li><a href="${REPOSITORY}">Open-source extension</a>, built reproducibly</li><li>Works with the wallet you already use: Phantom, Backpack, Solflare and others</li></ul>
 <p class="muted fine">The extension is a beta, version ${VERSION}, for Chrome, Brave, Edge and Firefox on a computer; <a href="/privacy">it asks SignLens's server for the explanation</a>.</p>
@@ -163,9 +163,9 @@ ${installButtons()}
 </section>`;
     return {
         path: '/',
-        title: 'SignLens: Solana transaction explainer for your wallet',
+        title: 'SignLens: Solana transaction explainer, and early for Ethereum',
         description:
-            'A free browser extension that explains, in plain words, each Solana transaction a dapp asks you to sign. Works with Phantom, Backpack and Solflare.',
+            'A free browser extension that explains, in plain words, each Solana transaction a dapp asks you to sign, and, early, Ethereum and Base requests.',
         updated: '2026-12-10',
         wide: true,
         body,
@@ -185,7 +185,7 @@ ${installButtons()}
                     '@type': 'SoftwareApplication',
                     name: NAME,
                     description:
-                        'A browser extension that explains each Solana transaction a dapp asks you to sign, in plain words, before your wallet signs it.',
+                        'A browser extension that explains each Solana transaction a dapp asks you to sign, in plain words, before your wallet signs it, and, early, Ethereum and Base requests.',
                     applicationCategory: 'SecurityApplication',
                     operatingSystem: 'Chrome, Firefox',
                     softwareVersion: VERSION,
