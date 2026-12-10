@@ -1,6 +1,7 @@
 // For wallet teams: what the engine behind the extension gives a wallet, the
 // API to try it with, and why display rules alone do not replace it.
 
+import { asked } from '../asked.ts';
 import { COVERAGE } from '../coverage.ts';
 import { html } from '../html.ts';
 import type { Page } from '../page.ts';
@@ -21,15 +22,7 @@ export function curl(): string {
 
 /** What the API answered for it, cut down to what a wallet shows first. */
 export function answer(): string {
-    const { explanation } = load(EXAMPLE).recording;
-    const finding = explanation.findings[0];
-    const short = {
-        schema: explanation.schema,
-        verdict: explanation.verdict,
-        summary: { text: explanation.summary?.text },
-        findings: finding ? [{ code: finding.code, severity: finding.severity, message: { text: finding.message.text } }] : [],
-    };
-    return JSON.stringify(short, null, 2);
+    return short(load(EXAMPLE).recording.explanation as unknown as Record<string, unknown>);
 }
 
 /** Why a wallet that reads display rules itself does not get the same result; the home page and the FAQ say it shorter. */
@@ -59,6 +52,38 @@ export const WHY_NOT_ALONE: [string, string][] = [
         "Routers are upgraded without notice and new programs take over traffic within weeks. SignLens measures what share of ordinary users' transactions it fully explains on dated samples of mainnet, publishes the result with the sample's signatures, and works through what is left.",
     ],
 ];
+
+/** The request the Ethereum examples ask about: a permit that lets its spender take every USDC of the account. */
+const ETHEREUM_EXAMPLE = 'ethereum-permit';
+
+/** An answer cut down to what a wallet shows first: the verdict, the summary and the first finding. */
+function short(explanation: Record<string, unknown>, more: Record<string, unknown> = {}): string {
+    const e = explanation as {
+        schema: string;
+        verdict: string;
+        summary?: { text: string };
+        findings: { code: string; severity: string; message: { text: string } }[];
+    };
+    const finding = e.findings[0];
+    return JSON.stringify(
+        {
+            schema: e.schema,
+            ...more,
+            verdict: e.verdict,
+            summary: { text: e.summary?.text },
+            findings: finding ? [{ code: finding.code, severity: finding.severity, message: { text: finding.message.text } }] : [],
+        },
+        null,
+        2,
+    );
+}
+
+/** The Ethereum request as a wallet would send it, for a shell. */
+function evmCurl(): string {
+    const { path, body } = asked(ETHEREUM_EXAMPLE);
+    const lines = Object.entries(body).map(([name, value]) => `"${name}": ${JSON.stringify(value)}`);
+    return `curl ${API}${path} \\\n  -H 'Content-Type: application/json' \\\n  -d '{${lines.join(',\n       ')}}'`;
+}
 
 export function forWalletsPage(): Page {
     const body = html`<h1>SignLens for wallets</h1>
@@ -140,10 +165,45 @@ const FIELDS: [string, string][] = [
     ],
 ];
 
+const EVM_FIELDS: [string, string][] = [
+    [
+        'method',
+        'The method the dapp called: <code>personal_sign</code>, <code>eth_signTypedData_v4</code> or <code>eth_sendTransaction</code>.',
+    ],
+    ['params', 'Its parameters, as the dapp passed them.'],
+    [
+        'chain_id',
+        'The chain the wallet is on, as a number or as the hexadecimal text <code>eth_chainId</code> returns: 1 for Ethereum, 8453 for Base.',
+    ],
+    ['account', 'The user\'s account that would sign. The explanation says "you" for it.'],
+    ['own_accounts', "The user's other accounts, at most 8, so that a transfer between them reads as the user's own."],
+    [
+        'origin',
+        'The origin of the page that asks, such as <code>https://app.example</code>. A sign-in message for another site is a finding.',
+    ],
+    [
+        'implementations',
+        'For each upgradeable contract the request calls, the address of the code it runs now, as you read it from an RPC: an object of at most 8, proxy to implementation. A call is explained only when that is the code SignLens reviewed.',
+    ],
+    [
+        'positions',
+        "The Uniswap liquidity positions the request names, as you read them from an RPC, at most 8: for each position manager, each position number with its pool's two tokens.",
+    ],
+    ['locale, render', 'As for a Solana transaction.'],
+];
+
 export function apiPage(): Page {
     const body = html`<h1>The SignLens API</h1>
-<p class="lead">The API the SignLens extension uses is open to try: send a Solana transaction, get its explanation as JSON. No key, no sign-up. <a href="/for-wallets">What it is for</a>.</p>
-<h2 id="explain">Explain a transaction</h2>
+<p class="lead">The SignLens API explains what a wallet is asked to sign: send a Solana transaction, or, early, an Ethereum or Base request, and get its explanation as JSON, with a verdict, a summary, the findings and each effect in words. It is the API the SignLens extension uses, open to try with no key and no sign-up. <a href="/for-wallets">What it is for</a>.</p>
+<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Endpoint</th><th scope="col" role="columnheader">Send</th><th scope="col" role="columnheader">Get</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Endpoint"><a href="#explain"><code>POST /v2/explain</code></a></td><td role="cell" data-label="Send">A Solana transaction</td><td role="cell" data-label="Get">Its explanation</td></tr>
+<tr role="row"><td role="cell" data-label="Endpoint"><a href="#ethereum"><code>POST /v2/explain/evm</code></a></td><td role="cell" data-label="Send">An Ethereum or Base wallet request</td><td role="cell" data-label="Get">Its explanation</td></tr>
+<tr role="row"><td role="cell" data-label="Endpoint"><a href="#status"><code>GET /v1/health</code></a></td><td role="cell" data-label="Send"></td><td role="cell" data-label="Get">The engine and the build that is serving</td></tr>
+</tbody></table></div>
+<p>The base address is <code>${API}</code>.</p>
+<h2 id="explain">Explain a Solana transaction</h2>
 <p><code>POST ${API}/v2/explain</code>, with a JSON body and <code>Content-Type: application/json</code>:</p>
 <pre tabindex="0" aria-label="The request">${curl()}</pre>
 <div class="table stack"><table role="table">
@@ -165,6 +225,21 @@ export function apiPage(): Page {
 </dl>
 <p>Read every account the transaction names, the ones its lookup tables load included; the signers and the programs it calls can be left out. An account that is not a token account goes in neither list.</p>
 <p>A mint you send is checked, not trusted: an account is called the user's only when its address follows from the user's address and that mint. The user's accounts of tokens no list names are known as theirs this way too.</p>
+<h2 id="ethereum">Explain an Ethereum or Base request</h2>
+<p><code>POST ${API}/v2/explain/evm</code>. The body is the request the dapp made to the wallet, as it made it, with what the wallet knows beside it. This one asks the user to sign a permit: a message, which moves nothing when it is signed.</p>
+<pre tabindex="0" aria-label="The Ethereum request">${evmCurl()}</pre>
+<p>The answer, cut down to its first fields:</p>
+<pre tabindex="0" aria-label="The answer to the Ethereum request">${short(asked(ETHEREUM_EXAMPLE).answer, { chain: asked(ETHEREUM_EXAMPLE).answer.chain })}</pre>
+<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Field</th><th scope="col" role="columnheader">What it is</th></tr></thead>
+<tbody role="rowgroup">${EVM_FIELDS.map(([name, what]) => html`<tr role="row"><td role="cell" data-label="Field"><code>${name}</code></td><td role="cell" data-label="What it is">${html([what] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
+</table></div>
+<p>Only <code>method</code> and <code>params</code> are required. The answer is the same document as for Solana, with <code>"chain"</code> set to <code>eip155:1</code> for Ethereum or <code>eip155:8453</code> for Base.</p>
+<dl class="facts">
+<dt>Signatures</dt><dd><code>personal_sign</code> and <code>eth_signTypedData_v4</code>: a text, a Sign-In with Ethereum message with its site checked against <code>origin</code>, token permits, Permit2 allowances and transfers, UniswapX and Seaport orders, Safe transactions, and authorizations on Morpho.</dd>
+<dt>Transactions</dt><dd><code>eth_sendTransaction</code>: a send of ETH; a token's or an NFT's transfer or approval; wrapping ETH; swaps through Uniswap's routers and 1inch; Uniswap v3 and v4 liquidity positions; Aave v3's pool and its gateway for ETH; Morpho; taking or cancelling a Seaport order; Relay deposits.</dd>
+<dt>Everything else</dt><dd>Answered <code>200</code> with a verdict of <code>block</code>, or of <code>warn</code> for a call shown in the words its app publishes for it. A method that signs or sends nothing is an error with <code>400</code>.</dd>
+</dl>
 <h2 id="answer">The answer</h2>
 <p>A document with <code>"schema": "signlens-explanation/2"</code>:</p>
 <pre tabindex="0" aria-label="The answer">${answer()}</pre>
@@ -180,7 +255,7 @@ export function apiPage(): Page {
 <p>Each message has its <code>text</code> and its <code>parts</code>, in which an amount, a token or an address is a value of its own, so that a wallet can draw it its own way.</p>
 <h2 id="limits">Limits</h2>
 <ul>
-<li>Ten explanations a minute for each client address. Past that the answer is <code>429</code> with <code>Retry-After</code>. For more, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
+<li>Ten explanations a minute for each client address, Solana and Ethereum together. Past that the answer is <code>429</code> with <code>Retry-After</code>. For more, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
 <li>The API answers no cross-origin request from a web page's script: call it from your server, your app, or an extension's background.</li>
 <li>A <code>POST</code> must say <code>Content-Type: application/json</code>, or it is refused with <code>415</code>.</li>
 <li>This is a beta. A client must treat anything but a <code>200</code> as "no explanation", never as a pass.</li>
@@ -193,10 +268,10 @@ export function apiPage(): Page {
 <p>For each request the API logs the time, the verdict, the finding codes, the program names and a hash of the transaction's message, not the transaction. <a href="/privacy">The privacy page</a> has the rest.</p>`;
     return {
         path: '/api',
-        title: 'The SignLens API: explain a Solana transaction',
+        title: 'The SignLens API: explain a Solana or Ethereum request',
         description:
-            'POST a Solana transaction, get its explanation as JSON: verdict, summary, findings and effects. Free to try, no key. Fields, limits and errors.',
-        updated: '2026-12-02',
+            'POST a Solana transaction or an Ethereum request, get its explanation as JSON: verdict, summary, findings, effects. Free to try, no key. Fields and limits.',
+        updated: '2026-12-10',
         body,
     };
 }

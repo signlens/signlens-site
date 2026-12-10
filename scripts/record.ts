@@ -2,9 +2,11 @@
 // transactions/ (or of the slugs given): `recordings/<slug>.json`, the
 // explanation and the engine that wrote it. The site shows only what is
 // recorded, so a change to the engine shows up as a diff here first.
+// It records the same way what the API answers each request under
+// requests/ (an Ethereum request, a policy check): `answers/<slug>.json`.
 //
 //   SIGNLENS_API_URL=http://127.0.0.1:8787 npm run record [-- slug …]
-import { readdirSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readTransaction } from '../src/transaction.ts';
 
 const api = (process.env.SIGNLENS_API_URL ?? 'http://127.0.0.1:8787').replace(/\/+$/, '');
@@ -46,4 +48,24 @@ for (const slug of slugs) {
         `${JSON.stringify({ recorded, engine, explanation: answer }, null, 2)}\n`,
     );
     console.log(`${slug}: ${(answer as { verdict?: string }).verdict}`);
+}
+
+const requests = new URL('../requests/', import.meta.url);
+const asked = readdirSync(requests)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => f.slice(0, -5))
+    .filter((slug) => wanted.length === 0 || wanted.includes(slug))
+    .sort();
+
+for (const slug of asked) {
+    const request = JSON.parse(readFileSync(new URL(`${slug}.json`, requests), 'utf8')) as { path: string; body: unknown };
+    const response = await fetch(`${api}${request.path}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(request.body),
+    });
+    const answer = (await response.json()) as { error?: { message: string }; verdict?: string; decision?: string };
+    if (!response.ok || answer.error) throw new Error(`${slug}: ${response.status} ${answer.error?.message ?? ''}`);
+    writeFileSync(new URL(`../answers/${slug}.json`, import.meta.url), `${JSON.stringify({ recorded, engine, answer }, null, 2)}\n`);
+    console.log(`${slug}: ${answer.decision ?? answer.verdict}`);
 }

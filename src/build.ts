@@ -6,6 +6,7 @@
 // and it reports to /cdn-cgi/rum on this origin, which is what the policy allows.
 import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { asked, usedRequests } from './asked.ts';
 import { COVERAGE } from './coverage.ts';
 import { markdown } from './markdown.ts';
 import { fileFor, markdownFor, type Page, render } from './page.ts';
@@ -58,6 +59,12 @@ function check(all: Page[]): void {
         if (!shownSlugs.has(slug)) throw new Error(`transactions/${slug}.b64: no page shows it`);
         const { tx, recording } = load(slug);
         if (recording.explanation.raw?.digest !== tx.digest) throw new Error(`recordings/${slug}.json: it explains other bytes`);
+    }
+    const shownRequests = new Set(usedRequests());
+    for (const file of readdirSync(new URL('../requests/', import.meta.url))) {
+        const slug = file.slice(0, -'.json'.length);
+        if (!shownRequests.has(slug)) throw new Error(`requests/${file}: no page shows it`);
+        if (typeof asked(slug).answer !== 'object') throw new Error(`answers/${file}: it holds no answer`);
     }
 }
 

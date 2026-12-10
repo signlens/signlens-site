@@ -37,6 +37,7 @@ npm test         # builds, then checks every link, page head, the sitemap, the M
 | `src/markdown.ts` | a page's main column as Markdown, for agents: written beside its HTML as `faq.md`, `examples/index.html.md` |
 | `transactions/` | the transactions the site shows: mainnet ones with their signature, constructed ones marked so |
 | `recordings/` | what a SignLens API answered for each, written by `npm run record` |
+| `requests/`, `answers/` | the other requests the site shows (an Ethereum request), each as the path and body sent, and what a SignLens API answered, written by `npm run record` too and read through `src/asked.ts` |
 | `static/` | the stylesheet, the icons and the images, copied as they are |
 | `design/og.html` | the social preview, rendered into `static/images/og.png` |
 | `wrangler.jsonc` | the Workers configuration: `dist/` as static assets, 404s from `404.html`, no `workers.dev` copy |
@@ -63,8 +64,13 @@ site goes out:
 SIGNLENS_API_URL=http://127.0.0.1:8787 npm run record -- <slug>
 ```
 
+The same holds for a request that is not a Solana transaction, such as
+the Ethereum request on the API's page: `requests/<slug>.json` holds the
+path and the body, a page shows it with `asked('<slug>')`, and `npm run
+record -- <slug>` writes the answer to `answers/<slug>.json`.
+
 The build refuses a recording whose digest is not its transaction's, and
-a transaction no page shows. Re-recording everything after an engine
+a transaction no page shows. It refuses a request no page shows as well. Re-recording everything after an engine
 change (`npm run record`) shows what changed on the site as a diff.
 
 ## Deploying
