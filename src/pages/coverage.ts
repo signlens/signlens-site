@@ -75,6 +75,7 @@ ${comparisonTable()}
         description:
             "SignLens fully explains 94.1% of 9,940 ordinary users' Solana transactions, 30 November 2026. Ledger's clear signing: at most 40.2%. sRFC 39 alone: 23.3%.",
         updated: C.iso,
+        section: 'wallets',
         body,
         sources: [
             [

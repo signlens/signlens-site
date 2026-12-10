@@ -30,7 +30,7 @@ npm test         # builds, then checks every link, page head, the sitemap, the M
 |---|---|
 | `src/build.ts` | the build: every page into `dist/`, and the checks that refuse a recording that explains other bytes or that no page shows |
 | `src/page.ts` | a page, and the shell every page is rendered in |
-| `src/pages/` | the pages: home, examples, warnings, incidents, how it works, clear signing, the comparison, the FAQ, install, privacy, security, 404 |
+| `src/pages/` | the pages, each in one of the site's sections, which sets its menu: for people with a browser wallet (home, examples, warnings, incidents, how it works, clear signing, the comparison, the FAQ, install, privacy, security), and for wallet teams (the overview, sRFC 39, coverage, the API, the engine); and the 404 |
 | `src/explanation.ts` | an explanation (`signlens-explanation/2`) as the SignLens window shows it, in HTML: the engine's words, with the amounts and addresses they name laid out as the extension's `src/ui/render.ts` lays them out |
 | `src/transaction.ts` | a transaction file: its header lines and its bytes |
 | `src/html.ts` | HTML from template literals, escaping what is interpolated |

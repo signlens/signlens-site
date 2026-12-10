@@ -16,7 +16,7 @@ import { examplePages } from './pages/examples.ts';
 import { homePage } from './pages/home.ts';
 import { incidentPages } from './pages/incidents.ts';
 import { installPage, notFoundPage, privacyPage, securityPage } from './pages/info.ts';
-import { apiPage, forWalletsPage } from './pages/wallets.ts';
+import { apiPage, enginePage, forWalletsPage, srfc39Page } from './pages/wallets.ts';
 import { warningPages } from './pages/warnings.ts';
 import { load, used } from './shown.ts';
 import { API, CONTACT_EMAIL, CONTENT_SIGNAL, ORIGIN, SECURITY_EMAIL } from './site.ts';
@@ -34,7 +34,9 @@ export function pages(): Page[] {
         comparePage(),
         coveragePage(),
         forWalletsPage(),
+        srfc39Page(),
         apiPage(),
+        enginePage(),
         faqPage(),
         installPage(),
         privacyPage(),

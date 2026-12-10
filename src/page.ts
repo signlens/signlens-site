@@ -20,7 +20,12 @@ export interface Page {
     wide?: boolean;
     /** Left out of the sitemap (the 404 page). */
     hidden?: boolean;
+    /** Whose part of the site the page is in, which sets its menu and what it ends with; the extension's when left out. */
+    section?: Section;
 }
+
+/** The site's readers: people with a browser wallet, and teams building a wallet. */
+export type Section = 'extension' | 'wallets';
 
 /** The file a path is written to under dist/. */
 export function fileFor(path: string): string {
@@ -39,17 +44,35 @@ export function installButtons(more: Html | string = ''): Html {
     return html`<div class="actions"><a class="button primary" href="${CHROME}">Add to Chrome</a><a class="button primary" href="${FIREFOX}">Add to Firefox</a>${more}</div>`;
 }
 
-const NAV: [string, string][] = [
-    ['/examples/', 'Examples'],
-    ['/warnings/', 'Warnings'],
-    ['/incidents/', 'Incidents'],
-    ['/how-it-works', 'How it works'],
-    ['/faq', 'FAQ'],
-    ['/for-wallets', 'For wallets'],
+/** The parts of the site, in the first row of every page's menu. */
+const SECTIONS: [Section, string, string][] = [
+    ['extension', '/', 'Browser extension'],
+    ['wallets', '/for-wallets', 'For wallets'],
 ];
 
-/** The API's page ends with whom to write to, not with the extension; the page for wallets says it itself. */
-const FOR_WALLETS = ['/api', '/coverage'];
+/** Each part's own menu, and the link that stands out at its end. */
+const NAV: Record<Section, { links: [string, string][]; cta: [string, string] }> = {
+    extension: {
+        links: [
+            ['/examples/', 'Examples'],
+            ['/warnings/', 'Warnings'],
+            ['/incidents/', 'Incidents'],
+            ['/how-it-works', 'How it works'],
+            ['/faq', 'FAQ'],
+        ],
+        cta: ['/install', 'Install'],
+    },
+    wallets: {
+        links: [
+            ['/for-wallets', 'Overview'],
+            ['/srfc-39', 'Beyond sRFC 39'],
+            ['/coverage', 'Coverage'],
+            ['/api', 'API'],
+            ['/engine', 'Engine'],
+        ],
+        cta: ['/for-wallets#contact', 'Contact'],
+    },
+};
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -77,8 +100,18 @@ function current(path: string, href: string): string | null {
     return path === href || (href.endsWith('/') && path.startsWith(href)) ? 'page' : null;
 }
 
+/** What a page ends with: the way in for its reader. */
+function next(page: Page, section: Section): Html | string {
+    if (page.hidden || page.path === '/' || page.path === '/install' || page.path === '/for-wallets') return '';
+    if (section === 'wallets')
+        return html`<p class="next">Building a wallet? <a href="/for-wallets">What SignLens gives a wallet</a>, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`;
+    return html`<p class="next">Try it: <a href="/install">install SignLens</a> for Chrome or Firefox.</p>`;
+}
+
 export function render(page: Page): string {
     const url = `${ORIGIN}${page.path}`;
+    const section = page.section ?? 'extension';
+    const menu = NAV[section];
     const doc = html`<!doctype html>
 <html lang="en">
 <head>
@@ -107,32 +140,35 @@ ${page.jsonLd ? raw(`<script type="application/ld+json">${JSON.stringify(page.js
 <a class="skip" href="#main">Skip to the content</a>
 <header class="site"><div class="bar">
 <a class="brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/icon.svg"><img src="/icon-light.svg" alt="" width="28" height="28"></picture>${NAME}</a>
-<nav aria-label="Site">${NAV.map(([href, label]) => html`<a href="${href}"${current(page.path, href) ? raw(' aria-current="page"') : ''}>${label}</a>`)}<a class="cta" href="/install"${current(page.path, '/install') ? raw(' aria-current="page"') : ''}>Install</a></nav>
+<div class="sections" role="navigation" aria-label="SignLens for">${SECTIONS.map(([name, href, label]) => html`<a href="${href}"${name === section ? raw(page.path === href ? ' aria-current="page"' : ' aria-current="true"') : ''}>${label}</a>`)}</div>
+</div>
+<div class="bar sub">
+<nav aria-label="${SECTIONS.find(([name]) => name === section)?.[2] ?? ''}">${menu.links.map(([href, label]) => html`<a href="${href}"${current(page.path, href) ? raw(' aria-current="page"') : ''}>${label}</a>`)}<a class="cta" href="${menu.cta[0]}"${current(page.path, menu.cta[0]) ? raw(' aria-current="page"') : ''}>${menu.cta[1]}</a></nav>
 </div></header>
 <main id="main"${page.wide ? raw(' class="wide"') : ''}>
 ${page.body}
-${
-    page.hidden || page.path === '/' || page.path === '/install' || page.path === '/for-wallets'
-        ? ''
-        : FOR_WALLETS.includes(page.path)
-          ? html`<p class="next">Building a wallet? Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`
-          : html`<p class="next">Try it: <a href="/install">install SignLens</a> for Chrome or Firefox.</p>`
-}
+${next(page, section)}
 ${page.sources ? html`<h2>Sources</h2><ul class="sources">${page.sources.map(([label, url]) => html`<li><a href="${url}">${label}</a></li>`)}</ul>` : ''}
 </main>
 <footer class="site"><div class="bar">
 <nav aria-label="More">
+<div><h2>Browser extension</h2>
 <a href="/install">Install</a>
+<a href="/how-it-works">How it works</a>
 <a href="/clear-signing">Clear signing on Solana</a>
 <a href="/compare">Compared with wallet previews</a>
-<a href="/for-wallets">For wallets</a>
-<a href="/coverage">Coverage</a>
-<a href="/api">API</a>
+<a href="/faq">FAQ</a>
 <a href="/privacy">Privacy</a>
 <a href="/security">Security</a>
-<a href="${REPOSITORY}">Source on GitHub</a>
+<a href="${REPOSITORY}">Source on GitHub</a></div>
+<div><h2>For wallets</h2>
+<a href="/for-wallets">SignLens for wallets</a>
+<a href="/srfc-39">Beyond sRFC 39</a>
+<a href="/coverage">Coverage</a>
+<a href="/api">API</a>
+<a href="/engine">The engine in a wallet</a></div>
 </nav>
-<p>SignLens explains Solana transactions; it holds no keys and signs nothing. It is not affiliated with any project, product or company named on this site; their names are their owners' trademarks.</p>
+<p>SignLens explains what a wallet is asked to sign, on Solana and, early, on Ethereum and Base; it holds no keys and signs nothing. It is not affiliated with any project, product or company named on this site; their names are their owners' trademarks. For AI assistants: <a href="/llms.txt">llms.txt</a>, and every page as Markdown.</p>
 </div></footer>
 </body>
 </html>

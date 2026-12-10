@@ -163,11 +163,41 @@ header.site .bar {
     display: block;
 }
 
+/* The first row says whose part of the site this is; the second is that part's own menu. */
+.sections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-left: auto;
+    font-size: 0.95rem;
+}
+
+.sections a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.25rem 0;
+}
+
+.sections a:hover,
+.sections a[aria-current] {
+    color: var(--text);
+    font-weight: 600;
+}
+
+header.site .sub {
+    padding-top: 0;
+}
+
+.sub .cta {
+    margin-left: auto;
+}
+
 header.site nav {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.25rem 1rem;
-    margin-left: auto;
+    width: 100%;
 }
 
 header.site nav a {
@@ -201,9 +231,14 @@ header.site nav a.cta:hover {
     }
 
     header.site nav {
-        margin-left: 0;
         gap: 0.35rem 1rem;
         font-size: 0.95rem;
+    }
+
+    .sections {
+        margin-left: 0;
+        width: 100%;
+        font-size: 0.9rem;
     }
 
     header.site nav a {
@@ -844,10 +879,22 @@ footer.site .bar {
 }
 
 footer.site nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1.25rem 2rem;
+    margin-bottom: 1.25rem;
+}
+
+footer.site nav div {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    margin-bottom: 0.75rem;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+footer.site nav h2 {
+    margin: 0 0 0.15rem;
+    font-size: inherit;
+    color: var(--text);
 }
 
 /* The home page's cards, after the rules they add to. */
