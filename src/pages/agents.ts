@@ -129,7 +129,7 @@ function codes(list: string): Html[] {
 export function forAgentsPage(): Page {
     const denied = check(DENIED);
     const body = html`<h1>SignLens for agents</h1>
-<p class="lead">SignLens checks a Solana transaction that an AI agent is about to sign against a policy the wallet's owner wrote, and answers allow or deny, with the reasons. It reads the transaction as it reads one for a person: every instruction decoded, who receives what, and which accounts are the agent's own. Your agent's code acts on the answer: it signs on allow and stops on deny. The check is one request to a free API, with no key, and nothing is stored.</p>
+<p class="lead">SignLens checks a Solana transaction that an AI agent is about to sign against a policy the wallet's owner wrote, and answers allow or deny, with the reasons. It reads the transaction as it reads one for a person: every instruction decoded, who receives what, and which accounts are the agent's own. Your agent's code acts on the answer: it signs on allow and stops on deny. The check is one request to a free API, with no key. The policy travels with each request: the API keeps neither it nor the transaction, and holds no key of the wallet's.</p>
 <h2 id="policy">What the owner says in a policy</h2>
 <p>An agent signs with nobody reading the wallet's window. Its owner says beforehand what it may do, in a small JSON document that travels with each request:</p>
 <ul>
@@ -227,7 +227,7 @@ export function policyCheckPage(): Page {
 <li>An error is <code>{"schema": "signlens-api-error/1", "error": {"code": "…", "message": "…"}}</code>, with status <code>400</code> for a request or a policy the check refuses. Treat anything but a <code>200</code> with <code>"decision": "allow"</code> as a deny.</li>
 </ul>
 <h2 id="kept">What is kept</h2>
-<p>Nothing is stored: the policy travels with each request. For each request the API logs the time, the decision, the reason codes, the policy's hash, the verdict, the finding codes, the program names and a hash of the transaction's message; not the transaction, not an address, and nothing of the policy's contents. <a href="/privacy">The privacy page</a> has the rest.</p>`;
+<p>The API keeps no policy and no transaction: the policy travels with each request, and there is no account to hold one. What is kept is one log line for each request: the time, the decision, the reason codes, a hash of the policy as judged, the verdict, the finding codes, the program names and a hash of the transaction's message. It holds nothing the policy says, no wallet, recipient, program list or cap, and never the transaction's bytes or an address. <a href="/privacy#policy-check">The privacy page</a> has the rest.</p>`;
     return {
         path: '/policy-check',
         title: 'The SignLens policy check: request, policy and reasons',
