@@ -136,6 +136,15 @@ const RULES: [string, string, string][] = [
     ],
 ];
 
+/** The accounts the check takes for a program's own today, as the engine's reference lists them. */
+const PROVEN: [string, string][] = [
+    ['Relay depository', 'The vault a deposit of SOL is paid into'],
+    ['marginfi', "A bank's liquidity vault, which a deposit and a repayment are paid into"],
+    ['Kamino Lending Vault', "A vault's token account, which an investment's rounding unit is paid into"],
+    ['Jupiter Lend Borrow', 'The vaults a deposit of collateral and a repayment are paid into'],
+    ['Kamino Lend', "The queue vault a queued withdrawal's collateral tokens wait in"],
+];
+
 function codes(list: string): Html[] {
     return list.split(', ').map((code, i) => html`${i > 0 ? ', ' : ''}<code>${code}</code>`);
 }
@@ -225,12 +234,13 @@ export function policyCheckPage(): Page {
 <p>A swap worded "You send 4.22143 SOL" spends 4,221,430,000 of <code>spend.native</code> whether the app takes lamports or wraps them first and pays from the wrapped-SOL account. The sum of both forms in one transaction is held to the one cap. A policy that lists the wrapped-SOL mint, <code>So11111111111111111111111111111111111111112</code>, in <code>spend.tokens</code> is refused with the error code <code>policy</code>.</p>
 <h3 id="tips">A tip to Jito</h3>
 <p>A tip is a plain System transfer to one of Jito's eight tip accounts, which the explanation shows as "Jito tip" to a "Jito tip account". <code>max_jito_tip</code> allows such tips up to its lamports, all of one transaction's together, without the tip accounts being recipients: a recipient may be paid anything the caps allow, a tip account only a tip. A tip is SOL spent, so it counts under <code>spend.native</code> as well. Listing a tip account in <code>recipients</code> does not allow a tip. A payment to any other account is judged as a transfer to a recipient.</p>
+<p>A tip is also an ordinary transfer in the explanation's <code>effects</code>, and the reasons point at it there. <code>tip.not_allowed</code> comes once for each tip, with that transfer's index in <code>effect</code>, the tip account in <code>address</code> and <code>native</code> in <code>asset</code>. <code>tip.over_max</code> comes once for the transaction, with the first tip's index in <code>effect</code>, the tips' total in <code>amount</code> and the maximum in <code>cap</code>. When the policy has neither <code>max_jito_tip</code> nor <code>spend.native</code>, a tip gets both codes: <code>tip.not_allowed</code> for the tip, and <code>spend.not_capped</code> for the SOL the transaction spends.</p>
 <h2 id="answer">The answer</h2>
 <p>A document with <code>"schema": "signlens-check/1"</code>, with status <code>200</code> for either decision. For the transfer above:</p>
 <pre tabindex="0" aria-label="The answer to the transfer">${answerOf(DENIED)}</pre>
 <dl class="facts">
 <dt><code>decision</code></dt><dd><code>allow</code> or <code>deny</code>: <code>allow</code> when <code>reasons</code> is empty. Act on this field, not on the explanation's <code>verdict</code>, which is what a person would be shown: a verdict of <code>block</code> always denies, a <code>high</code> or <code>critical</code> finding denies unless a switch of the policy permits it, and a verdict of <code>ok</code> is denied when the transaction breaks a rule.</dd>
-<dt><code>reasons</code></dt><dd>Why it was denied; empty when it is allowed. Each has a <code>code</code>, the <code>rule</code> it comes from, and what caused it, by reference into the explanation: the <code>effect</code>, the <code>finding</code> or the <code>instruction</code>, and where they apply the <code>program</code>, the <code>address</code> and the wallet that is its <code>owner</code>, the <code>asset</code> that moved (<code>native</code> or a mint), the <code>amount</code> and the <code>cap</code> in base units (for <code>tip.over_max</code> the tips' total and the maximum), for SOL how much of the amount left as <code>wrapped</code> SOL when some of it did (when all of it did, <code>asset</code> is the wrapped-SOL mint), and the slippage in <code>bps</code>.</dd>
+<dt><code>reasons</code></dt><dd>Why it was denied; empty when it is allowed. Each has a <code>code</code>, the <code>rule</code> it comes from, and what caused it, by reference into the explanation: the <code>effect</code>, the <code>finding</code> or the <code>instruction</code>, and where they apply the <code>program</code>, the <code>address</code> and the wallet that is its <code>owner</code>, the <code>asset</code> that moved (<code>native</code> or a mint), the <code>amount</code> and the <code>cap</code> in base units (for <code>tip.over_max</code> the tips' total and the maximum), on <code>spend.over_cap</code> and <code>spend.not_capped</code> for SOL how much of the amount left as <code>wrapped</code> SOL when some of it did (when all of it did, <code>asset</code> is the wrapped-SOL mint; a reason about one effect never carries <code>wrapped</code>), and the slippage in <code>bps</code>.</dd>
 <dt><code>unjudged</code></dt><dd>The effects no rule judged, by their place in the explanation's <code>effects</code>: what a reviewed program does that the engine describes in words and that moves nothing it states as a transfer. They are allowed with the program that makes them, and listed so that an allow is never silent about them.</dd>
 <dt><code>program_accounts</code></dt><dd>The transfers allowed because they pay into a listed program's own account, each as the <code>effect</code>, the <code>program</code> whose account it is, and the account's <code>address</code>. <a href="#program-accounts">When an account counts as a program's own</a>.</dd>
 <dt><code>policy</code></dt><dd>The policy's <code>schema</code> and its <code>hash</code>: the SHA-256 of the policy in one canonical form, so that two documents that say the same have the same hash.</dd>
@@ -247,13 +257,18 @@ export function policyCheckPage(): Page {
 <tbody role="rowgroup">${RULES.map(([rule, when, list]) => html`<tr role="row"><td role="cell" data-label="Rule"><code>${rule}</code></td><td role="cell" data-label="Denies when">${html([when] as unknown as TemplateStringsArray)}</td><td role="cell" data-label="Reason codes">${codes(list)}</td></tr>`)}</tbody>
 </table></div>
 <h3 id="program-accounts">A program's own account</h3>
-<p>A transfer may go to a listed program's own account as it may go to the program: a pool, a vault, a reserve that only the program can sign for. The check takes an account for the program's own on one ground, and lists every transfer it allowed on it in <code>program_accounts</code>:</p>
+<p>A transfer may go to a listed program's own account as it may go to the program: a pool, a vault, a reserve that only the program can sign for. The check takes an account for the program's own when all of this holds, and lists every transfer it allowed so in <code>program_accounts</code>:</p>
 <ul>
 <li>the transfer is an effect of an instruction of a program the policy lists;</li>
-<li>the reviewed description of that instruction proves the account, in that instruction, to derive from that program's own seeds (the explanation shows such an account with a verified label, as "Relay's vault");</li>
+<li>the reviewed description of that instruction proves the account, in that instruction, to be the program's (the explanation shows such an account with a verified label, as "Relay's vault"), in one of two ways: the account derives from that program's own seeds; or it is the associated token account of an owner that the same instruction proves to derive from that program's seeds, or from the seeds of a program the description names by its address and its source (Jupiter Lend's Liquidity program);</li>
 <li>the effect is not one a proposal carries for later.</li>
 </ul>
-<p>Everything else is judged as a recipient: an account the caller chooses, such as a swap's output account, a recipient the instruction is given, or a referral or platform-fee account a front end adds; an associated token account; an account another instruction proves; and whatever a program pays whose description carries no such proof. The amount counts under the <code>spend</code> caps either way.</p>
+<p>Everything else is judged as a recipient: an account the caller chooses, such as a swap's output account, a recipient the instruction is given, or a referral or platform-fee account a front end adds; an associated token account whose owner the instruction does not prove; an account another instruction proves; and whatever a program pays whose description carries no such proof. The amount counts under the <code>spend</code> caps either way.</p>
+<p>The accounts proven today:</p>
+<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Program</th><th scope="col" role="columnheader">Account</th></tr></thead>
+<tbody role="rowgroup">${PROVEN.map(([program, account]) => html`<tr role="row"><td role="cell" data-label="Program">${program}</td><td role="cell" data-label="Account">${account}</td></tr>`)}</tbody>
+</table></div>
 <p>An effect that no rule judges, because a reviewed program describes it in words and it moves nothing stated as a transfer, is allowed when its program is allowed, and is listed in <code>unjudged</code>. What moves between two of the agent's own accounts is not spending.</p>
 <p>Act on the <code>code</code>. The codes, the policy's fields and the answer's shape are a contract: a change that is not an addition comes as <code>signlens-policy/2</code> or <code>signlens-check/2</code>.</p>
 <h2 id="limits">Limits</h2>
