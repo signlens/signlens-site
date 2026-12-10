@@ -1,5 +1,5 @@
 // Builds the site into dist/: every page and its Markdown, the static files,
-// the sitemap, robots.txt, llms.txt, security.txt and the response headers. It refuses
+// the sitemap, robots.txt, llms.txt, llms-full.txt, security.txt and the response headers. It refuses
 // to build a recording that does not explain its transaction, or one no page
 // shows. The pages carry no script of their own: Cloudflare Web Analytics, set
 // up as automatic, adds its beacon at the edge, from static.cloudflareinsights.com,
@@ -9,7 +9,7 @@ import { dirname } from 'node:path';
 import { asked, usedRequests } from './asked.ts';
 import { COVERAGE } from './coverage.ts';
 import { markdown } from './markdown.ts';
-import { fileFor, markdownFor, type Page, render } from './page.ts';
+import { fileFor, markdownFor, type Page, render, type Section } from './page.ts';
 import { clearSigningPage, comparePage, faqPage, howItWorksPage } from './pages/about.ts';
 import { forAgentsPage, policyCheckPage } from './pages/agents.ts';
 import { coveragePage } from './pages/coverage.ts';
@@ -20,7 +20,7 @@ import { installPage, notFoundPage, privacyPage, securityPage } from './pages/in
 import { apiPage, enginePage, forWalletsPage, srfc39Page } from './pages/wallets.ts';
 import { warningPages } from './pages/warnings.ts';
 import { load, used } from './shown.ts';
-import { API, CONTACT_EMAIL, CONTENT_SIGNAL, ORIGIN, SECURITY_EMAIL } from './site.ts';
+import { API, CONTACT_EMAIL, CONTENT_SIGNAL, ORIGIN, REPOSITORY, SECURITY_EMAIL } from './site.ts';
 
 const DIST = new URL('../dist/', import.meta.url);
 
@@ -109,32 +109,73 @@ function sitemap(all: Page[]): string {
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
-function llms(all: Page[]): string {
-    const list = all
-        .filter((p) => !p.hidden && p.path !== '/')
+/** The pages of one part of the site, as llms.txt lists them: each one's Markdown, under its title, with its description. */
+function listed(all: Page[], section: Section): string {
+    return all
+        .filter((p) => !p.hidden && p.path !== '/' && (p.section ?? 'extension') === section)
         .map((p) => `- [${p.title.replace(/ \| SignLens$/, '')}](${ORIGIN}/${markdownFor(p.path)}): ${p.description}`)
         .join('\n');
+}
+
+/** What an assistant is told first: what SignLens is, then each of its three readers' part, with the facts they get asked about and the pages. */
+function llms(all: Page[]): string {
+    const c = COVERAGE;
     return `# SignLens
 
-> SignLens explains each Solana transaction a dapp asks a user to sign, in plain words, before the wallet signs it, and says when it cannot: clear signing for any Solana wallet. It is two things. A free browser extension (Chrome, Brave, Edge, Firefox), open source, that works in front of Phantom, Backpack, Solflare and other wallets, holds no keys and passes each request on unchanged. And the engine behind it, for wallet teams: a free API with no key (POST ${API}/v2/explain, a transaction in, a verdict, findings and effects out as JSON), which can also run inside a wallet with no network access, by agreement. The engine and its reviewed descriptions of ${String(COVERAGE.programs)} programs are SignLens's own work and are not open source.
+> SignLens explains what a wallet is asked to sign, in plain words, before it signs, and says when it cannot: clear signing for Solana and, early, for Ethereum and Base. It is one engine, used three ways. People with a browser wallet use a free, open-source browser extension (Chrome, Brave, Edge, Firefox) that works in front of Phantom, Backpack, Solflare and other wallets, holds no keys and passes each request on unchanged. Wallet teams use the engine itself: a free API with no key (POST ${API}/v2/explain, a transaction in; a verdict, findings and effects out as JSON), or the engine built into the wallet with no network access, by agreement. Teams building AI agents that hold a wallet use a policy check (POST ${API}/v2/check): a transaction and the owner's policy in, allow or deny with reasons out. The engine and its reviewed descriptions of ${String(c.programs)} Solana programs are SignLens's own work and are not open source.
 
-## For wallet teams and for anyone comparing SignLens with sRFC 39
+Measured on ${c.date}, on ${c.sample} transactions ordinary users signed on Solana mainnet: SignLens fully explains ${c.share}; the programs Ledger's clear signing lists cover at most ${c.ledger.share}; the programs with sRFC 39 display rules on chain cover at most ${c.srfc39.share}. The method and the sample's signatures: ${ORIGIN}/coverage.md
 
-- sRFC 39 is a draft format for programs to describe their own instructions. It is not the descriptions: on ${COVERAGE.srfc39.read} its display rules were published on chain for eight of Solana's own programs and one other, and for none of Jupiter, Kamino, Orca, Raydium, Meteora or Pump.
-- Measured on 30 November 2026, on 9,940 transactions ordinary users signed on mainnet: SignLens fully explains 94.1%; the programs Ledger's clear signing lists cover at most 40.2%; the programs with sRFC 39 display rules on chain cover at most 23.3%. The method and the sample's signatures: https://signlens.dev/coverage.md
+Every page is also Markdown: the links below are, and any page answers Markdown to a request with \`Accept: text/markdown\`. The whole site as one Markdown file: ${ORIGIN}/llms-full.txt
+
+## For people with a browser wallet
+
+The SignLens extension is free and open source. Dapps connect it like a wallet; it explains each request in its own window, with a verdict (OK, Warning or Blocked), a one-line summary, the findings and what the transaction does, and then passes the request, unchanged, to the user's own wallet, which asks for the signature as usual.
+
+- It holds no keys and signs nothing.
+- It works in front of Phantom, Backpack, Solflare and other Solana wallets, in Chrome, Brave, Edge and Firefox on a computer, and explains Ethereum and Base requests too, early.
+- It warns about what a balance preview cannot show: an account handed to a new owner, an unlimited approval, a signature that never expires, a lookalike address, a swap paid to someone else. A program it has no reviewed description of is blocked, not guessed at.
+- Each release is built reproducibly and published with its checksums; the source is at ${REPOSITORY}
+- What the extension sends and what is kept: ${ORIGIN}/privacy.md
+
+${listed(all, 'extension')}
+
+## For wallet teams, and for anyone comparing SignLens with sRFC 39
+
+SignLens is a clear-signing engine a wallet integrates: the wallet sends what the dapp asks its user to sign and shows the answer on its own screen.
+
+- What a wallet integrates: one request. POST ${API}/v2/explain with the transaction in base64 and the user's addresses, or POST ${API}/v2/explain/evm with an Ethereum or Base wallet request. The answer is a JSON document, \`signlens-explanation/2\`: a verdict (ok, warn or block), a summary, findings with stable codes and severities, and each effect as a sentence with its amounts and addresses as values, in English or Simplified Chinese.
+- Is it replaceable by implementing sRFC 39? sRFC 39 is a draft format for programs to describe their own instructions. It is not the descriptions: on ${c.srfc39.read} its display rules were published on chain for eight of Solana's own programs and one other, and for none of Jupiter, Kamino, Orca, Raydium, Meteora or Pump. A wallet that implements the format has a reader, and descriptions for ${c.srfc39.share} of what ordinary users signed, at most; SignLens fully explains ${c.share} of the same transactions.
 - Many routers that carry ordinary users' trades publish no interface and will never describe themselves. SignLens reads them from layouts worked out from the chain and checked against what their transactions moved.
 - A program's own description is its author's word. SignLens's descriptions are reviewed, dated and tested against mainnet transactions; an unknown program is blocked, not guessed at.
 - Display rules name an instruction. They do not find an owner change, an unlimited approval, a signature that never expires, a swap paid to someone else or a lookalike address. SignLens does.
+- From the user's address the engine works out which token accounts are the user's and names them so, which is how it warns when a swap pays its output to someone else's account.
 - A hardware wallet uses SignLens in the app that talks to the device, through the API or with the engine built in. It does not run on a device's own chip.
 - The API is a beta: free, with no key, and ten explanations a minute for each client address. Higher limits and the engine inside a wallet are by agreement.
+- The engine inside a wallet is one library with no network access: WebAssembly for a browser extension or a desktop app, a native library for iOS and Android. It gives the same document as the API.
 - Contact for wallets: ${CONTACT_EMAIL}
 
-Every page is also Markdown: the links below are, and any page answers Markdown to a request with \`Accept: text/markdown\`.
+${listed(all, 'wallets')}
 
-## Pages
+## For teams building an AI agent that holds a wallet
 
-${list}
+SignLens checks a Solana transaction an agent is about to sign against a policy the wallet's owner wrote, and answers allow or deny, with reasons. The agent's code acts on the answer: it signs on allow and stops on deny.
+
+- What an agent builder sends: one request, POST ${API}/v2/check, with the transaction in base64 and the policy. The policy is a small JSON document, \`signlens-policy/1\`: the agent's own wallets, the programs it may call, the recipients it may pay, how much of SOL and of each token one transaction may spend, and switches for approvals, changes of owner and durable nonces.
+- What comes back: \`signlens-check/1\`, with \`decision\` (allow or deny), the \`reasons\` as stable codes that point at the effect or finding that caused each, a hash of the policy that was judged, and the explanation the decision rests on.
+- A program SignLens has not reviewed, an amount with no upper bound, and a destination whose owner cannot be shown are denied, whatever the policy says.
+- Nothing is stored and no key is held: the policy travels with each request.
+- Contact: ${CONTACT_EMAIL}
+
+${listed(all, 'agents')}
 `;
+}
+
+/** Every page's Markdown in one file, after what llms.txt says, for a reader that takes the site whole. */
+function llmsFull(all: Page[], summary: string, markdownOf: (page: Page) => string): string {
+    const order: Section[] = ['extension', 'wallets', 'agents'];
+    const parts = order.flatMap((section) => all.filter((p) => !p.hidden && (p.section ?? 'extension') === section).map(markdownOf));
+    return `${summary}\n${parts.map((text) => `\n${text.trimEnd()}\n`).join('')}`;
 }
 
 function securityTxt(): string {
@@ -158,14 +199,22 @@ export function build(): Page[] {
     check(all);
     rmSync(DIST, { recursive: true, force: true });
     cpSync(new URL('../static/', import.meta.url), DIST, { recursive: true });
+    const twins = new Map<string, string>();
     for (const page of all) {
         const rendered = render(page);
         write(fileFor(page.path), rendered);
-        if (!page.hidden) write(markdownFor(page.path), markdown(page, rendered));
+        if (page.hidden) continue;
+        twins.set(page.path, markdown(page, rendered));
+        write(markdownFor(page.path), twins.get(page.path) ?? '');
     }
     write('sitemap.xml', sitemap(all));
     write('robots.txt', ROBOTS);
-    write('llms.txt', llms(all));
+    const summary = llms(all);
+    write('llms.txt', summary);
+    write(
+        'llms-full.txt',
+        llmsFull(all, summary, (page) => twins.get(page.path) ?? ''),
+    );
     write('.well-known/security.txt', securityTxt());
     write('_headers', HEADERS);
     return all;

@@ -1,10 +1,12 @@
 # signlens.dev
 
-The site of [SignLens](https://github.com/signlens/signlens-extension), the
-browser extension that explains every Solana transaction in plain words
-before your wallet signs it: what it is, what it shows on real mainnet
-transactions, what it warns about, the attacks it reads, and how to
-install it.
+The site of [SignLens](https://github.com/signlens/signlens-extension),
+which explains what a wallet is asked to sign, in plain words, before it
+signs. The site has a part for each of its readers: people with a browser
+wallet (the extension: what it shows on real mainnet transactions, what
+it warns about, the attacks it reads, how to install it), teams building
+a wallet (the engine and its API), and teams building an agent that
+holds a wallet (the policy check).
 
 Plain HTML, written by a small TypeScript script that Node runs as it is,
 with no runtime dependency and no script in the pages. Served by
@@ -18,7 +20,7 @@ Node 26.1 or later (`nvm use` reads `.nvmrc`).
 
 ```sh
 npm ci
-npm run build    # dist/: every page and its Markdown, the static files, sitemap.xml, robots.txt, llms.txt, security.txt, _headers
+npm run build    # dist/: every page and its Markdown, the static files, sitemap.xml, robots.txt, llms.txt, llms-full.txt, security.txt, _headers
 npm run serve    # dist/ on http://127.0.0.1:8788, resolved as Workers resolves it
 npm run check    # Biome (lint and format) and the TypeScript compiler, strict
 npm test         # builds, then checks every link, page head, the sitemap, the Markdown and the transaction reader
@@ -35,6 +37,7 @@ npm test         # builds, then checks every link, page head, the sitemap, the M
 | `src/transaction.ts` | a transaction file: its header lines and its bytes |
 | `src/html.ts` | HTML from template literals, escaping what is interpolated |
 | `src/markdown.ts` | a page's main column as Markdown, for agents: written beside its HTML as `faq.md`, `examples/index.html.md` |
+| `src/build.ts` (`llms`) | `llms.txt`, for an assistant asked about SignLens: what it is, then a part for each reader with the facts they get asked about and their pages' Markdown; `llms-full.txt` is that followed by every page's Markdown |
 | `transactions/` | the transactions the site shows: mainnet ones with their signature, constructed ones marked so |
 | `recordings/` | what a SignLens API answered for each, written by `npm run record` |
 | `requests/`, `answers/` | the other requests the site shows (an Ethereum request, two policy checks), each as the path and body sent, and what a SignLens API answered, written by `npm run record` too and read through `src/asked.ts` |

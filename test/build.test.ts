@@ -217,6 +217,30 @@ test("llms.txt links each page's Markdown", () => {
     for (const link of links) assert.ok(link.endsWith('.md') && existsSync(dist(link)), link);
 });
 
+test('llms.txt has a part for each reader, and llms-full.txt holds every page', () => {
+    const llms = readFileSync(dist('llms.txt'), 'utf8');
+    const parts = llms.split(/^## /m).slice(1);
+    assert.deepEqual(
+        parts.map((part) => part.split('\n')[0]),
+        [
+            'For people with a browser wallet',
+            'For wallet teams, and for anyone comparing SignLens with sRFC 39',
+            'For teams building an AI agent that holds a wallet',
+        ],
+    );
+    const sections = ['extension', 'wallets', 'agents'];
+    for (const { page } of built) {
+        if (page.hidden || page.path === '/') continue;
+        const at = sections.indexOf(page.section ?? 'extension');
+        assert.ok(parts[at]?.includes(`(https://signlens.dev/${markdownFor(page.path)})`), `${page.path} is listed with its readers`);
+    }
+    const full = readFileSync(dist('llms-full.txt'), 'utf8');
+    assert.ok(full.startsWith(llms));
+    for (const { page } of built) {
+        if (!page.hidden) assert.ok(full.includes(readFileSync(dist(markdownFor(page.path)), 'utf8').trimEnd()), page.path);
+    }
+});
+
 test("every page says whose part of the site it is in, and that part's menu holds the page it opens on", () => {
     for (const { page, text } of built) {
         const marked = [...text.matchAll(/<div class="sections"[^>]*>(.*?)<\/div>/gs)][0]?.[1] ?? '';
