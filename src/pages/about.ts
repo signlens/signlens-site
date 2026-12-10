@@ -37,6 +37,10 @@ export function howItWorksPage(): Page {
 <p>Each program SignLens explains has a reviewed description of its instructions, built from the program's published interface and checked against real mainnet transactions. The badge marks a token or an account SignLens knows by its address, from a verified token list or by deriving it, not by the name it gives itself. The engine words every sentence, in English, or in Simplified Chinese, reviewed by a native speaker, when your browser asks for it. A simulation is a claim by the Solana node that ran it: SignLens holds it against the decoded instructions, and more leaving than they state is a finding.</p>
 <h2>What runs where</h2>
 <p>Everything that runs in your browser is open source, TypeScript compiled file for file with no bundler, and each release is built reproducibly, with its checksums and a build attestation (<a href="${REPOSITORY}">the source</a>). In this beta the explanation itself is computed on SignLens's server, which keeps verdicts and finding codes, not the transaction; <a href="/privacy">the privacy page</a> has the details.</p>
+<h2 id="ethereum">On Ethereum and Base, early</h2>
+<p>SignLens appears in an Ethereum dapp's wallet list too, beside MetaMask or Rabby: it announces itself to dapps as wallets do (<a href="https://eips.ethereum.org/EIPS/eip-6963">EIP-6963</a>). Pick it there, and what the dapp asks to be signed is explained before it reaches your wallet, as on Solana, then passed on unchanged. Everything that does not sign, such as reading the chain, your accounts or switching chains, goes straight to your wallet.</p>
+<p>Requests go to the wallet chosen under "Pass Ethereum requests to" in the settings, which lists the Ethereum wallets of the page in the current tab. With none chosen, SignLens takes the wallet chosen for Solana if the page has it as an Ethereum wallet too (Backpack and Phantom are both), else the only Ethereum wallet the page has; with several, the first connect asks you which and keeps the answer. The window always says "Continue to" the wallet that will sign.</p>
+<p>For an upgradeable contract, SignLens checks which code it currently runs and blocks the call if that is not the code it reviewed. <a href="/#ethereum">What it explains on Ethereum and Base</a>.</p>
 <h2>Watch-only mode</h2>
 <p>SignLens can also connect as any address you give it, with no wallet behind it: it explains what a dapp asks that address to sign, and refuses every request. Useful for checking a dapp before you connect a real wallet.</p>
 <h2 id="reading">Reading an explanation</h2>
@@ -227,7 +231,7 @@ const FAQ: { id: string; name: string; questions: [string, string, string | Html
             [
                 'which-wallets',
                 'Which wallets does it work with?',
-                'Phantom, Backpack, Solflare and the other Solana wallets dapps can connect to in the browser.',
+                'Phantom, Backpack, Solflare and the other Solana wallets dapps can connect to in the browser. In an Ethereum dapp, SignLens is in the wallet list beside MetaMask or Rabby and passes each request to the Ethereum wallet you chose; Backpack and Phantom are Ethereum wallets too.',
             ],
             [
                 'ledger',

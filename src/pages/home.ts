@@ -53,6 +53,20 @@ const WORKS_WITH: [string, string][] = [
     ],
 ];
 
+/** What the extension explains on Ethereum and Base, as its README lists it. */
+const ETHEREUM: [string, string][] = [
+    ['Messages and sign-ins', 'a text, and a Sign-In with Ethereum message, its site checked against the page that asks'],
+    ['Permits', 'token permits, and Permit2 allowances and transfers'],
+    ['Orders and authorizations', 'UniswapX orders, Seaport orders, Safe transactions, and authorizations on Morpho'],
+    ['Sends and tokens', "a send of ETH; a token's or an NFT's transfer or approval; wrapping ETH into WETH and back"],
+    ['Uniswap', 'swaps through its routers, opening a v3 liquidity position, and opening or taking out of a v4 one'],
+    ['Aave v3', 'on Ethereum: its pool and its gateway for ETH'],
+    ['Morpho', "supplying, withdrawing, borrowing and repaying through its app's contract"],
+    ['Seaport', 'taking or cancelling an order'],
+    ['1inch', 'swaps through its router'],
+    ['Relay', 'deposits'],
+];
+
 export function homePage(): Page {
     const handover = load('token-account-handed-over').recording;
     const body = html`<section class="hero">
@@ -113,7 +127,12 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 <h2 id="works-with">Works with</h2>
 <p>SignLens explains the programs below, whichever site calls them: a Jupiter swap reads the same on jup.ag as in another site's swap widget.</p>
 <dl class="works">${WORKS_WITH.map(([project, what]) => html`<div><dt>${project}</dt><dd>${what}</dd></div>`)}</dl>
-<p>A program not on the list is shown as unknown, and its transaction blocked. SignLens is not affiliated with any of these projects; their names are their owners' trademarks.</p>
+<p>A program not on the list is shown as unknown, and its transaction blocked.</p>
+<h3 id="ethereum">Ethereum and Base, early</h3>
+<p>In an Ethereum dapp, SignLens is in the wallet list beside MetaMask or Rabby, and explains each request before passing it, unchanged, to that wallet (<a href="/how-it-works#ethereum">how</a>).</p>
+<dl class="works">${ETHEREUM.map(([what, which]) => html`<div><dt>${what}</dt><dd>${which}</dd></div>`)}</dl>
+<p>A call SignLens has not reviewed, but whose app publishes its own description, is shown in the app's words with a warning. Everything else is shown and blocked.</p>
+<p>SignLens is not affiliated with any of these projects; their names are their owners' trademarks.</p>
 </section>
 <section class="band">
 <h2 id="for-wallets">For wallets: the same engine, on a free API</h2>
