@@ -1,0 +1,1033 @@
+{
+  "recorded": "2026-12-10",
+  "engine": "the SignLens engine 0.3.0, at commit b6b05284 of its policy-check branch, through its command-line tool",
+  "answer": {
+    "decision": "deny",
+    "explanation": {
+      "actions": [
+        {
+          "instruction": 0,
+          "summary": {
+            "id": "system-send-summary",
+            "parts": [
+              {
+                "text": "Send "
+              },
+              {
+                "text": "0.1 SOL",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 9,
+                      "description": null,
+                      "id": "native",
+                      "symbol": "SOL",
+                      "trust": "fact"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "100000000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "0.1 "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        }
+                      ],
+                      "text": "0.1 SOL"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "short": {
+                  "address": "6Q6w5TbVR788jYjwqn6bNncWZLCoogXgP5VTQiaPni4j",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                },
+                "text": "6Q6w…ni4j"
+              }
+            ],
+            "text": "Send 0.1 SOL to 6Q6w…ni4j"
+          }
+        }
+      ],
+      "chain": "solana",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-send",
+            "parts": [
+              {
+                "text": "You send "
+              },
+              {
+                "text": "0.1 SOL",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 9,
+                      "description": null,
+                      "id": "native",
+                      "symbol": "SOL",
+                      "trust": "fact"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "100000000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "0.1 "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        }
+                      ],
+                      "text": "0.1 SOL"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "Your wallet (BqHR…Tx9A)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "BqHRmuFYxr8jCPc3N7ebMfnJJKYcSnoaqknXQ2x1Tx9A",
+                    "is_self": true,
+                    "label": {
+                      "id": "accounts-your-wallet",
+                      "parts": [
+                        {
+                          "text": "Your wallet"
+                        }
+                      ],
+                      "text": "Your wallet"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your wallet",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-your-wallet",
+                              "parts": [
+                                {
+                                  "text": "Your wallet"
+                                }
+                              ],
+                              "text": "Your wallet"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "BqHRmuFYxr8jCPc3N7ebMfnJJKYcSnoaqknXQ2x1Tx9A",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "BqHR…Tx9A"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your wallet (BqHR…Tx9A)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "6Q6w5TbVR788jYjwqn6bNncWZLCoogXgP5VTQiaPni4j",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "6Q6w5TbVR788jYjwqn6bNncWZLCoogXgP5VTQiaPni4j",
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": null,
+                    "words": null
+                  }
+                }
+              }
+            ],
+            "text": "You send 0.1 SOL from Your wallet (BqHR…Tx9A) to 6Q6w5TbVR788jYjwqn6bNncWZLCoogXgP5VTQiaPni4j"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 9,
+                "description": null,
+                "id": "native",
+                "symbol": "SOL",
+                "trust": "fact"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "100000000",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "0.1 "
+                  },
+                  {
+                    "text": "SOL",
+                    "value": {
+                      "type": "text",
+                      "value": "SOL"
+                    }
+                  }
+                ],
+                "text": "0.1 SOL"
+              }
+            },
+            "from": {
+              "address": "BqHRmuFYxr8jCPc3N7ebMfnJJKYcSnoaqknXQ2x1Tx9A",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-wallet",
+                "parts": [
+                  {
+                    "text": "Your wallet"
+                  }
+                ],
+                "text": "Your wallet"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your wallet",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-wallet",
+                        "parts": [
+                          {
+                            "text": "Your wallet"
+                          }
+                        ],
+                        "text": "Your wallet"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "BqHRmuFYxr8jCPc3N7ebMfnJJKYcSnoaqknXQ2x1Tx9A",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "BqHR…Tx9A"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your wallet (BqHR…Tx9A)"
+              }
+            },
+            "to": {
+              "address": "6Q6w5TbVR788jYjwqn6bNncWZLCoogXgP5VTQiaPni4j",
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": null,
+              "words": null
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-fee-own",
+            "parts": [
+              {
+                "text": "You pay a fee of "
+              },
+              {
+                "text": "0.000005 SOL",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 9,
+                      "description": null,
+                      "id": "native",
+                      "symbol": "SOL",
+                      "trust": "fact"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "5000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "0.000005 "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        }
+                      ],
+                      "text": "0.000005 SOL"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "You pay a fee of 0.000005 SOL"
+          },
+          "type": "fee",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 9,
+                "description": null,
+                "id": "native",
+                "symbol": "SOL",
+                "trust": "fact"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "5000",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "0.000005 "
+                  },
+                  {
+                    "text": "SOL",
+                    "value": {
+                      "type": "text",
+                      "value": "SOL"
+                    }
+                  }
+                ],
+                "text": "0.000005 SOL"
+              }
+            },
+            "payer": {
+              "address": "BqHRmuFYxr8jCPc3N7ebMfnJJKYcSnoaqknXQ2x1Tx9A",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-wallet",
+                "parts": [
+                  {
+                    "text": "Your wallet"
+                  }
+                ],
+                "text": "Your wallet"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your wallet",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-wallet",
+                        "parts": [
+                          {
+                            "text": "Your wallet"
+                          }
+                        ],
+                        "text": "Your wallet"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "BqHRmuFYxr8jCPc3N7ebMfnJJKYcSnoaqknXQ2x1Tx9A",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "BqHR…Tx9A"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your wallet (BqHR…Tx9A)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-recent-blockhash",
+            "parts": [
+              {
+                "text": "Valid for about a minute (recent blockhash)"
+              }
+            ],
+            "text": "Valid for about a minute (recent blockhash)"
+          },
+          "type": "lifetime",
+          "value": {
+            "type": "recent_blockhash"
+          }
+        }
+      ],
+      "findings": [
+        {
+          "code": "LOOKALIKE_ADDRESS",
+          "instruction": null,
+          "message": {
+            "id": "explain-lookalike",
+            "parts": [
+              {
+                "text": "The recipient "
+              },
+              {
+                "text": "6Q6w5TbVR788jYjwqn6bNncWZLCoogXgP5VTQiaPni4j",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "6Q6w5TbVR788jYjwqn6bNncWZLCoogXgP5VTQiaPni4j",
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": null,
+                    "words": null
+                  }
+                }
+              },
+              {
+                "text": " looks like "
+              },
+              {
+                "text": "Recipient 1",
+                "value": {
+                  "type": "text",
+                  "value": "Recipient 1"
+                }
+              },
+              {
+                "text": " ("
+              },
+              {
+                "short": {
+                  "address": "6Q6wVYukhaZ3wAFzZjNWmuY3zeoykvuQRbs1X2Bvni4j",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                },
+                "text": "6Q6w…ni4j"
+              },
+              {
+                "text": ") but is a different address: only its first and last characters match"
+              }
+            ],
+            "text": "The recipient 6Q6w5TbVR788jYjwqn6bNncWZLCoogXgP5VTQiaPni4j looks like Recipient 1 (6Q6w…ni4j) but is a different address: only its first and last characters match"
+          },
+          "severity": "high"
+        }
+      ],
+      "locale": {
+        "asked": [],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": {
+        "digest": "e156c38f1c1e3a4e65155ab6927dc8775f06295d13bcf0f20e2190d4b1498d68",
+        "format": "solana legacy",
+        "payload": "01000103a0f35283f801ddfd90938916fef7c6613dbfb0c4cfc9259fb65561b6e0d725c5503580404d02073d90d8c091fc2ec1c92f8cc4e550bda2c73a7552990758f1640000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001020200010c0200000000e1f50500000000"
+      },
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "label-amount",
+                "parts": [
+                  {
+                    "text": "Amount"
+                  }
+                ],
+                "text": "Amount"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "SOL",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "100000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.1 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "0.1 SOL"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "label-from",
+                "parts": [
+                  {
+                    "text": "From"
+                  }
+                ],
+                "text": "From"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "BqHRmuFYxr8jCPc3N7ebMfnJJKYcSnoaqknXQ2x1Tx9A",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-wallet",
+                    "parts": [
+                      {
+                        "text": "Your wallet"
+                      }
+                    ],
+                    "text": "Your wallet"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your wallet",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-wallet",
+                            "parts": [
+                              {
+                                "text": "Your wallet"
+                              }
+                            ],
+                            "text": "Your wallet"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "BqHRmuFYxr8jCPc3N7ebMfnJJKYcSnoaqknXQ2x1Tx9A",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "BqHR…Tx9A"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your wallet (BqHR…Tx9A)"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "label-to",
+                "parts": [
+                  {
+                    "text": "To"
+                  }
+                ],
+                "text": "To"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "6Q6w5TbVR788jYjwqn6bNncWZLCoogXgP5VTQiaPni4j",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 0
+            }
+          },
+          "subtitle": {
+            "id": "decode-program-verified",
+            "parts": [
+              {
+                "text": "System program",
+                "value": {
+                  "type": "text",
+                  "value": "System program"
+                }
+              }
+            ],
+            "text": "System program"
+          },
+          "title": {
+            "id": "system-transfer-title",
+            "parts": [
+              {
+                "text": "Transfer"
+              }
+            ],
+            "text": "Transfer"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "label-fee-payer.help",
+                "parts": [
+                  {
+                    "text": "The account that pays the fee: the first signer."
+                  }
+                ],
+                "text": "The account that pays the fee: the first signer."
+              },
+              "label": {
+                "id": "label-fee-payer",
+                "parts": [
+                  {
+                    "text": "Fee payer"
+                  }
+                ],
+                "text": "Fee payer"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "BqHRmuFYxr8jCPc3N7ebMfnJJKYcSnoaqknXQ2x1Tx9A",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-wallet",
+                    "parts": [
+                      {
+                        "text": "Your wallet"
+                      }
+                    ],
+                    "text": "Your wallet"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your wallet",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-wallet",
+                            "parts": [
+                              {
+                                "text": "Your wallet"
+                              }
+                            ],
+                            "text": "Your wallet"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "BqHRmuFYxr8jCPc3N7ebMfnJJKYcSnoaqknXQ2x1Tx9A",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "BqHR…Tx9A"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your wallet (BqHR…Tx9A)"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "signers"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-signers",
+            "parts": [
+              {
+                "text": "Signers"
+              }
+            ],
+            "text": "Signers"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "label-total.help",
+                "parts": [
+                  {
+                    "text": "What the network charges for this transaction. The fee payer pays it whether the transaction succeeds or fails."
+                  }
+                ],
+                "text": "What the network charges for this transaction. The fee payer pays it whether the transaction succeeds or fails."
+              },
+              "label": {
+                "id": "label-total",
+                "parts": [
+                  {
+                    "text": "Total"
+                  }
+                ],
+                "text": "Total"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "SOL",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "5000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.000005 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "0.000005 SOL"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-base.help",
+                "parts": [
+                  {
+                    "text": "The flat part of the fee: the network charges it per signature."
+                  }
+                ],
+                "text": "The flat part of the fee: the network charges it per signature."
+              },
+              "label": {
+                "id": "label-base",
+                "parts": [
+                  {
+                    "text": "Base"
+                  }
+                ],
+                "text": "Base"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "SOL",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "5000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.000005 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "0.000005 SOL"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "fees"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-fee",
+            "parts": [
+              {
+                "text": "Fee"
+              }
+            ],
+            "text": "Fee"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "label-expires.help",
+                "parts": [
+                  {
+                    "text": "How long the signature can be used. About a minute is normal; a durable nonce keeps it usable until the nonce is advanced."
+                  }
+                ],
+                "text": "How long the signature can be used. About a minute is normal; a durable nonce keeps it usable until the nonce is advanced."
+              },
+              "label": {
+                "id": "label-expires",
+                "parts": [
+                  {
+                    "text": "Expires"
+                  }
+                ],
+                "text": "Expires"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "explain-expires-soon",
+                  "parts": [
+                    {
+                      "text": "in about a minute (recent blockhash)"
+                    }
+                  ],
+                  "text": "in about a minute (recent blockhash)"
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "lifetime"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-validity",
+            "parts": [
+              {
+                "text": "Validity"
+              }
+            ],
+            "text": "Validity"
+          }
+        }
+      ],
+      "summary": {
+        "id": "system-send-summary",
+        "parts": [
+          {
+            "text": "Send "
+          },
+          {
+            "text": "0.1 SOL",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 9,
+                  "description": null,
+                  "id": "native",
+                  "symbol": "SOL",
+                  "trust": "fact"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "100000000",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "0.1 "
+                    },
+                    {
+                      "text": "SOL",
+                      "value": {
+                        "type": "text",
+                        "value": "SOL"
+                      }
+                    }
+                  ],
+                  "text": "0.1 SOL"
+                }
+              }
+            }
+          },
+          {
+            "text": " to "
+          },
+          {
+            "short": {
+              "address": "6Q6w5TbVR788jYjwqn6bNncWZLCoogXgP5VTQiaPni4j",
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": null,
+              "words": null
+            },
+            "text": "6Q6w…ni4j"
+          }
+        ],
+        "text": "Send 0.1 SOL to 6Q6w…ni4j"
+      },
+      "verdict": "warn"
+    },
+    "policy": {
+      "hash": "8c89e5a2e0f03e9d9e89aac9dfc4f41e2eee0582c2d0977227d11cea79d3f1d3",
+      "schema": "signlens-policy/1"
+    },
+    "reasons": [
+      {
+        "code": "finding.high",
+        "finding": {
+          "code": "LOOKALIKE_ADDRESS"
+        },
+        "rule": "engine"
+      },
+      {
+        "address": "6Q6w5TbVR788jYjwqn6bNncWZLCoogXgP5VTQiaPni4j",
+        "asset": "native",
+        "code": "recipient.not_allowed",
+        "effect": 0,
+        "rule": "recipients"
+      }
+    ],
+    "schema": "signlens-check/1",
+    "unjudged": []
+  }
+}

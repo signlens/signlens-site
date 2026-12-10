@@ -1,0 +1,240 @@
+// For teams building an agent that holds a wallet: the policy check, what
+// its owner can say in a policy, and the reference of the request and the
+// answer. Every request and answer shown is a recording (src/asked.ts).
+
+import { asked } from '../asked.ts';
+import { COVERAGE } from '../coverage.ts';
+import { type Html, html } from '../html.ts';
+import type { Page } from '../page.ts';
+import { API, CONTACT_EMAIL } from '../site.ts';
+
+/** A transfer to an address that imitates an allowed recipient: denied. */
+const DENIED = 'agent-check-denied';
+/** A swap on Jupiter inside its policy: allowed. */
+const ALLOWED = 'agent-check-allowed';
+
+const UPDATED = '2026-12-10';
+
+interface Check {
+    schema: string;
+    decision: string;
+    reasons: Record<string, unknown>[];
+    unjudged: unknown[];
+    policy: { schema: string; hash: string };
+    explanation: { schema: string; verdict: string; summary?: { text: string } };
+}
+
+function check(slug: string): Check {
+    return asked(slug).answer as unknown as Check;
+}
+
+/** The request for a shell, as it was sent. */
+function curl(slug: string): string {
+    const { path, body } = asked(slug);
+    const { policy, ...rest } = body;
+    const lines = Object.entries(rest).map(([name, value]) => `"${name}": ${JSON.stringify(value)}`);
+    const indented = JSON.stringify(policy, null, 2).replace(/\n/g, '\n       ');
+    return `curl ${API}${path} \\\n  -H 'Content-Type: application/json' \\\n  -d '{${lines.join(',\n       ')},\n       "policy": ${indented}}'`;
+}
+
+/** A request's policy, as it was sent. */
+function policyOf(slug: string): string {
+    return JSON.stringify(asked(slug).body.policy, null, 2);
+}
+
+/** The answer with its explanation cut down to the verdict and the summary; the rest as it came, in the order the reference gives. */
+function answerOf(slug: string): string {
+    const { schema, decision, reasons, unjudged, policy, explanation } = check(slug);
+    return JSON.stringify(
+        {
+            schema,
+            decision,
+            reasons: reasons.map(({ code, rule, ...what }) => ({ code, rule, ...what })),
+            unjudged,
+            policy: { schema: policy.schema, hash: policy.hash },
+            explanation: { schema: explanation.schema, verdict: explanation.verdict, summary: { text: explanation.summary?.text } },
+        },
+        null,
+        2,
+    );
+}
+
+const POLICY_FIELDS: [string, string][] = [
+    ['schema', '<code>"signlens-policy/1"</code>. Required.'],
+    ['chain', '<code>"solana"</code>. Required.'],
+    ['wallets', "The agent's own wallets, 1 to 8. Required. One of them must sign, and what moves between them is not spending."],
+    [
+        'programs',
+        'Every program an instruction of the transaction may invoke, at most 64. The programs that carry any transaction (System, Compute Budget, the token programs, Associated Token) are listed like the others.',
+    ],
+    ['recipients', "Wallets that may receive besides the agent's own, at most 64. A token account is judged by the wallet that owns it."],
+    ['spend.native', 'The lamports one transaction may spend, the fee included, as a decimal string.'],
+    [
+        'spend.tokens',
+        'For each mint, the base units one transaction may spend, as a decimal string; at most 64 mints. A token with no cap may not leave.',
+    ],
+    [
+        'allow.delegations',
+        'Whether the agent may approve a spender. Off unless set to <code>true</code>; an approval is then held to the recipients and the caps.',
+    ],
+    [
+        'allow.authority_changes',
+        'Whether the agent may change an owner or an authority. Off unless set to <code>true</code>; the new one must then be an allowed recipient.',
+    ],
+    ['allow.durable_nonce', 'Whether a transaction may be kept valid by a durable nonce. Off unless set to <code>true</code>.'],
+    ['max_slippage_bps', 'The most slippage a swap may state, in basis points. Left out, it sets no maximum; the caps still hold.'],
+];
+
+const RULES: [string, string, string][] = [
+    [
+        'engine',
+        'SignLens blocks the transaction, could not explain part of it, or raises a high or critical finding that no switch of the policy permits.',
+        'explanation.blocked, explanation.incomplete, finding.high, effect.not_judged',
+    ],
+    ['lookup_tables', 'The transaction loads addresses from lookup tables and the request did not give them.', 'lookup_tables.unresolved'],
+    ['signer', "None of the transaction's signers is one of the policy's wallets.", 'signer.not_a_wallet'],
+    ['programs', 'An instruction invokes a program the policy does not list.', 'program.not_allowed'],
+    [
+        'recipients',
+        "A transfer, or a closed account's balance, goes somewhere that is not the agent's own, an allowed recipient's, or a program the transaction invokes; or to an account whose owner cannot be shown.",
+        'recipient.not_allowed, destination.unresolved, recipient.unresolved',
+    ],
+    [
+        'spend',
+        "What leaves the agent's accounts in one asset is over its cap, the asset has no cap, or the amount has no upper bound.",
+        'spend.over_cap, spend.not_capped, spend.asset_unknown, spend.unbounded',
+    ],
+    [
+        'delegations',
+        'An approval of a spender while the switch is off; with it on, one with no upper bound, over the cap, or to a spender that is not an allowed recipient.',
+        'delegation.not_allowed, delegation.unbounded, delegation.delegate_not_allowed',
+    ],
+    [
+        'authority_changes',
+        'A change of owner or authority while the switch is off; with it on, one to an address that is not an allowed recipient.',
+        'authority.change_not_allowed, authority.new_authority_not_allowed',
+    ],
+    ['durable_nonce', 'The transaction is bound to a durable nonce while the switch is off.', 'nonce.durable_not_allowed'],
+    [
+        'slippage',
+        'With <code>max_slippage_bps</code> set: a swap states more slippage than that, or has no minimum output.',
+        'slippage.over_max, slippage.no_minimum, slippage.unknown',
+    ],
+];
+
+function codes(list: string): Html[] {
+    return list.split(', ').map((code, i) => html`${i > 0 ? ', ' : ''}<code>${code}</code>`);
+}
+
+export function forAgentsPage(): Page {
+    const denied = check(DENIED);
+    const body = html`<h1>SignLens for agents</h1>
+<p class="lead">SignLens checks a Solana transaction that an AI agent is about to sign against a policy the wallet's owner wrote, and answers allow or deny, with the reasons. It reads the transaction as it reads one for a person: every instruction decoded, who receives what, and which accounts are the agent's own. Your agent's code acts on the answer: it signs on allow and stops on deny. The check is one request to a free API, with no key, and nothing is stored.</p>
+<h2 id="policy">What the owner says in a policy</h2>
+<p>An agent signs with nobody reading the wallet's window. Its owner says beforehand what it may do, in a small JSON document that travels with each request:</p>
+<ul>
+<li><b>Which programs</b> its transactions may call. A program SignLens has no reviewed description of is denied whatever the policy lists.</li>
+<li><b>Who may receive</b>: the agent's own wallets, and the recipients the owner names. A token account is judged by the wallet that owns it, worked out from the addresses and not taken on the transaction's word.</li>
+<li><b>How much</b> of SOL and of each token one transaction may spend, in the token's own units. An amount with no upper bound is denied.</li>
+<li><b>What it may never do</b> unless the owner turns it on: approve a spender, change an account's owner or authority, sign a transaction that a durable nonce keeps valid.</li>
+<li><b>How much slippage</b> a swap may state.</li>
+</ul>
+<p><a href="/policy-check#policy">Every field of the policy</a>.</p>
+<h2 id="example">An example</h2>
+<p>This policy lets an agent send up to 1 SOL in a transaction, to one recipient. The transaction it is asked about sends 0.1 SOL to an address that shares its first and last four characters with that recipient and is a different address: <a href="/warnings/address-poisoning">address poisoning</a>.</p>
+<pre tabindex="0" aria-label="The request">${curl(DENIED)}</pre>
+<p>The answer, with its explanation cut down to the verdict and the summary:</p>
+<pre tabindex="0" aria-label="The answer">${answerOf(DENIED)}</pre>
+<p>The decision is <code>${denied.decision}</code>. Each reason has a stable <code>code</code>, the <code>rule</code> of the policy it comes from, and what in the transaction caused it. The <code>explanation</code> is the whole document SignLens gives for the transaction, the same one <a href="/api#answer">a wallet shows a person</a>, so a log of the agent's decisions can say in words what was refused. The <code>policy.hash</code> identifies the policy that was judged, so the owner can tell that it was theirs.</p>
+<p>A swap on Jupiter that stays inside its policy is <a href="/policy-check#allowed">allowed</a>.</p>
+<h2 id="reads">What the check reads</h2>
+<p>The check judges what the transaction does, not the fields it carries. It rests on the engine that explains transactions in the SignLens extension and for wallets:</p>
+<ul>
+<li><b>Reviewed descriptions of ${String(COVERAGE.programs)} Solana programs</b>, among them Jupiter, Kamino, Meteora, Raydium, Orca and Pump: <a href="/#works-with">the list</a>. On ${COVERAGE.date} they fully explained ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed (<a href="/coverage">the measurement</a>).</li>
+<li><b>Who receives what inside a program</b>: a swap's output, a deposit, a withdrawal, each with the bound the signed bytes guarantee: at most, at least, or exactly.</li>
+<li><b>Owners, not token accounts</b>: an account is the agent's, or a recipient's, when its address follows from that wallet's address and the token.</li>
+<li><b>The addresses lookup tables load</b>, which you send with the request, so that no account of the transaction goes unread.</li>
+<li><b>The findings</b>: an <a href="/warnings/token-account-owner-change">account given away</a>, an <a href="/warnings/unlimited-token-approval">unlimited approval</a>, a <a href="/warnings/durable-nonce">signature that never expires</a>, a <a href="/warnings/address-poisoning">lookalike</a> of a recipient, a <a href="/warnings/swap-output-elsewhere">swap paid to someone else</a>.</li>
+</ul>
+<p>The decision is reproducible: the same transaction and the same policy give the same answer, and every reason points at the effect or the finding it rests on.</p>
+<h2 id="try">Try it</h2>
+<p>Paste the request above into a shell. The check answers at <code>POST ${API}/v2/check</code>, free and with no key, at ten requests a minute for each address. Call it from the code that holds the agent's key, before it signs:</p>
+<ol>
+<li>Build the transaction as you do now, and read the addresses its lookup tables load from your RPC.</li>
+<li>Send it with the owner's policy.</li>
+<li>Sign when the <code>decision</code> is <code>allow</code>. On <code>deny</code>, or on anything but a <code>200</code>, do not sign; the reasons say what to tell the owner.</li>
+</ol>
+<p><a href="/policy-check">The reference</a> has the request's fields, the policy, the answer, every rule and its reason codes.</p>
+<h2 id="contact">Talk to us</h2>
+<p>Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> about higher limits, a program your agent needs, or how the check fits your wallet.</p>`;
+    return {
+        path: '/for-agents',
+        title: 'SignLens for agents: a policy check before an agent signs',
+        description:
+            "Send a Solana transaction and the wallet owner's policy; get allow or deny, with reasons, from the engine that explains transactions. Free API, no key.",
+        updated: UPDATED,
+        section: 'agents',
+        body,
+    };
+}
+
+export function policyCheckPage(): Page {
+    const allowed = check(ALLOWED);
+    const body = html`<h1>The SignLens policy check</h1>
+<p class="lead">The policy check answers one question for the owner of a wallet an AI agent holds: does this Solana transaction, as SignLens explains it, stay inside the policy I wrote? Send the transaction and the policy to <code>POST ${API}/v2/check</code>; the answer is <code>allow</code> or <code>deny</code>, with reasons as stable codes and the explanation they rest on. <a href="/for-agents">What it is for</a>.</p>
+<h2 id="request">The request</h2>
+<p>A JSON body with <code>Content-Type: application/json</code>: what <a href="/api#explain">an explanation's request</a> takes, and the policy.</p>
+<pre tabindex="0" aria-label="The request">${curl(DENIED)}</pre>
+<dl class="facts">
+<dt><code>transaction</code></dt><dd>The transaction the agent would sign, in base64, signed or not.</dd>
+<dt><code>policy</code></dt><dd>The owner's policy, below.</dd>
+<dt><code>loaded_writable</code>, <code>loaded_readonly</code></dt><dd>The addresses the transaction's lookup tables load, in the message's order, as you read them from your RPC. A transaction that loads addresses is denied without them.</dd>
+<dt><code>token_accounts</code>, <code>simulation</code>, <code>accounts</code>, <code>locale</code></dt><dd>As for <a href="/api#explain">an explanation</a>.</dd>
+</dl>
+<p>The agent's wallets and the recipients are the policy's, so <code>own_keys</code> and <code>contacts</code> are not sent.</p>
+<h2 id="policy">The policy</h2>
+<pre tabindex="0" aria-label="A policy">${policyOf(ALLOWED)}</pre>
+<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Field</th><th scope="col" role="columnheader">What it says</th></tr></thead>
+<tbody role="rowgroup">${POLICY_FIELDS.map(([name, what]) => html`<tr role="row"><td role="cell" data-label="Field"><code>${name}</code></td><td role="cell" data-label="What it says">${html([what] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
+</table></div>
+<p>What a policy does not name is not allowed: a list left out is empty, a cap left out is no allowance, a switch left out is off. A field the check does not know, or an address listed twice, refuses the policy, so that a misspelt rule is never silently dropped.</p>
+<h2 id="answer">The answer</h2>
+<p>A document with <code>"schema": "signlens-check/1"</code>, with status <code>200</code> for either decision. For the transfer above:</p>
+<pre tabindex="0" aria-label="The answer to the transfer">${answerOf(DENIED)}</pre>
+<dl class="facts">
+<dt><code>decision</code></dt><dd><code>allow</code> or <code>deny</code>.</dd>
+<dt><code>reasons</code></dt><dd>Why it was denied; empty when it is allowed. Each has a <code>code</code>, the <code>rule</code> it comes from, and what caused it, by reference into the explanation: the <code>effect</code>, the <code>finding</code> or the <code>instruction</code>, and where they apply the <code>program</code>, the <code>address</code> and the wallet that is its <code>owner</code>, the <code>asset</code> (<code>native</code> or a mint), the <code>amount</code> and the <code>cap</code> in base units, and the slippage in <code>bps</code>.</dd>
+<dt><code>unjudged</code></dt><dd>The effects no rule judged, by their place in the explanation's <code>effects</code>: what a reviewed program does that the engine describes in words and that moves nothing it states as a transfer. They are allowed with the program that makes them, and listed so that an allow is never silent about them.</dd>
+<dt><code>policy</code></dt><dd>The policy's <code>schema</code> and its <code>hash</code>: the SHA-256 of the policy in one canonical form, so that two documents that say the same have the same hash.</dd>
+<dt><code>explanation</code></dt><dd>The <a href="/api#answer"><code>signlens-explanation/2</code></a> document that was judged, in full.</dd>
+</dl>
+<h2 id="allowed">An allowed transaction</h2>
+<p>The policy above, asked about <a href="/examples/trading">a swap of SOL for JUP on Jupiter</a> that its wallet signed on mainnet:</p>
+<pre tabindex="0" aria-label="The answer to the swap">${answerOf(ALLOWED)}</pre>
+<p>The decision is <code>${allowed.decision}</code>: the signer is the policy's wallet, the one program the transaction invokes is listed, the SOL that leaves is under the cap for wrapped SOL and the fee under the cap for SOL, the swap has a minimum output, and the JUP arrives in the wallet. Wrapped SOL is a mint like any other, with a cap of its own.</p>
+<h2 id="rules">The rules and their reason codes</h2>
+<p>Everything is denied that is not shown to be allowed. The rules, in the order they are judged:</p>
+<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Rule</th><th scope="col" role="columnheader">Denies when</th><th scope="col" role="columnheader">Reason codes</th></tr></thead>
+<tbody role="rowgroup">${RULES.map(([rule, when, list]) => html`<tr role="row"><td role="cell" data-label="Rule"><code>${rule}</code></td><td role="cell" data-label="Denies when">${html([when] as unknown as TemplateStringsArray)}</td><td role="cell" data-label="Reason codes">${codes(list)}</td></tr>`)}</tbody>
+</table></div>
+<p>Act on the <code>code</code>. The codes, the policy's fields and the answer's shape are a contract: a change that is not an addition comes as <code>signlens-policy/2</code> or <code>signlens-check/2</code>.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Ten requests a minute for each client address, counted together with explanations. Past that the answer is <code>429</code> with <code>Retry-After</code>. For more, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
+<li>A request is at most 64 KiB.</li>
+<li>An error is <code>{"schema": "signlens-api-error/1", "error": {"code": "…", "message": "…"}}</code>, with status <code>400</code> for a request or a policy the check refuses. Treat anything but a <code>200</code> with <code>"decision": "allow"</code> as a deny.</li>
+</ul>
+<h2 id="kept">What is kept</h2>
+<p>Nothing is stored: the policy travels with each request. For each request the API logs the time, the decision, the reason codes, the policy's hash, the verdict, the finding codes, the program names and a hash of the transaction's message; not the transaction, not an address, and nothing of the policy's contents. <a href="/privacy">The privacy page</a> has the rest.</p>`;
+    return {
+        path: '/policy-check',
+        title: 'The SignLens policy check: request, policy and reasons',
+        description:
+            'POST a Solana transaction and a policy to /v2/check; get allow or deny with reason codes. The policy fields, the answer, every rule, limits and what is kept.',
+        updated: UPDATED,
+        section: 'agents',
+        body,
+    };
+}

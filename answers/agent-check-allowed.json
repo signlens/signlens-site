@@ -1,0 +1,1836 @@
+{
+  "recorded": "2026-12-10",
+  "engine": "the SignLens engine 0.3.0, at commit b6b05284 of its policy-check branch, through its command-line tool",
+  "answer": {
+    "decision": "allow",
+    "explanation": {
+      "actions": [
+        {
+          "instruction": 0,
+          "summary": {
+            "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/route-summary-absent",
+            "parts": [
+              {
+                "text": "Swap "
+              },
+              {
+                "text": "4.22143 SOL",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 9,
+                      "description": null,
+                      "id": "So11111111111111111111111111111111111111112",
+                      "symbol": "SOL",
+                      "trust": "verified"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "4221430000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "4.22143 "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        }
+                      ],
+                      "text": "4.22143 SOL"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " for "
+              },
+              {
+                "text": "≥ 1,455.299686 JUP",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 6,
+                      "description": null,
+                      "id": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+                      "symbol": "JUP",
+                      "trust": "verified"
+                    },
+                    "bound": "at_least",
+                    "note": null,
+                    "note_words": null,
+                    "units": "1455299686",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "≥ 1,455.299686 "
+                        },
+                        {
+                          "text": "JUP",
+                          "value": {
+                            "type": "text",
+                            "value": "JUP"
+                          }
+                        }
+                      ],
+                      "text": "≥ 1,455.299686 JUP"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " via Jupiter"
+              }
+            ],
+            "text": "Swap 4.22143 SOL for ≥ 1,455.299686 JUP via Jupiter"
+          }
+        }
+      ],
+      "chain": "solana",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-send",
+            "parts": [
+              {
+                "text": "You send "
+              },
+              {
+                "text": "4.22143 SOL",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 9,
+                      "description": null,
+                      "id": "So11111111111111111111111111111111111111112",
+                      "symbol": "SOL",
+                      "trust": "verified"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "4221430000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "4.22143 "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        }
+                      ],
+                      "text": "4.22143 SOL"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "Your wallet (4Dio…mUpL)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "4DioqMR2GAwvaVkkvVvqkVdzTcV8rHQiSXLjoXgtmUpL",
+                    "is_self": true,
+                    "label": {
+                      "id": "accounts-your-wallet",
+                      "parts": [
+                        {
+                          "text": "Your wallet"
+                        }
+                      ],
+                      "text": "Your wallet"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your wallet",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-your-wallet",
+                              "parts": [
+                                {
+                                  "text": "Your wallet"
+                                }
+                              ],
+                              "text": "Your wallet"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "4DioqMR2GAwvaVkkvVvqkVdzTcV8rHQiSXLjoXgtmUpL",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "4Dio…mUpL"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your wallet (4Dio…mUpL)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "Jupiter Aggregator v6 (JUP6…TaV4)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+                    "is_self": false,
+                    "label": {
+                      "id": "accounts-name",
+                      "parts": [
+                        {
+                          "text": "Jupiter Aggregator v6",
+                          "value": {
+                            "type": "text",
+                            "value": "Jupiter Aggregator v6"
+                          }
+                        }
+                      ],
+                      "text": "Jupiter Aggregator v6"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Jupiter Aggregator v6",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-name",
+                              "parts": [
+                                {
+                                  "text": "Jupiter Aggregator v6",
+                                  "value": {
+                                    "type": "text",
+                                    "value": "Jupiter Aggregator v6"
+                                  }
+                                }
+                              ],
+                              "text": "Jupiter Aggregator v6"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+                            "is_self": false,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "JUP6…TaV4"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Jupiter Aggregator v6 (JUP6…TaV4)"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "You send 4.22143 SOL from Your wallet (4Dio…mUpL) to Jupiter Aggregator v6 (JUP6…TaV4)"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 9,
+                "description": null,
+                "id": "So11111111111111111111111111111111111111112",
+                "symbol": "SOL",
+                "trust": "verified"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "4221430000",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "4.22143 "
+                  },
+                  {
+                    "text": "SOL",
+                    "value": {
+                      "type": "text",
+                      "value": "SOL"
+                    }
+                  }
+                ],
+                "text": "4.22143 SOL"
+              }
+            },
+            "from": {
+              "address": "4DioqMR2GAwvaVkkvVvqkVdzTcV8rHQiSXLjoXgtmUpL",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-wallet",
+                "parts": [
+                  {
+                    "text": "Your wallet"
+                  }
+                ],
+                "text": "Your wallet"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your wallet",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-wallet",
+                        "parts": [
+                          {
+                            "text": "Your wallet"
+                          }
+                        ],
+                        "text": "Your wallet"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "4DioqMR2GAwvaVkkvVvqkVdzTcV8rHQiSXLjoXgtmUpL",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "4Dio…mUpL"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your wallet (4Dio…mUpL)"
+              }
+            },
+            "to": {
+              "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+              "is_self": false,
+              "label": {
+                "id": "accounts-name",
+                "parts": [
+                  {
+                    "text": "Jupiter Aggregator v6",
+                    "value": {
+                      "type": "text",
+                      "value": "Jupiter Aggregator v6"
+                    }
+                  }
+                ],
+                "text": "Jupiter Aggregator v6"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Jupiter Aggregator v6",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-name",
+                        "parts": [
+                          {
+                            "text": "Jupiter Aggregator v6",
+                            "value": {
+                              "type": "text",
+                              "value": "Jupiter Aggregator v6"
+                            }
+                          }
+                        ],
+                        "text": "Jupiter Aggregator v6"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+                      "is_self": false,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "JUP6…TaV4"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Jupiter Aggregator v6 (JUP6…TaV4)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-receive",
+            "parts": [
+              {
+                "text": "You receive "
+              },
+              {
+                "text": "≥ 1,455.299686 JUP",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 6,
+                      "description": null,
+                      "id": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+                      "symbol": "JUP",
+                      "trust": "verified"
+                    },
+                    "bound": "at_least",
+                    "note": null,
+                    "note_words": null,
+                    "units": "1455299686",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "≥ 1,455.299686 "
+                        },
+                        {
+                          "text": "JUP",
+                          "value": {
+                            "type": "text",
+                            "value": "JUP"
+                          }
+                        }
+                      ],
+                      "text": "≥ 1,455.299686 JUP"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " into "
+              },
+              {
+                "text": "Your wallet (4Dio…mUpL)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "4DioqMR2GAwvaVkkvVvqkVdzTcV8rHQiSXLjoXgtmUpL",
+                    "is_self": true,
+                    "label": {
+                      "id": "accounts-your-wallet",
+                      "parts": [
+                        {
+                          "text": "Your wallet"
+                        }
+                      ],
+                      "text": "Your wallet"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your wallet",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-your-wallet",
+                              "parts": [
+                                {
+                                  "text": "Your wallet"
+                                }
+                              ],
+                              "text": "Your wallet"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "4DioqMR2GAwvaVkkvVvqkVdzTcV8rHQiSXLjoXgtmUpL",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "4Dio…mUpL"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your wallet (4Dio…mUpL)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "Jupiter Aggregator v6 (JUP6…TaV4)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+                    "is_self": false,
+                    "label": {
+                      "id": "accounts-name",
+                      "parts": [
+                        {
+                          "text": "Jupiter Aggregator v6",
+                          "value": {
+                            "type": "text",
+                            "value": "Jupiter Aggregator v6"
+                          }
+                        }
+                      ],
+                      "text": "Jupiter Aggregator v6"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Jupiter Aggregator v6",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-name",
+                              "parts": [
+                                {
+                                  "text": "Jupiter Aggregator v6",
+                                  "value": {
+                                    "type": "text",
+                                    "value": "Jupiter Aggregator v6"
+                                  }
+                                }
+                              ],
+                              "text": "Jupiter Aggregator v6"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+                            "is_self": false,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "JUP6…TaV4"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Jupiter Aggregator v6 (JUP6…TaV4)"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "You receive ≥ 1,455.299686 JUP into Your wallet (4Dio…mUpL) from Jupiter Aggregator v6 (JUP6…TaV4)"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 6,
+                "description": null,
+                "id": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+                "symbol": "JUP",
+                "trust": "verified"
+              },
+              "bound": "at_least",
+              "note": null,
+              "note_words": null,
+              "units": "1455299686",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "≥ 1,455.299686 "
+                  },
+                  {
+                    "text": "JUP",
+                    "value": {
+                      "type": "text",
+                      "value": "JUP"
+                    }
+                  }
+                ],
+                "text": "≥ 1,455.299686 JUP"
+              }
+            },
+            "from": {
+              "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+              "is_self": false,
+              "label": {
+                "id": "accounts-name",
+                "parts": [
+                  {
+                    "text": "Jupiter Aggregator v6",
+                    "value": {
+                      "type": "text",
+                      "value": "Jupiter Aggregator v6"
+                    }
+                  }
+                ],
+                "text": "Jupiter Aggregator v6"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Jupiter Aggregator v6",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-name",
+                        "parts": [
+                          {
+                            "text": "Jupiter Aggregator v6",
+                            "value": {
+                              "type": "text",
+                              "value": "Jupiter Aggregator v6"
+                            }
+                          }
+                        ],
+                        "text": "Jupiter Aggregator v6"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+                      "is_self": false,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "JUP6…TaV4"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Jupiter Aggregator v6 (JUP6…TaV4)"
+              }
+            },
+            "to": {
+              "address": "4DioqMR2GAwvaVkkvVvqkVdzTcV8rHQiSXLjoXgtmUpL",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-wallet",
+                "parts": [
+                  {
+                    "text": "Your wallet"
+                  }
+                ],
+                "text": "Your wallet"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your wallet",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-wallet",
+                        "parts": [
+                          {
+                            "text": "Your wallet"
+                          }
+                        ],
+                        "text": "Your wallet"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "4DioqMR2GAwvaVkkvVvqkVdzTcV8rHQiSXLjoXgtmUpL",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "4Dio…mUpL"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your wallet (4Dio…mUpL)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-fee-own",
+            "parts": [
+              {
+                "text": "You pay a fee of "
+              },
+              {
+                "text": "0.000005 SOL",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 9,
+                      "description": null,
+                      "id": "native",
+                      "symbol": "SOL",
+                      "trust": "fact"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "5000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "0.000005 "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        }
+                      ],
+                      "text": "0.000005 SOL"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "You pay a fee of 0.000005 SOL"
+          },
+          "type": "fee",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 9,
+                "description": null,
+                "id": "native",
+                "symbol": "SOL",
+                "trust": "fact"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "5000",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "0.000005 "
+                  },
+                  {
+                    "text": "SOL",
+                    "value": {
+                      "type": "text",
+                      "value": "SOL"
+                    }
+                  }
+                ],
+                "text": "0.000005 SOL"
+              }
+            },
+            "payer": {
+              "address": "4DioqMR2GAwvaVkkvVvqkVdzTcV8rHQiSXLjoXgtmUpL",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-wallet",
+                "parts": [
+                  {
+                    "text": "Your wallet"
+                  }
+                ],
+                "text": "Your wallet"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your wallet",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-wallet",
+                        "parts": [
+                          {
+                            "text": "Your wallet"
+                          }
+                        ],
+                        "text": "Your wallet"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "4DioqMR2GAwvaVkkvVvqkVdzTcV8rHQiSXLjoXgtmUpL",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "4Dio…mUpL"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your wallet (4Dio…mUpL)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-recent-blockhash",
+            "parts": [
+              {
+                "text": "Valid for about a minute (recent blockhash)"
+              }
+            ],
+            "text": "Valid for about a minute (recent blockhash)"
+          },
+          "type": "lifetime",
+          "value": {
+            "type": "recent_blockhash"
+          }
+        }
+      ],
+      "findings": [],
+      "locale": {
+        "asked": [],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": {
+        "digest": "07994c833082be704b110cd51819fa3cd790da34efe93f3c7bcabae7f83507ae",
+        "format": "solana legacy",
+        "payload": "01000b132fd54d66fc4de6b196ff7eeaf320e89cf4b2df3245c53a07a05974688d9f38751dc391508b553b3855f732b307d226baf1e243a8d0016bb0141f016f6b08247f2d6954bb7690dc6ce9d914ed2917ffc13285b21dd3ae292e1c3d8a68f88279fd4898fa709d1dde0b8b243b06129d098e83afd5cdefdcaeef7f621b2b222eb8ca5fd3f24d25bbaed50763ba30ad0cad0d071757d0105ef3408e63277f938c56706917d6edcf30653f094be371b9301cfe69a970ec54ceb66bc1ef9a268aff8cdf8b5e966297e7431094b43dca32486bcc52c45144f7f35f5782421748fda13af4f26a4147c3f03150c5c139dc8ec7c36cd70ec4c22a1b59f3ea870de904cd2522b43ffa27f5d7f64a74c09b1f295879de4b09ab36dfc9dd514b321aa7b38ce5e8c56988417175d281bbd1f32523c9f54b7e2d8b450559b3f556a88c1212122464f2c87788bc41e59d483c7ee02a5d28d44f85139a3d385858ca8026dd4183e4020479d55bf231c06eee74c56ece681507fdb1b2dea3f48e5102b1cda256bc138f0479d9c7cc1035de7211f99eb48c09d70b2bdf5bdf9e2e56b8a1fbb5a2ea3327054a535a992921064d24e87160da387c7c35b5ddbc92bb81e41fa8404105448d0bf8fc92d4deb3145a08ee0b6bba37979146dd5266832029af215b9f1505cc9a0674dcedbf87a493a1407cfd9c93bd094a5f8bb4fc0c9e3cd634beb50583c35d069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f0000000000106a7d517187bd16635dad40455fdc2c0c124c68f215675a5dbbacb5f0800000006ddf6e1d765a193d9cbe146ceeb79ac1cb485ed5f5b37913a8cf5857eff00a9fd8d433082fd978fb2e99d0c5da9ff8fc500abccc5c0cef62aa6993a2fc707ba010b1b120006010b0c0b080b0f090006010203100c12120d0e0a0705041133e517cb977ae3ad2a010000007a90c4bcdc5dd76f00a00200000c00005e640001f0e89dfb000000000eb32d5700000000320000"
+      },
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/glossary-send",
+                "parts": [
+                  {
+                    "text": "What leaves your account."
+                  }
+                ],
+                "text": "What leaves your account."
+              },
+              "label": {
+                "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/route-fields-absent-args_in_amount",
+                "parts": [
+                  {
+                    "text": "Send"
+                  }
+                ],
+                "text": "Send"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "So11111111111111111111111111111111111111112",
+                    "symbol": "SOL",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "4221430000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "4.22143 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "4.22143 SOL"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/glossary-receive",
+                "parts": [
+                  {
+                    "text": "What comes back to you. Shown as at least when the program only guarantees a floor and fails below it."
+                  }
+                ],
+                "text": "What comes back to you. Shown as at least when the program only guarantees a floor and fails below it."
+              },
+              "label": {
+                "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/route-fields-absent-derived_min_out",
+                "parts": [
+                  {
+                    "text": "Receive"
+                  }
+                ],
+                "text": "Receive"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+                    "symbol": "JUP",
+                    "trust": "verified"
+                  },
+                  "bound": "at_least",
+                  "note": null,
+                  "note_words": null,
+                  "units": "1455299686",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "≥ 1,455.299686 "
+                      },
+                      {
+                        "text": "JUP",
+                        "value": {
+                          "type": "text",
+                          "value": "JUP"
+                        }
+                      }
+                    ],
+                    "text": "≥ 1,455.299686 JUP"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/glossary-quoted",
+                "parts": [
+                  {
+                    "text": "What the site expected when it built the transaction. The Receive floor is this less the slippage allowance."
+                  }
+                ],
+                "text": "What the site expected when it built the transaction. The Receive floor is this less the slippage allowance."
+              },
+              "label": {
+                "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/route-fields-absent-args_quoted_out_amount",
+                "parts": [
+                  {
+                    "text": "Quoted"
+                  }
+                ],
+                "text": "Quoted"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+                    "symbol": "JUP",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "1462612750",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "1,462.61275 "
+                      },
+                      {
+                        "text": "JUP",
+                        "value": {
+                          "type": "text",
+                          "value": "JUP"
+                        }
+                      }
+                    ],
+                    "text": "1,462.61275 JUP"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/glossary-max_slippage",
+                "parts": [
+                  {
+                    "text": "How far the executed price may move against you before the swap fails, as a percentage of the quote."
+                  }
+                ],
+                "text": "How far the executed price may move against you before the swap fails, as a percentage of the quote."
+              },
+              "label": {
+                "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/route-fields-absent-args_slippage_bps",
+                "parts": [
+                  {
+                    "text": "Max slippage"
+                  }
+                ],
+                "text": "Max slippage"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "basis_points",
+                "value": 50
+              }
+            },
+            {
+              "help": {
+                "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/glossary-route",
+                "parts": [
+                  {
+                    "text": "The path the swap takes: which markets, and what share of the amount goes through each."
+                  }
+                ],
+                "text": "The path the swap takes: which markets, and what share of the amount goes through each."
+              },
+              "label": {
+                "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/route-fields-absent-args_route_plan",
+                "parts": [
+                  {
+                    "text": "Route"
+                  }
+                ],
+                "text": "Route"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "list",
+                "value": [
+                  {
+                    "type": "words",
+                    "value": {
+                      "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/route-fields-absent-args_route_plan-item",
+                      "parts": [
+                        {
+                          "text": "100",
+                          "value": {
+                            "type": "integer",
+                            "value": "100"
+                          }
+                        },
+                        {
+                          "text": "% via "
+                        },
+                        {
+                          "text": "Scorch",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/enum-swap-scorch",
+                              "parts": [
+                                {
+                                  "text": "Scorch"
+                                }
+                              ],
+                              "text": "Scorch"
+                            }
+                          }
+                        },
+                        {
+                          "text": " (leg "
+                        },
+                        {
+                          "text": "0",
+                          "value": {
+                            "type": "integer",
+                            "value": "0"
+                          }
+                        },
+                        {
+                          "text": " to "
+                        },
+                        {
+                          "text": "1",
+                          "value": {
+                            "type": "integer",
+                            "value": "1"
+                          }
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "100% via Scorch (leg 0 to 1)"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "help": {
+                "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/glossary-from_account",
+                "parts": [
+                  {
+                    "text": "The token account the tokens leave. It should be one of yours."
+                  }
+                ],
+                "text": "The token account the tokens leave. It should be one of yours."
+              },
+              "label": {
+                "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/route-fields-absent-accounts_user_source_token_account",
+                "parts": [
+                  {
+                    "text": "From account"
+                  }
+                ],
+                "text": "From account"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "AP3Kmbd6aFsZy7o9bXDF6c4s4eT4YPsx8pJbQr4gB9n3",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-token",
+                    "parts": [
+                      {
+                        "text": "Your "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      },
+                      {
+                        "text": " account"
+                      }
+                    ],
+                    "text": "Your SOL account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your SOL account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-token",
+                            "parts": [
+                              {
+                                "text": "Your "
+                              },
+                              {
+                                "text": "SOL",
+                                "value": {
+                                  "type": "text",
+                                  "value": "SOL"
+                                }
+                              },
+                              {
+                                "text": " account"
+                              }
+                            ],
+                            "text": "Your SOL account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "AP3Kmbd6aFsZy7o9bXDF6c4s4eT4YPsx8pJbQr4gB9n3",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "AP3K…B9n3"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your SOL account (AP3K…B9n3)"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/glossary-to_account",
+                "parts": [
+                  {
+                    "text": "The token account that receives the tokens. Check it is yours, unless you mean to pay someone else."
+                  }
+                ],
+                "text": "The token account that receives the tokens. Check it is yours, unless you mean to pay someone else."
+              },
+              "label": {
+                "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/route-fields-absent-accounts_user_destination_token_account",
+                "parts": [
+                  {
+                    "text": "To account"
+                  }
+                ],
+                "text": "To account"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "31BnVCExjq81DemcyZteyHGzSg5jBChZ6568yPQxKNG6",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-token",
+                    "parts": [
+                      {
+                        "text": "Your "
+                      },
+                      {
+                        "text": "JUP",
+                        "value": {
+                          "type": "text",
+                          "value": "JUP"
+                        }
+                      },
+                      {
+                        "text": " account"
+                      }
+                    ],
+                    "text": "Your JUP account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your JUP account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-token",
+                            "parts": [
+                              {
+                                "text": "Your "
+                              },
+                              {
+                                "text": "JUP",
+                                "value": {
+                                  "type": "text",
+                                  "value": "JUP"
+                                }
+                              },
+                              {
+                                "text": " account"
+                              }
+                            ],
+                            "text": "Your JUP account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "31BnVCExjq81DemcyZteyHGzSg5jBChZ6568yPQxKNG6",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "31Bn…KNG6"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your JUP account (31Bn…KNG6)"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-additional-accounts.help",
+                "parts": [
+                  {
+                    "text": "Additional accounts this instruction uses that its reviewed descriptor does not name. It is normal for instructions to need several."
+                  }
+                ],
+                "text": "Additional accounts this instruction uses that its reviewed descriptor does not name. It is normal for instructions to need several."
+              },
+              "label": {
+                "id": "label-additional-accounts",
+                "parts": [
+                  {
+                    "text": "Additional accounts"
+                  }
+                ],
+                "text": "Additional accounts"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "descriptor-additional-accounts",
+                  "parts": [
+                    {
+                      "text": "18",
+                      "value": {
+                        "type": "integer",
+                        "value": "18"
+                      }
+                    },
+                    {
+                      "text": ", not named by this descriptor"
+                    }
+                  ],
+                  "text": "18, not named by this descriptor"
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 0
+            }
+          },
+          "subtitle": {
+            "id": "descriptor-subtitle",
+            "parts": [
+              {
+                "text": "Jupiter Aggregator v6",
+                "value": {
+                  "type": "text",
+                  "value": "Jupiter Aggregator v6"
+                }
+              },
+              {
+                "text": " (descriptor reviewed "
+              },
+              {
+                "text": "2026-12-10",
+                "value": {
+                  "type": "text",
+                  "value": "2026-12-10"
+                }
+              },
+              {
+                "text": ", upgradeable by "
+              },
+              {
+                "short": {
+                  "address": "CvQZZ23qYDWF2RUpxYJ8y9K4skmuvYEEjH7fK58jtipQ",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                },
+                "text": "CvQZ…tipQ"
+              },
+              {
+                "text": ")"
+              }
+            ],
+            "text": "Jupiter Aggregator v6 (descriptor reviewed 2026-12-10, upgradeable by CvQZ…tipQ)"
+          },
+          "title": {
+            "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/route-intent",
+            "parts": [
+              {
+                "text": "Swap"
+              }
+            ],
+            "text": "Swap"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "label-fee-payer.help",
+                "parts": [
+                  {
+                    "text": "The account that pays the fee: the first signer."
+                  }
+                ],
+                "text": "The account that pays the fee: the first signer."
+              },
+              "label": {
+                "id": "label-fee-payer",
+                "parts": [
+                  {
+                    "text": "Fee payer"
+                  }
+                ],
+                "text": "Fee payer"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "4DioqMR2GAwvaVkkvVvqkVdzTcV8rHQiSXLjoXgtmUpL",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-wallet",
+                    "parts": [
+                      {
+                        "text": "Your wallet"
+                      }
+                    ],
+                    "text": "Your wallet"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your wallet",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-wallet",
+                            "parts": [
+                              {
+                                "text": "Your wallet"
+                              }
+                            ],
+                            "text": "Your wallet"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "4DioqMR2GAwvaVkkvVvqkVdzTcV8rHQiSXLjoXgtmUpL",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "4Dio…mUpL"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your wallet (4Dio…mUpL)"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "signers"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-signers",
+            "parts": [
+              {
+                "text": "Signers"
+              }
+            ],
+            "text": "Signers"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "label-total.help",
+                "parts": [
+                  {
+                    "text": "What the network charges for this transaction. The fee payer pays it whether the transaction succeeds or fails."
+                  }
+                ],
+                "text": "What the network charges for this transaction. The fee payer pays it whether the transaction succeeds or fails."
+              },
+              "label": {
+                "id": "label-total",
+                "parts": [
+                  {
+                    "text": "Total"
+                  }
+                ],
+                "text": "Total"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "SOL",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "5000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.000005 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "0.000005 SOL"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-base.help",
+                "parts": [
+                  {
+                    "text": "The flat part of the fee: the network charges it per signature."
+                  }
+                ],
+                "text": "The flat part of the fee: the network charges it per signature."
+              },
+              "label": {
+                "id": "label-base",
+                "parts": [
+                  {
+                    "text": "Base"
+                  }
+                ],
+                "text": "Base"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "SOL",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "5000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.000005 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "0.000005 SOL"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "fees"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-fee",
+            "parts": [
+              {
+                "text": "Fee"
+              }
+            ],
+            "text": "Fee"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "label-expires.help",
+                "parts": [
+                  {
+                    "text": "How long the signature can be used. About a minute is normal; a durable nonce keeps it usable until the nonce is advanced."
+                  }
+                ],
+                "text": "How long the signature can be used. About a minute is normal; a durable nonce keeps it usable until the nonce is advanced."
+              },
+              "label": {
+                "id": "label-expires",
+                "parts": [
+                  {
+                    "text": "Expires"
+                  }
+                ],
+                "text": "Expires"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "explain-expires-soon",
+                  "parts": [
+                    {
+                      "text": "in about a minute (recent blockhash)"
+                    }
+                  ],
+                  "text": "in about a minute (recent blockhash)"
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "lifetime"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-validity",
+            "parts": [
+              {
+                "text": "Validity"
+              }
+            ],
+            "text": "Validity"
+          }
+        }
+      ],
+      "summary": {
+        "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/route-summary-absent",
+        "parts": [
+          {
+            "text": "Swap "
+          },
+          {
+            "text": "4.22143 SOL",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 9,
+                  "description": null,
+                  "id": "So11111111111111111111111111111111111111112",
+                  "symbol": "SOL",
+                  "trust": "verified"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "4221430000",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "4.22143 "
+                    },
+                    {
+                      "text": "SOL",
+                      "value": {
+                        "type": "text",
+                        "value": "SOL"
+                      }
+                    }
+                  ],
+                  "text": "4.22143 SOL"
+                }
+              }
+            }
+          },
+          {
+            "text": " for "
+          },
+          {
+            "text": "≥ 1,455.299686 JUP",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 6,
+                  "description": null,
+                  "id": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+                  "symbol": "JUP",
+                  "trust": "verified"
+                },
+                "bound": "at_least",
+                "note": null,
+                "note_words": null,
+                "units": "1455299686",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "≥ 1,455.299686 "
+                    },
+                    {
+                      "text": "JUP",
+                      "value": {
+                        "type": "text",
+                        "value": "JUP"
+                      }
+                    }
+                  ],
+                  "text": "≥ 1,455.299686 JUP"
+                }
+              }
+            }
+          },
+          {
+            "text": " via Jupiter"
+          }
+        ],
+        "text": "Swap 4.22143 SOL for ≥ 1,455.299686 JUP via Jupiter"
+      },
+      "verdict": "ok"
+    },
+    "policy": {
+      "hash": "d748b057c5f03393cf9539e1e31cf1b7dd807c6c821d2ccdd848c220d1f13e3e",
+      "schema": "signlens-policy/1"
+    },
+    "reasons": [],
+    "schema": "signlens-check/1",
+    "unjudged": []
+  }
+}

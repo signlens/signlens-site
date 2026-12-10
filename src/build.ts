@@ -11,6 +11,7 @@ import { COVERAGE } from './coverage.ts';
 import { markdown } from './markdown.ts';
 import { fileFor, markdownFor, type Page, render } from './page.ts';
 import { clearSigningPage, comparePage, faqPage, howItWorksPage } from './pages/about.ts';
+import { forAgentsPage, policyCheckPage } from './pages/agents.ts';
 import { coveragePage } from './pages/coverage.ts';
 import { examplePages } from './pages/examples.ts';
 import { homePage } from './pages/home.ts';
@@ -37,6 +38,8 @@ export function pages(): Page[] {
         srfc39Page(),
         apiPage(),
         enginePage(),
+        forAgentsPage(),
+        policyCheckPage(),
         faqPage(),
         installPage(),
         privacyPage(),

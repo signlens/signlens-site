@@ -1,0 +1,22 @@
+{
+  "path": "/v2/check",
+  "body": {
+    "transaction": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDoPNSg/gB3f2Qk4kW/vfGYT2/sMTPySWftlVhtuDXJcVQNYBATQIHPZDYwJH8LsHJL4zE5VC9osc6dVKZB1jxZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAgIAAQwCAAAAAOH1BQAAAAA=",
+    "policy": {
+      "schema": "signlens-policy/1",
+      "chain": "solana",
+      "wallets": [
+        "BqHRmuFYxr8jCPc3N7ebMfnJJKYcSnoaqknXQ2x1Tx9A"
+      ],
+      "programs": [
+        "11111111111111111111111111111111"
+      ],
+      "recipients": [
+        "6Q6wVYukhaZ3wAFzZjNWmuY3zeoykvuQRbs1X2Bvni4j"
+      ],
+      "spend": {
+        "native": "1000000000"
+      }
+    }
+  }
+}

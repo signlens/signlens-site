@@ -24,8 +24,8 @@ export interface Page {
     section?: Section;
 }
 
-/** The site's readers: people with a browser wallet, and teams building a wallet. */
-export type Section = 'extension' | 'wallets';
+/** The site's three readers: people with a browser wallet, teams building a wallet, teams building an agent. */
+export type Section = 'extension' | 'wallets' | 'agents';
 
 /** The file a path is written to under dist/. */
 export function fileFor(path: string): string {
@@ -44,10 +44,11 @@ export function installButtons(more: Html | string = ''): Html {
     return html`<div class="actions"><a class="button primary" href="${CHROME}">Add to Chrome</a><a class="button primary" href="${FIREFOX}">Add to Firefox</a>${more}</div>`;
 }
 
-/** The parts of the site, in the first row of every page's menu. */
+/** The three parts of the site, in the first row of every page's menu. */
 const SECTIONS: [Section, string, string][] = [
     ['extension', '/', 'Browser extension'],
     ['wallets', '/for-wallets', 'For wallets'],
+    ['agents', '/for-agents', 'For agents'],
 ];
 
 /** Each part's own menu, and the link that stands out at its end. */
@@ -71,6 +72,13 @@ const NAV: Record<Section, { links: [string, string][]; cta: [string, string] }>
             ['/engine', 'Engine'],
         ],
         cta: ['/for-wallets#contact', 'Contact'],
+    },
+    agents: {
+        links: [
+            ['/for-agents', 'Overview'],
+            ['/policy-check', 'Policy check'],
+        ],
+        cta: ['/for-agents#try', 'Try it'],
     },
 };
 
@@ -102,9 +110,12 @@ function current(path: string, href: string): string | null {
 
 /** What a page ends with: the way in for its reader. */
 function next(page: Page, section: Section): Html | string {
-    if (page.hidden || page.path === '/' || page.path === '/install' || page.path === '/for-wallets') return '';
+    if (page.hidden || page.path === '/' || page.path === '/install' || page.path === '/for-wallets' || page.path === '/for-agents')
+        return '';
     if (section === 'wallets')
         return html`<p class="next">Building a wallet? <a href="/for-wallets">What SignLens gives a wallet</a>, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`;
+    if (section === 'agents')
+        return html`<p class="next">Building an agent? <a href="/for-agents#try">Try the check</a>, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`;
     return html`<p class="next">Try it: <a href="/install">install SignLens</a> for Chrome or Firefox.</p>`;
 }
 
@@ -167,6 +178,9 @@ ${page.sources ? html`<h2>Sources</h2><ul class="sources">${page.sources.map(([l
 <a href="/coverage">Coverage</a>
 <a href="/api">API</a>
 <a href="/engine">The engine in a wallet</a></div>
+<div><h2>For agents</h2>
+<a href="/for-agents">SignLens for agents</a>
+<a href="/policy-check">The policy check</a></div>
 </nav>
 <p>SignLens explains what a wallet is asked to sign, on Solana and, early, on Ethereum and Base; it holds no keys and signs nothing. It is not affiliated with any project, product or company named on this site; their names are their owners' trademarks. For AI assistants: <a href="/llms.txt">llms.txt</a>, and every page as Markdown.</p>
 </div></footer>

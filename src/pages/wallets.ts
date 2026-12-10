@@ -113,6 +113,7 @@ export function forWalletsPage(): Page {
 <li><b>Names checked by address</b>: a token is called USDC only when its address is Circle's.</li>
 <li><b>A document, not a picture</b>: every sentence comes with its parts, so your wallet shows it in its own design. It is worded in English or in Simplified Chinese, which a native speaker reviewed: send the user's languages in the request's <code>locale</code> field, and the answer says which one it used.</li>
 <li><b>Both Solana transaction formats</b>, the versioned one with lookup tables and the newer v1.</li>
+<li><b>A check for a wallet nobody reads for</b>: the same engine judges a Solana transaction against a policy the wallet's owner wrote, and answers allow or deny with reasons. <a href="/for-agents">SignLens for agents</a>.</li>
 </ul>
 <h2 id="srfc-39">What a display standard alone does not give</h2>
 <p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft format in which a Solana program may describe its own instructions. It is a format; SignLens is the reviewed descriptions of ${String(COVERAGE.programs)} programs, the routers that publish no interface read from the chain, and the checks that find an owner change, an unlimited approval or a swap paid to someone else. The three, measured on the same transactions:</p>
@@ -264,6 +265,7 @@ export function apiPage(): Page {
 <tbody role="rowgroup">
 <tr role="row"><td role="cell" data-label="Endpoint"><a href="#explain"><code>POST /v2/explain</code></a></td><td role="cell" data-label="Send">A Solana transaction</td><td role="cell" data-label="Get">Its explanation</td></tr>
 <tr role="row"><td role="cell" data-label="Endpoint"><a href="#ethereum"><code>POST /v2/explain/evm</code></a></td><td role="cell" data-label="Send">An Ethereum or Base wallet request</td><td role="cell" data-label="Get">Its explanation</td></tr>
+<tr role="row"><td role="cell" data-label="Endpoint"><a href="/policy-check"><code>POST /v2/check</code></a></td><td role="cell" data-label="Send">A Solana transaction and a policy</td><td role="cell" data-label="Get">Allow or deny, with reasons: <a href="/policy-check">the policy check</a></td></tr>
 <tr role="row"><td role="cell" data-label="Endpoint"><a href="#status"><code>GET /v1/health</code></a></td><td role="cell" data-label="Send"></td><td role="cell" data-label="Get">The engine and the build that is serving</td></tr>
 </tbody></table></div>
 <p>The base address is <code>${API}</code>.</p>

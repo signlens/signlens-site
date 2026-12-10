@@ -1,0 +1,26 @@
+{
+  "path": "/v2/check",
+  "body": {
+    "transaction": "ASTdtFTFFMEB6YFYzy0L33SAcXRmVN7H2O0unWBnyR8hL3B1AG49K4POv4mAxGtgjVJXARd6gZptpRm5EwzZlwEBAAsTL9VNZvxN5rGW/37q8yDonPSy3zJFxToHoFl0aI2fOHUdw5FQi1U7OFX3MrMH0ia68eJDqNABa7AUHwFvawgkfy1pVLt2kNxs6dkU7SkX/8EyhbId064pLhw9imj4gnn9SJj6cJ0d3guLJDsGEp0JjoOv1c3v3K7vf2IbKyIuuMpf0/JNJbuu1QdjujCtDK0NBxdX0BBe80COYyd/k4xWcGkX1u3PMGU/CUvjcbkwHP5pqXDsVM62a8HvmiaK/4zfi16WYpfnQxCUtD3KMkhrzFLEUUT3819XgkIXSP2hOvTyakFHw/AxUMXBOdyOx8Ns1w7EwiobWfPqhw3pBM0lIrQ/+if11/ZKdMCbHylYed5LCas238ndUUsyGqezjOXoxWmIQXF10oG70fMlI8n1S34ti0UFWbP1VqiMEhISJGTyyHeIvEHlnUg8fuAqXSjUT4UTmj04WFjKgCbdQYPkAgR51VvyMcBu7nTFbs5oFQf9sbLeo/SOUQKxzaJWvBOPBHnZx8wQNd5yEfmetIwJ1wsr31vfni5WuKH7taLqMycFSlNamSkhBk0k6HFg2jh8fDW13bySu4HkH6hAQQVEjQv4/JLU3rMUWgjuC2u6N5eRRt1SZoMgKa8hW58VBcyaBnTc7b+HpJOhQHz9nJO9CUpfi7T8DJ481jS+tQWDw10Gm4hX/quBhPtof2NGGMA12sQ53BrrO1WYoPAAAAAAAQan1RcYe9FmNdrUBFX9wsDBJMaPIVZ1pdu6y18IAAAABt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKn9jUMwgv2Xj7LpnQxdqf+PxQCrzMXAzvYqppk6L8cHugELGxIABgELDAsICw8JAAYBAgMQDBISDQ4KBwUEETPlF8uXeuOtKgEAAAB6kMS83F3XbwCgAgAADAAAXmQAAfDonfsAAAAADrMtVwAAAAAyAAA=",
+    "policy": {
+      "schema": "signlens-policy/1",
+      "chain": "solana",
+      "wallets": [
+        "4DioqMR2GAwvaVkkvVvqkVdzTcV8rHQiSXLjoXgtmUpL"
+      ],
+      "programs": [
+        "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4"
+      ],
+      "spend": {
+        "native": "1000000",
+        "tokens": [
+          {
+            "mint": "So11111111111111111111111111111111111111112",
+            "max": "5000000000"
+          }
+        ]
+      },
+      "max_slippage_bps": 100
+    }
+  }
+}
