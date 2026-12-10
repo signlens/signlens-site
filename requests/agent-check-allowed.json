@@ -14,7 +14,8 @@
       "spend": {
         "native": "5000000000"
       },
-      "max_slippage_bps": 100
+      "max_slippage_bps": 100,
+      "max_jito_tip": "100000"
     }
   }
 }

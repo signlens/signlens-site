@@ -1825,7 +1825,7 @@
       "verdict": "ok"
     },
     "policy": {
-      "hash": "2928813bd51b069b10db41629b5ef3bc08022e9d3a7841b94c645f97fc26fa4d",
+      "hash": "f90f13d2a3d3c6eefe7212c56739d581bb8d8362b07a19cfd0de9685d3d7c815",
       "schema": "signlens-policy/1"
     },
     "program_accounts": [],

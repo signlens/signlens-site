@@ -86,6 +86,10 @@ const POLICY_FIELDS: [string, string][] = [
     ],
     ['allow.durable_nonce', 'Whether a transaction may be kept valid by a durable nonce. Off unless set to <code>true</code>.'],
     ['max_slippage_bps', 'The most slippage a swap may state, in basis points. Left out, it sets no maximum; the caps still hold.'],
+    [
+        'max_jito_tip',
+        'The lamports one transaction may tip Jito, all its tips together, as a decimal string. Tips count under <code>spend.native</code> too. Left out, no tip is allowed.',
+    ],
 ];
 
 const RULES: [string, string, string][] = [
@@ -119,6 +123,11 @@ const RULES: [string, string, string][] = [
     ],
     ['durable_nonce', 'The transaction is bound to a durable nonce while the switch is off.', 'nonce.durable_not_allowed'],
     [
+        'tips',
+        "A tip to Jito with no <code>max_jito_tip</code>, or the transaction's tips to Jito together over it.",
+        'tip.not_allowed, tip.over_max',
+    ],
+    [
         'slippage',
         'With <code>max_slippage_bps</code> set: a swap states more slippage than that, or has no minimum output.',
         'slippage.over_max, slippage.no_minimum, slippage.unknown',
@@ -140,7 +149,7 @@ export function forAgentsPage(): Page {
 <li><b>Who may receive</b>: the agent's own wallets, and the recipients the owner names. A token account is judged by the wallet that owns it, worked out from the addresses and not taken on the transaction's word.</li>
 <li><b>How much</b> of SOL and of each token one transaction may spend, in the token's own units. An amount with no upper bound is denied.</li>
 <li><b>What it may never do</b> unless the owner turns it on: approve a spender, change an account's owner or authority, sign a transaction that a durable nonce keeps valid.</li>
-<li><b>How much slippage</b> a swap may state.</li>
+<li><b>How much slippage</b> a swap may state, and how much it may tip Jito.</li>
 </ul>
 <p><a href="/policy-check#policy">Every field of the policy</a>.</p>
 <h2 id="example">An example</h2>
@@ -212,12 +221,14 @@ export function policyCheckPage(): Page {
 <tr role="row"><td role="cell" data-label="What leaves">Lamports the transaction moves into the agent's own wrapped-SOL account (wrapping), or back out of it on closing</td><td role="cell" data-label="Counts under">Nothing: they stay the agent's</td></tr>
 </tbody></table></div>
 <p>A swap worded "You send 4.22143 SOL" spends 4,221,430,000 of <code>spend.native</code> whether the app takes lamports or wraps them first and pays from the wrapped-SOL account. The sum of both forms in one transaction is held to the one cap. A policy that lists the wrapped-SOL mint, <code>So11111111111111111111111111111111111111112</code>, in <code>spend.tokens</code> is refused with the error code <code>policy</code>.</p>
+<h3 id="tips">A tip to Jito</h3>
+<p>A tip is a plain System transfer to one of Jito's eight tip accounts, which the explanation shows as "Jito tip" to a "Jito tip account". <code>max_jito_tip</code> allows such tips up to its lamports, all of one transaction's together, without the tip accounts being recipients: a recipient may be paid anything the caps allow, a tip account only a tip. A tip is SOL spent, so it counts under <code>spend.native</code> as well. Listing a tip account in <code>recipients</code> does not allow a tip. A payment to any other account is judged as a transfer to a recipient.</p>
 <h2 id="answer">The answer</h2>
 <p>A document with <code>"schema": "signlens-check/1"</code>, with status <code>200</code> for either decision. For the transfer above:</p>
 <pre tabindex="0" aria-label="The answer to the transfer">${answerOf(DENIED)}</pre>
 <dl class="facts">
 <dt><code>decision</code></dt><dd><code>allow</code> or <code>deny</code>: <code>allow</code> when <code>reasons</code> is empty. Act on this field, not on the explanation's <code>verdict</code>, which is what a person would be shown: a verdict of <code>block</code> always denies, a <code>high</code> or <code>critical</code> finding denies unless a switch of the policy permits it, and a verdict of <code>ok</code> is denied when the transaction breaks a rule.</dd>
-<dt><code>reasons</code></dt><dd>Why it was denied; empty when it is allowed. Each has a <code>code</code>, the <code>rule</code> it comes from, and what caused it, by reference into the explanation: the <code>effect</code>, the <code>finding</code> or the <code>instruction</code>, and where they apply the <code>program</code>, the <code>address</code> and the wallet that is its <code>owner</code>, the <code>asset</code> that moved (<code>native</code> or a mint), the <code>amount</code> and the <code>cap</code> in base units, for SOL how much of the amount left as <code>wrapped</code> SOL when some of it did (when all of it did, <code>asset</code> is the wrapped-SOL mint), and the slippage in <code>bps</code>.</dd>
+<dt><code>reasons</code></dt><dd>Why it was denied; empty when it is allowed. Each has a <code>code</code>, the <code>rule</code> it comes from, and what caused it, by reference into the explanation: the <code>effect</code>, the <code>finding</code> or the <code>instruction</code>, and where they apply the <code>program</code>, the <code>address</code> and the wallet that is its <code>owner</code>, the <code>asset</code> that moved (<code>native</code> or a mint), the <code>amount</code> and the <code>cap</code> in base units (for <code>tip.over_max</code> the tips' total and the maximum), for SOL how much of the amount left as <code>wrapped</code> SOL when some of it did (when all of it did, <code>asset</code> is the wrapped-SOL mint), and the slippage in <code>bps</code>.</dd>
 <dt><code>unjudged</code></dt><dd>The effects no rule judged, by their place in the explanation's <code>effects</code>: what a reviewed program does that the engine describes in words and that moves nothing it states as a transfer. They are allowed with the program that makes them, and listed so that an allow is never silent about them.</dd>
 <dt><code>policy</code></dt><dd>The policy's <code>schema</code> and its <code>hash</code>: the SHA-256 of the policy in one canonical form, so that two documents that say the same have the same hash.</dd>
 <dt><code>explanation</code></dt><dd>The <a href="/api#answer"><code>signlens-explanation/2</code></a> document that was judged, in full.</dd>
