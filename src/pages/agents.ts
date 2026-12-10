@@ -20,6 +20,7 @@ interface Check {
     decision: string;
     reasons: Record<string, unknown>[];
     unjudged: unknown[];
+    program_accounts: unknown[];
     policy: { schema: string; hash: string };
     explanation: { schema: string; verdict: string; summary?: { text: string } };
 }
@@ -44,13 +45,14 @@ function policyOf(slug: string): string {
 
 /** The answer with its explanation cut down to the verdict and the summary; the rest as it came, in the order the reference gives. */
 function answerOf(slug: string): string {
-    const { schema, decision, reasons, unjudged, policy, explanation } = check(slug);
+    const { schema, decision, reasons, unjudged, program_accounts, policy, explanation } = check(slug);
     return JSON.stringify(
         {
             schema,
             decision,
             reasons: reasons.map(({ code, rule, ...what }) => ({ code, rule, ...what })),
             unjudged,
+            program_accounts,
             policy: { schema: policy.schema, hash: policy.hash },
             explanation: { schema: explanation.schema, verdict: explanation.verdict, summary: { text: explanation.summary?.text } },
         },
@@ -103,7 +105,7 @@ const RULES: [string, string, string][] = [
     ['programs', 'An instruction invokes a program the policy does not list.', 'program.not_allowed'],
     [
         'recipients',
-        "A transfer, or a closed account's balance, goes somewhere that is not the agent's own, an allowed recipient's, or a program the transaction invokes; or to an account whose owner cannot be shown.",
+        "A transfer, or a closed account's balance, goes somewhere that is not the agent's own, an allowed recipient's, a program the transaction invokes, or (a transfer only) a listed program's own account; or to an account whose owner cannot be shown.",
         'recipient.not_allowed, destination.unresolved, recipient.unresolved',
     ],
     [
@@ -230,6 +232,7 @@ export function policyCheckPage(): Page {
 <dt><code>decision</code></dt><dd><code>allow</code> or <code>deny</code>: <code>allow</code> when <code>reasons</code> is empty. Act on this field, not on the explanation's <code>verdict</code>, which is what a person would be shown: a verdict of <code>block</code> always denies, a <code>high</code> or <code>critical</code> finding denies unless a switch of the policy permits it, and a verdict of <code>ok</code> is denied when the transaction breaks a rule.</dd>
 <dt><code>reasons</code></dt><dd>Why it was denied; empty when it is allowed. Each has a <code>code</code>, the <code>rule</code> it comes from, and what caused it, by reference into the explanation: the <code>effect</code>, the <code>finding</code> or the <code>instruction</code>, and where they apply the <code>program</code>, the <code>address</code> and the wallet that is its <code>owner</code>, the <code>asset</code> that moved (<code>native</code> or a mint), the <code>amount</code> and the <code>cap</code> in base units (for <code>tip.over_max</code> the tips' total and the maximum), for SOL how much of the amount left as <code>wrapped</code> SOL when some of it did (when all of it did, <code>asset</code> is the wrapped-SOL mint), and the slippage in <code>bps</code>.</dd>
 <dt><code>unjudged</code></dt><dd>The effects no rule judged, by their place in the explanation's <code>effects</code>: what a reviewed program does that the engine describes in words and that moves nothing it states as a transfer. They are allowed with the program that makes them, and listed so that an allow is never silent about them.</dd>
+<dt><code>program_accounts</code></dt><dd>The transfers allowed because they pay into a listed program's own account, each as the <code>effect</code>, the <code>program</code> whose account it is, and the account's <code>address</code>. <a href="#program-accounts">When an account counts as a program's own</a>.</dd>
 <dt><code>policy</code></dt><dd>The policy's <code>schema</code> and its <code>hash</code>: the SHA-256 of the policy in one canonical form, so that two documents that say the same have the same hash.</dd>
 <dt><code>explanation</code></dt><dd>The <a href="/api#answer"><code>signlens-explanation/2</code></a> document that was judged, in full.</dd>
 </dl>
@@ -243,6 +246,14 @@ export function policyCheckPage(): Page {
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Rule</th><th scope="col" role="columnheader">Denies when</th><th scope="col" role="columnheader">Reason codes</th></tr></thead>
 <tbody role="rowgroup">${RULES.map(([rule, when, list]) => html`<tr role="row"><td role="cell" data-label="Rule"><code>${rule}</code></td><td role="cell" data-label="Denies when">${html([when] as unknown as TemplateStringsArray)}</td><td role="cell" data-label="Reason codes">${codes(list)}</td></tr>`)}</tbody>
 </table></div>
+<h3 id="program-accounts">A program's own account</h3>
+<p>A transfer may go to a listed program's own account as it may go to the program: a pool, a vault, a reserve that only the program can sign for. The check takes an account for the program's own on one ground, and lists every transfer it allowed on it in <code>program_accounts</code>:</p>
+<ul>
+<li>the transfer is an effect of an instruction of a program the policy lists;</li>
+<li>the reviewed description of that instruction proves the account, in that instruction, to derive from that program's own seeds (the explanation shows such an account with a verified label, as "Relay's vault");</li>
+<li>the effect is not one a proposal carries for later.</li>
+</ul>
+<p>Everything else is judged as a recipient: an account the caller chooses, such as a swap's output account, a recipient the instruction is given, or a referral or platform-fee account a front end adds; an associated token account; an account another instruction proves; and whatever a program pays whose description carries no such proof. The amount counts under the <code>spend</code> caps either way.</p>
 <p>An effect that no rule judges, because a reviewed program describes it in words and it moves nothing stated as a transfer, is allowed when its program is allowed, and is listed in <code>unjudged</code>. What moves between two of the agent's own accounts is not spending.</p>
 <p>Act on the <code>code</code>. The codes, the policy's fields and the answer's shape are a contract: a change that is not an addition comes as <code>signlens-policy/2</code> or <code>signlens-check/2</code>.</p>
 <h2 id="limits">Limits</h2>
