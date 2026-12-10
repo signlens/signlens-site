@@ -74,7 +74,7 @@ record -- <slug>` writes the answer to `answers/<slug>.json`.
 
 The two policy checks (`agent-check-denied`, `agent-check-allowed`) were
 recorded on 2026-12-10 from an API built from the engine's branch that
-adds `POST /v2/check`, at its commit `2db5664c`, before production served
+adds `POST /v2/check`, at its commit `c3480ba6`, before production served
 it. Record them again from the API that production will run before the
 pages go out, and once more from production after its deploy, and read
 the diff:
