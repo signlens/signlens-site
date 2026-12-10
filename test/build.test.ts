@@ -216,3 +216,10 @@ test("llms.txt links each page's Markdown", () => {
     assert.equal(links.length, built.filter(({ page }) => !page.hidden && page.path !== '/').length);
     for (const link of links) assert.ok(link.endsWith('.md') && existsSync(dist(link)), link);
 });
+
+test("every page says whose part of the site it is in, and that part's menu holds the page it opens on", () => {
+    for (const { page, text } of built) {
+        const marked = [...text.matchAll(/<div class="sections"[^>]*>(.*?)<\/div>/gs)][0]?.[1] ?? '';
+        assert.equal(marked.match(/aria-current=/g)?.length, 1, page.path);
+    }
+});

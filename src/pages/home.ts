@@ -5,10 +5,9 @@ import { findingLine, summaryHtml, VERIFIED_BADGE, verdictCard } from '../explan
 import { html } from '../html.ts';
 import { installButtons, type Page } from '../page.ts';
 import { load } from '../shown.ts';
-import { API, CHROME, CONTACT_EMAIL, FIREFOX, NAME, ORIGIN, RELEASES, REPOSITORY, VERSION } from '../site.ts';
+import { CHROME, CONTACT_EMAIL, FIREFOX, NAME, ORIGIN, RELEASES, REPOSITORY, VERSION } from '../site.ts';
 import { comparisonTable } from './coverage.ts';
 import { INCIDENTS } from './incidents.ts';
-import { answer, curl, WHY_NOT_ALONE } from './wallets.ts';
 import { WARNINGS } from './warnings.ts';
 
 /** What a balance preview shows leaving the wallet, beside what SignLens says, for the table. */
@@ -71,8 +70,12 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 </div>
 </section>
 <section class="band">
-<h2>Building a wallet?</h2>
-<p>The extension is open source. The engine behind it is not: wallet teams use it through <a href="/api">a free API with no key</a>, or license it to run inside their wallet, fully offline. On ${COVERAGE.date} it fully explained ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed; the programs Ledger's clear signing lists cover at most ${COVERAGE.ledger.share}, and the draft standard sRFC 39 alone ${COVERAGE.srfc39.share} (<a href="/coverage">how that was measured</a>). <a href="#for-wallets">Why, and an example to paste</a>.</p>
+<h2 id="for">Who ${NAME} is for</h2>
+<ul class="cards grid doors">
+<li><h3><a href="/install">Using a browser wallet</a></h3><p>A free extension for Chrome, Brave, Edge and Firefox. It explains each request in plain words before Phantom, Backpack, Solflare or another wallet asks you to sign.</p><p><a href="/install">Install it</a>, or <a href="/examples/">see what it shows</a>.</p></li>
+<li><h3><a href="/for-wallets">Building a wallet</a></h3><p>The engine behind the extension, for your own screen: a verdict, the findings and each effect as JSON, from a free API or built into your wallet. On ${COVERAGE.date} it fully explained ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed on Solana.</p><p><a href="/for-wallets">${NAME} for wallets</a>, and <a href="/api">the API</a>.</p></li>
+<li><h3><a href="/for-agents">Building an agent</a></h3><p>Before your agent signs, send the transaction and the policy its wallet's owner wrote. The same engine answers allow or deny, with the reasons.</p><p><a href="/for-agents">${NAME} for agents</a>, and <a href="/policy-check">the policy check</a>.</p></li>
+</ul>
 </section>
 <section class="band how">
 <div>
@@ -114,16 +117,14 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 </section>
 <section class="band">
 <h2 id="for-wallets">For wallets: the same engine, on a free API</h2>
-<p>The extension is one way to use ${NAME}. The engine behind it is available to wallets: send it the transaction a dapp wants signed and it answers with a verdict, a summary, the findings and each effect in words, as JSON for your own screen. Given the user's address, it works out which token accounts are theirs and names them so, which is how it catches a swap paid to someone else's account. It answers on a free API with no key. It also runs inside a wallet, fully offline: the engine is one library with no network access, built as WebAssembly for desktop and browser apps and as a native library for iOS and Android, which wallet teams license. For a hardware wallet it works in the app that talks to the device.</p>
-<pre tabindex="0" aria-label="A request to the API">${curl()}</pre>
-<pre tabindex="0" aria-label="The answer, cut down">${answer()}</pre>
-<h3>SignLens, Ledger's clear signing and sRFC 39</h3>
+<p>The extension is one way to use ${NAME}. The engine behind it is available to wallets: send it what a dapp wants signed, on Solana and, early, on Ethereum and Base, and it answers with a verdict, a summary, the findings and each effect in words, as JSON for your own screen. It answers on a free API with no key, and it runs inside a wallet with no network access, which wallet teams license. The extension is open source so that anyone can check what it does; the engine and its descriptions are ${NAME}'s own work.</p>
 ${comparisonTable()}
-<p class="fine">Measured on ${COVERAGE.date}; Ledger's and sRFC 39's figures are upper bounds. <a href="/coverage">The method, the limits and the sample</a>.</p>
-<h3>Why a wallet does not get this by implementing sRFC 39</h3>
-<p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft standard for programs to describe their own instructions. It is a format; ${NAME} is the reviewed descriptions and the checks.</p>
-<ul>${WHY_NOT_ALONE.map(([name, text]) => html`<li><b>${name}.</b> ${text.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.')}</li>`)}</ul>
-<p>The extension is open source so that anyone can check what it does. The engine and its descriptions are ${NAME}'s own work: served by the API at <code>${API.replace('https://', '')}</code>, and licensed to wallets. <a href="/for-wallets">${NAME} for wallets</a>, <a href="/api">the API reference</a>, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+<p class="fine">Measured on ${COVERAGE.date}; Ledger's and sRFC 39's figures are upper bounds. <a href="/coverage">The method and the sample</a>.</p>
+<p><a href="/for-wallets">${NAME} for wallets</a>, <a href="/srfc-39">what a wallet gets that sRFC 39 alone does not give</a>, <a href="/api">the API reference</a>, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+</section>
+<section class="band">
+<h2 id="for-agents">For agents: a check before a wallet signs with nobody reading</h2>
+<p>An agent that holds a wallet signs without a person to read the window. Its owner can say beforehand what it may do: which programs, how much of each token in one transaction, who may receive, and whether it may approve a spender or hand over an account. ${NAME} checks each Solana transaction against that policy, as it reads the transaction for a person, and answers allow or deny with the reasons. <a href="/for-agents">${NAME} for agents</a>.</p>
 </section>
 <section class="band">
 <h2>What it isn't</h2>
@@ -146,7 +147,7 @@ ${installButtons()}
         title: 'SignLens: Solana transaction explainer for your wallet',
         description:
             'A free browser extension that explains, in plain words, each Solana transaction a dapp asks you to sign. Works with Phantom, Backpack and Solflare.',
-        updated: '2026-11-30',
+        updated: '2026-12-10',
         wide: true,
         body,
         jsonLd: {
