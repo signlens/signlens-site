@@ -1007,9 +1007,10 @@
       "verdict": "warn"
     },
     "policy": {
-      "hash": "8c89e5a2e0f03e9d9e89aac9dfc4f41e2eee0582c2d0977227d11cea79d3f1d3",
+      "hash": "a420afabd1ff0d229516ff11d707b090dea5593ff9a4bf171be1a903175a987d",
       "schema": "signlens-policy/1"
     },
+    "program_accounts": [],
     "reasons": [
       {
         "code": "finding.high",

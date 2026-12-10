@@ -12,13 +12,7 @@
         "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4"
       ],
       "spend": {
-        "native": "1000000",
-        "tokens": [
-          {
-            "mint": "So11111111111111111111111111111111111111112",
-            "max": "5000000000"
-          }
-        ]
+        "native": "5000000000"
       },
       "max_slippage_bps": 100
     }

@@ -70,11 +70,11 @@ const POLICY_FIELDS: [string, string][] = [
     ['recipients', "Wallets that may receive besides the agent's own, at most 64. A token account is judged by the wallet that owns it."],
     [
         'spend.native',
-        "The lamports one transaction may spend, as a decimal string: SOL transferred out, the fee, and the rent of accounts created for others. It is one total for the transaction, over all the policy's wallets together.",
+        "The lamports one transaction may spend, as SOL or as wrapped SOL, as a decimal string: transfers out, the fee, and the rent of accounts created for others. It is one total for the transaction, over all the policy's wallets together. Left out, no SOL may leave, wrapped or not, the fee included.",
     ],
     [
         'spend.tokens',
-        "For each mint, the base units one transaction may spend, as a decimal string, over all the policy's wallets together; at most 64 mints. A token with no cap may not leave. Wrapped SOL is a mint like any other, with a cap of its own: an amount the explanation states in wrapped SOL counts under its mint, not under <code>spend.native</code>.",
+        "For each mint, the base units one transaction may spend, as a decimal string, over all the policy's wallets together; at most 64 mints. A token with no cap may not leave. The wrapped-SOL mint is never listed here: wrapped SOL is SOL, spent under <code>spend.native</code>, and a policy that caps it as a token is refused.",
     ],
     [
         'allow.delegations',
@@ -202,12 +202,22 @@ export function policyCheckPage(): Page {
 <tbody role="rowgroup">${POLICY_FIELDS.map(([name, what]) => html`<tr role="row"><td role="cell" data-label="Field"><code>${name}</code></td><td role="cell" data-label="What it says">${html([what] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
 </table></div>
 <p>What a policy does not name is not allowed: a list left out is empty, a cap left out is no allowance, a switch left out is off. A field the check does not know, or an address listed twice, refuses the policy, so that a misspelt rule is never silently dropped.</p>
+<h3 id="sol">SOL and wrapped SOL</h3>
+<p>SOL has one budget, <code>spend.native</code>, in lamports, whichever way it leaves:</p>
+<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What leaves</th><th scope="col" role="columnheader">Counts under</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="What leaves">Lamports from the wallet itself: a System transfer, an instruction that takes lamports from the wallet, the fee, rent for an account that is not the agent's</td><td role="cell" data-label="Counts under"><code>spend.native</code></td></tr>
+<tr role="row"><td role="cell" data-label="What leaves">Wrapped SOL from a token account of the agent's</td><td role="cell" data-label="Counts under"><code>spend.native</code>, unit for lamport</td></tr>
+<tr role="row"><td role="cell" data-label="What leaves">Lamports the transaction moves into the agent's own wrapped-SOL account (wrapping), or back out of it on closing</td><td role="cell" data-label="Counts under">Nothing: they stay the agent's</td></tr>
+</tbody></table></div>
+<p>A swap worded "You send 4.22143 SOL" spends 4,221,430,000 of <code>spend.native</code> whether the app takes lamports or wraps them first and pays from the wrapped-SOL account. The sum of both forms in one transaction is held to the one cap. A policy that lists the wrapped-SOL mint, <code>So11111111111111111111111111111111111111112</code>, in <code>spend.tokens</code> is refused with the error code <code>policy</code>.</p>
 <h2 id="answer">The answer</h2>
 <p>A document with <code>"schema": "signlens-check/1"</code>, with status <code>200</code> for either decision. For the transfer above:</p>
 <pre tabindex="0" aria-label="The answer to the transfer">${answerOf(DENIED)}</pre>
 <dl class="facts">
 <dt><code>decision</code></dt><dd><code>allow</code> or <code>deny</code>: <code>allow</code> when <code>reasons</code> is empty. Act on this field, not on the explanation's <code>verdict</code>, which is what a person would be shown: a verdict of <code>block</code> always denies, a <code>high</code> or <code>critical</code> finding denies unless a switch of the policy permits it, and a verdict of <code>ok</code> is denied when the transaction breaks a rule.</dd>
-<dt><code>reasons</code></dt><dd>Why it was denied; empty when it is allowed. Each has a <code>code</code>, the <code>rule</code> it comes from, and what caused it, by reference into the explanation: the <code>effect</code>, the <code>finding</code> or the <code>instruction</code>, and where they apply the <code>program</code>, the <code>address</code> and the wallet that is its <code>owner</code>, the <code>asset</code> (<code>native</code> or a mint), the <code>amount</code> and the <code>cap</code> in base units, and the slippage in <code>bps</code>.</dd>
+<dt><code>reasons</code></dt><dd>Why it was denied; empty when it is allowed. Each has a <code>code</code>, the <code>rule</code> it comes from, and what caused it, by reference into the explanation: the <code>effect</code>, the <code>finding</code> or the <code>instruction</code>, and where they apply the <code>program</code>, the <code>address</code> and the wallet that is its <code>owner</code>, the <code>asset</code> that moved (<code>native</code> or a mint), the <code>amount</code> and the <code>cap</code> in base units, for SOL how much of the amount left as <code>wrapped</code> SOL when some of it did (when all of it did, <code>asset</code> is the wrapped-SOL mint), and the slippage in <code>bps</code>.</dd>
 <dt><code>unjudged</code></dt><dd>The effects no rule judged, by their place in the explanation's <code>effects</code>: what a reviewed program does that the engine describes in words and that moves nothing it states as a transfer. They are allowed with the program that makes them, and listed so that an allow is never silent about them.</dd>
 <dt><code>policy</code></dt><dd>The policy's <code>schema</code> and its <code>hash</code>: the SHA-256 of the policy in one canonical form, so that two documents that say the same have the same hash.</dd>
 <dt><code>explanation</code></dt><dd>The <a href="/api#answer"><code>signlens-explanation/2</code></a> document that was judged, in full.</dd>
@@ -215,7 +225,7 @@ export function policyCheckPage(): Page {
 <h2 id="allowed">An allowed transaction</h2>
 <p>The policy above, asked about <a href="/examples/trading">a swap of SOL for JUP on Jupiter</a> that its wallet signed on mainnet:</p>
 <pre tabindex="0" aria-label="The answer to the swap">${answerOf(ALLOWED)}</pre>
-<p>The decision is <code>${allowed.decision}</code>: the signer is the policy's wallet, the one program the transaction invokes is listed, the SOL that leaves is under the cap for wrapped SOL and the fee under the cap for SOL, the swap has a minimum output, and the JUP arrives in the wallet. Two caps are at work. The explanation states the 4.22143 SOL the swap sells as an amount of wrapped SOL, the token Jupiter trades, so it counts under the cap for the wrapped-SOL mint in <code>spend.tokens</code>. The fee is SOL itself and counts under <code>spend.native</code>. The <code>asset</code> of a reason says which of the two an amount was counted under: <code>native</code>, or a mint.</p>
+<p>The decision is <code>${allowed.decision}</code>: the signer is the policy's wallet, the one program the transaction invokes is listed, the 4.22143 SOL the swap sells and the fee are together under <code>spend.native</code>, the swap has a minimum output, and the JUP arrives in the wallet.</p>
 <h2 id="rules">The rules and their reason codes</h2>
 <p>Everything is denied that is not shown to be allowed. The rules, in the order they are judged:</p>
 <div class="table stack"><table role="table">
