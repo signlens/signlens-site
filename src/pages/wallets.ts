@@ -123,7 +123,7 @@ ${comparisonTable()}
 <h2 id="ways">Two ways to use it</h2>
 <dl class="facts">
 <dt>The API</dt>
-<dd>What the extension itself uses, at <code>${API.replace('https://', '')}</code>. Free to try at ten requests a minute for each address, with no key. Call it from your app or your server. For more than that, write to us. <a href="/api">The API reference</a>.</dd>
+<dd>What the extension itself uses, at <code>${API.replace('https://', '')}</code>. Free to try at ten requests a minute for each client IP address, with no key. Call it from your app or your server. For more than that, write to us. <a href="/api">The API reference</a>.</dd>
 <dt>Inside your wallet</dt>
 <dd>The engine is one library with no network access of its own: your wallet hands it the bytes and gets the document back, so nothing leaves the device. It builds as WebAssembly for a browser extension or a desktop app, and as a native library for iOS and Android. Wallet teams license it from SignLens. <a href="/engine">The engine inside a wallet</a>.</dd>
 </dl>
@@ -321,7 +321,7 @@ export function apiPage(): Page {
 <p>Each message has its <code>text</code> and its <code>parts</code>, in which an amount, a token or an address is a value of its own, so that a wallet can draw it its own way.</p>
 <h2 id="limits">Limits</h2>
 <ul>
-<li>Ten explanations a minute for each client address, Solana and Ethereum together. Past that the answer is <code>429</code> with <code>Retry-After</code>. For more, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
+<li>Ten explanations a minute for each client IP address, Solana and Ethereum together. Past that the answer is <code>429</code> with <code>Retry-After</code>. For more, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
 <li>The API answers no cross-origin request from a web page's script: call it from your server, your app, or an extension's background.</li>
 <li>A <code>POST</code> must say <code>Content-Type: application/json</code>, or it is refused with <code>415</code>.</li>
 <li>This is a beta. A client must treat anything but a <code>200</code> as "no explanation", never as a pass.</li>

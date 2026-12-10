@@ -151,7 +151,7 @@ SignLens is a clear-signing engine a wallet integrates: the wallet sends what th
 - Display rules name an instruction. They do not find an owner change, an unlimited approval, a signature that never expires, a swap paid to someone else or a lookalike address. SignLens does.
 - From the user's address the engine works out which token accounts are the user's and names them so, which is how it warns when a swap pays its output to someone else's account.
 - A hardware wallet uses SignLens in the app that talks to the device, through the API or with the engine built in. It does not run on a device's own chip.
-- The API is a beta: free, with no key, and ten explanations a minute for each client address. Higher limits and the engine inside a wallet are by agreement.
+- The API is a beta: free, with no key, and ten explanations a minute for each client IP address. Higher limits and the engine inside a wallet are by agreement.
 - The engine inside a wallet is one library with no network access: WebAssembly for a browser extension or a desktop app, a native library for iOS and Android. It gives the same document as the API.
 - Contact for wallets: ${CONTACT_EMAIL}
 

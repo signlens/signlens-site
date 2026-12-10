@@ -158,7 +158,7 @@ export function forAgentsPage(): Page {
 </ul>
 <p>The decision is reproducible: the same transaction and the same policy give the same answer, and every reason points at the effect or the finding it rests on.</p>
 <h2 id="try">Try it</h2>
-<p>Paste the request above into a shell. The check answers at <code>POST ${API}/v2/check</code>, free and with no key, at ten requests a minute for each address. Call it from the code that holds the agent's key, before it signs:</p>
+<p>Paste the request above into a shell. The check answers at <code>POST ${API}/v2/check</code>, free and with no key, at ten requests a minute for each client IP address. Call it from the code that holds the agent's key, before it signs:</p>
 <ol>
 <li>Build the transaction as you do now, and read the addresses its lookup tables load from your RPC.</li>
 <li>Send it with the owner's policy.</li>
@@ -222,7 +222,7 @@ export function policyCheckPage(): Page {
 <p>Act on the <code>code</code>. The codes, the policy's fields and the answer's shape are a contract: a change that is not an addition comes as <code>signlens-policy/2</code> or <code>signlens-check/2</code>.</p>
 <h2 id="limits">Limits</h2>
 <ul>
-<li>Ten requests a minute for each client address, counted together with explanations. Past that the answer is <code>429</code> with <code>Retry-After</code>. For more, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
+<li>Ten requests a minute for each client IP address, counted together with explanations. Past that the answer is <code>429</code> with <code>Retry-After</code>. For more, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
 <li>A request is at most 64 KiB.</li>
 <li>An error is <code>{"schema": "signlens-api-error/1", "error": {"code": "…", "message": "…"}}</code>, with status <code>400</code> for a request or a policy the check refuses. Treat anything but a <code>200</code> with <code>"decision": "allow"</code> as a deny.</li>
 </ul>
