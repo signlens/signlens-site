@@ -65,13 +65,16 @@ const POLICY_FIELDS: [string, string][] = [
     ['wallets', "The agent's own wallets, 1 to 8. Required. One of them must sign, and what moves between them is not spending."],
     [
         'programs',
-        'Every program an instruction of the transaction may invoke, at most 64. The programs that carry any transaction (System, Compute Budget, the token programs, Associated Token) are listed like the others.',
+        "Every program an instruction of the transaction may invoke, at most 64. The programs that carry any transaction (System, Compute Budget, the token programs, Associated Token) are listed like the others. The list is of the programs the transaction's own instructions invoke; what a reviewed program calls inside, as a router calls its venues, is covered by SignLens's review of that program.",
     ],
     ['recipients', "Wallets that may receive besides the agent's own, at most 64. A token account is judged by the wallet that owns it."],
-    ['spend.native', 'The lamports one transaction may spend, the fee included, as a decimal string.'],
+    [
+        'spend.native',
+        "The lamports one transaction may spend, as a decimal string: SOL transferred out, the fee, and the rent of accounts created for others. It is one total for the transaction, over all the policy's wallets together.",
+    ],
     [
         'spend.tokens',
-        'For each mint, the base units one transaction may spend, as a decimal string; at most 64 mints. A token with no cap may not leave.',
+        "For each mint, the base units one transaction may spend, as a decimal string, over all the policy's wallets together; at most 64 mints. A token with no cap may not leave. Wrapped SOL is a mint like any other, with a cap of its own: an amount the explanation states in wrapped SOL counts under its mint, not under <code>spend.native</code>.",
     ],
     [
         'allow.delegations',
@@ -212,13 +215,14 @@ export function policyCheckPage(): Page {
 <h2 id="allowed">An allowed transaction</h2>
 <p>The policy above, asked about <a href="/examples/trading">a swap of SOL for JUP on Jupiter</a> that its wallet signed on mainnet:</p>
 <pre tabindex="0" aria-label="The answer to the swap">${answerOf(ALLOWED)}</pre>
-<p>The decision is <code>${allowed.decision}</code>: the signer is the policy's wallet, the one program the transaction invokes is listed, the SOL that leaves is under the cap for wrapped SOL and the fee under the cap for SOL, the swap has a minimum output, and the JUP arrives in the wallet. Wrapped SOL is a mint like any other, with a cap of its own.</p>
+<p>The decision is <code>${allowed.decision}</code>: the signer is the policy's wallet, the one program the transaction invokes is listed, the SOL that leaves is under the cap for wrapped SOL and the fee under the cap for SOL, the swap has a minimum output, and the JUP arrives in the wallet. Two caps are at work. The explanation states the 4.22143 SOL the swap sells as an amount of wrapped SOL, the token Jupiter trades, so it counts under the cap for the wrapped-SOL mint in <code>spend.tokens</code>. The fee is SOL itself and counts under <code>spend.native</code>. The <code>asset</code> of a reason says which of the two an amount was counted under: <code>native</code>, or a mint.</p>
 <h2 id="rules">The rules and their reason codes</h2>
 <p>Everything is denied that is not shown to be allowed. The rules, in the order they are judged:</p>
 <div class="table stack"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Rule</th><th scope="col" role="columnheader">Denies when</th><th scope="col" role="columnheader">Reason codes</th></tr></thead>
 <tbody role="rowgroup">${RULES.map(([rule, when, list]) => html`<tr role="row"><td role="cell" data-label="Rule"><code>${rule}</code></td><td role="cell" data-label="Denies when">${html([when] as unknown as TemplateStringsArray)}</td><td role="cell" data-label="Reason codes">${codes(list)}</td></tr>`)}</tbody>
 </table></div>
+<p>An effect that no rule judges, because a reviewed program describes it in words and it moves nothing stated as a transfer, is allowed when its program is allowed, and is listed in <code>unjudged</code>. What moves between two of the agent's own accounts is not spending.</p>
 <p>Act on the <code>code</code>. The codes, the policy's fields and the answer's shape are a contract: a change that is not an addition comes as <code>signlens-policy/2</code> or <code>signlens-check/2</code>.</p>
 <h2 id="limits">Limits</h2>
 <ul>
