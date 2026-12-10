@@ -77,7 +77,7 @@ ${shown('raydium-clmm-open-position')}
         title: 'How SignLens works: clear signing for any Solana wallet',
         description:
             'Dapps connect SignLens like a wallet, but it holds no keys: it explains each request in its own window, then passes it unchanged to your real wallet.',
-        updated: '2026-11-10',
+        updated: '2026-12-10',
         body,
     };
 }
@@ -373,7 +373,7 @@ ${FAQ.map((section) => html`<h2 id="${section.id}">${section.name}</h2>${section
         title: 'SignLens FAQ: clear signing for Solana, explained',
         description:
             'Is SignLens a wallet? Which wallets does it work with? What is blind signing? What does it send to its server? Answers about SignLens.',
-        updated: '2026-11-16',
+        updated: '2026-12-10',
         body,
         jsonLd: {
             '@context': 'https://schema.org',
