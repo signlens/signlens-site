@@ -73,11 +73,11 @@ path and the body, a page shows it with `asked('<slug>')`, and `npm run
 record -- <slug>` writes the answer to `answers/<slug>.json`.
 
 The two policy checks (`agent-check-denied`, `agent-check-allowed`) were
-first recorded from the engine's branch that adds the check, through its
-command-line tool, before the API served `POST /v2/check`; each
-recording's `engine` line says so. Record them again from the API that
-production will run before the pages go out, and once more from
-production after its deploy, and read the diff:
+recorded on 2026-12-10 from an API built from the engine's branch that
+adds `POST /v2/check`, at its commit `2db5664c`, before production served
+it. Record them again from the API that production will run before the
+pages go out, and once more from production after its deploy, and read
+the diff:
 
 ```sh
 SIGNLENS_API_URL=https://api.signlens.dev npm run record -- agent-check-denied agent-check-allowed ethereum-permit

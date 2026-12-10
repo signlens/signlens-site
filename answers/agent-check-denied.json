@@ -1,6 +1,6 @@
 {
   "recorded": "2026-12-10",
-  "engine": "the SignLens engine 0.3.0, at commit b6b05284 of its policy-check branch, through its command-line tool",
+  "engine": "the SignLens engine 0.3.0",
   "answer": {
     "decision": "deny",
     "explanation": {
@@ -500,8 +500,7 @@
       },
       "raw": {
         "digest": "e156c38f1c1e3a4e65155ab6927dc8775f06295d13bcf0f20e2190d4b1498d68",
-        "format": "solana legacy",
-        "payload": "01000103a0f35283f801ddfd90938916fef7c6613dbfb0c4cfc9259fb65561b6e0d725c5503580404d02073d90d8c091fc2ec1c92f8cc4e550bda2c73a7552990758f1640000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001020200010c0200000000e1f50500000000"
+        "format": "solana legacy"
       },
       "schema": "signlens-explanation/2",
       "sections": [
