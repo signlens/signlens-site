@@ -276,7 +276,7 @@ export function apiPage(): Page {
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Field</th><th scope="col" role="columnheader">What it is</th></tr></thead>
 <tbody role="rowgroup">${FIELDS.map(([name, what]) => html`<tr role="row"><td role="cell" data-label="Field"><code>${name}</code></td><td role="cell" data-label="What it is">${html([what] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
 </table></div>
-<p>Every field but <code>transaction</code> is optional. A field the API does not know is an error, so that a misspelt one is not silently dropped. A request is at most 512 KiB.</p>
+<p>Every field but <code>transaction</code> is optional. A field the API does not know is an error, so that a misspelt one is not silently dropped. A request is at most 64 KiB.</p>
 <h2 id="token-accounts">Token accounts you read</h2>
 <p>If you read the transaction's accounts from an RPC, for a simulation or a balance preview, send what you found:</p>
 <pre tabindex="0" aria-label="The token accounts field">"token_accounts": {
