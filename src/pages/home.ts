@@ -129,7 +129,7 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 <dl class="works">${WORKS_WITH.map(([project, what]) => html`<div><dt>${project}</dt><dd>${what}</dd></div>`)}</dl>
 <p>A program not on the list is shown as unknown, and its transaction blocked.</p>
 <h3 id="ethereum">Ethereum and Base, early</h3>
-<p>In an Ethereum dapp, SignLens is in the wallet list beside MetaMask or Rabby, and explains each request before passing it, unchanged, to that wallet (<a href="/how-it-works#ethereum">how</a>).</p>
+<p>Early means SignLens explains the requests listed here, from the contracts it has reviewed, and the list is growing. In an Ethereum dapp, SignLens is in the wallet list beside MetaMask or Rabby, and explains each request before passing it, unchanged, to that wallet (<a href="/how-it-works#ethereum">how</a>).</p>
 <dl class="works">${ETHEREUM.map(([what, which]) => html`<div><dt>${what}</dt><dd>${which}</dd></div>`)}</dl>
 <p>A call SignLens has not reviewed, but whose app publishes its own description, is shown in the app's words with a warning. Everything else is shown and blocked.</p>
 <p>SignLens is not affiliated with any of these projects; their names are their owners' trademarks.</p>

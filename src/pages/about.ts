@@ -211,7 +211,11 @@ const FAQ: { id: string; name: string; questions: [string, string, string | Html
             ],
             ['cost', 'Does it cost anything?', 'No. The extension is free, and open source under the Apache 2.0 licence.'],
             ['phone', 'Does it work on my phone?', 'No. It is an extension for desktop Chrome, Brave, Edge and Firefox.'],
-            ['chains', 'Which chains?', 'Solana mainnet and, early, Ethereum and Base.'],
+            [
+                'chains',
+                'Which chains?',
+                html`Solana mainnet and, early, Ethereum and Base. Early means it explains the common requests there: messages and sign-ins, permits, sends and approvals, orders, and swaps, lending and liquidity on the apps it has reviewed. <a href="/#ethereum">The list</a>.`,
+            ],
             [
                 'language',
                 'Is SignLens in my language?',
