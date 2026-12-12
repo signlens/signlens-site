@@ -167,6 +167,7 @@ SignLens checks a Solana transaction an agent is about to sign against a policy 
 - What comes back: \`signlens-check/1\`, with \`decision\` (allow or deny), the \`reasons\` as stable codes that point at the effect or finding that caused each, a hash of the policy that was judged, and the explanation the decision rests on.
 - A program SignLens has not reviewed, an amount with no upper bound, and a destination whose owner cannot be shown are denied, whatever the policy says.
 - The policy travels with each request: the API keeps neither the policy nor the transaction, and holds no key. Its log line for a check holds the decision, the reason codes and hashes of the policy and of the transaction's message, not their contents.
+- The public API is for trying the check, with no key. For production, an agent team gets a dedicated API, with limits and availability by agreement.
 - Contact: ${CONTACT_EMAIL}
 
 ${listed(all, 'agents')}

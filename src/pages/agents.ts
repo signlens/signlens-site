@@ -189,7 +189,7 @@ export function forAgentsPage(): Page {
 </ol>
 <p><a href="/policy-check">The reference</a> has the request's fields, the policy, the answer, every rule and its reason codes.</p>
 <h2 id="contact">Talk to us</h2>
-<p>Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> about production use, a program your agent needs, or how the check fits your wallet.</p>`;
+<p>Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> about a program your agent needs or how the check fits your wallet. For production, an agent team gets a dedicated API, with limits and availability by agreement.</p>`;
     return {
         path: '/for-agents',
         title: 'SignLens for agents: a policy check before an agent signs',
