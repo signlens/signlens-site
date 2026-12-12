@@ -1,6 +1,6 @@
 {
   "recorded": "2026-12-12",
-  "engine": "the SignLens engine 0.3.0",
+  "engine": "the SignLens engine",
   "answer": {
     "decision": "deny",
     "explanation": {

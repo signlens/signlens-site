@@ -18,8 +18,7 @@ const slugs = readdirSync(dir)
     .filter((slug) => wanted.length === 0 || wanted.includes(slug))
     .sort();
 
-const packs = (await (await fetch(`${api}/v1/packs`)).json()) as { engine?: string };
-const engine = `the SignLens engine ${packs.engine ?? ''}`.trim();
+const engine = 'the SignLens engine';
 const recorded = new Date().toISOString().slice(0, 10);
 
 for (const slug of slugs) {
