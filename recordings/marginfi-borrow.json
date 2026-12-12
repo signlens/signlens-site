@@ -1,5 +1,5 @@
 {
-  "recorded": "2026-12-10",
+  "recorded": "2026-12-12",
   "engine": "the SignLens engine 0.3.0",
   "explanation": {
     "actions": [
@@ -263,21 +263,66 @@
               "text": " from "
             },
             {
-              "text": "3WozDBEqbWJ7oe8CDd2MEJYAv4ZUaxNTuMesQ6kwTvki",
+              "text": "marginfi bank's liquidity vault (3Woz…Tvki)",
               "value": {
                 "type": "address",
                 "value": {
                   "address": "3WozDBEqbWJ7oe8CDd2MEJYAv4ZUaxNTuMesQ6kwTvki",
                   "is_self": false,
-                  "label": null,
-                  "label_trust": "fact",
+                  "label": {
+                    "id": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA/lending_account_borrow-label-accounts_liquidity_vault",
+                    "parts": [
+                      {
+                        "text": "marginfi bank's liquidity vault"
+                      }
+                    ],
+                    "text": "marginfi bank's liquidity vault"
+                  },
+                  "label_trust": "verified",
                   "stand_in": null,
-                  "words": null
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "marginfi bank's liquidity vault",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA/lending_account_borrow-label-accounts_liquidity_vault",
+                            "parts": [
+                              {
+                                "text": "marginfi bank's liquidity vault"
+                              }
+                            ],
+                            "text": "marginfi bank's liquidity vault"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "3WozDBEqbWJ7oe8CDd2MEJYAv4ZUaxNTuMesQ6kwTvki",
+                          "is_self": false,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "3Woz…Tvki"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "marginfi bank's liquidity vault (3Woz…Tvki)"
+                  }
                 }
               }
             }
           ],
-          "text": "You receive 30 USDS into Your USDS account (AxZk…cQEp) from 3WozDBEqbWJ7oe8CDd2MEJYAv4ZUaxNTuMesQ6kwTvki"
+          "text": "You receive 30 USDS into Your USDS account (AxZk…cQEp) from marginfi bank's liquidity vault (3Woz…Tvki)"
         },
         "type": "transfer",
         "value": {
@@ -313,10 +358,55 @@
           "from": {
             "address": "3WozDBEqbWJ7oe8CDd2MEJYAv4ZUaxNTuMesQ6kwTvki",
             "is_self": false,
-            "label": null,
-            "label_trust": "fact",
+            "label": {
+              "id": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA/lending_account_borrow-label-accounts_liquidity_vault",
+              "parts": [
+                {
+                  "text": "marginfi bank's liquidity vault"
+                }
+              ],
+              "text": "marginfi bank's liquidity vault"
+            },
+            "label_trust": "verified",
             "stand_in": null,
-            "words": null
+            "words": {
+              "id": "address-labelled",
+              "parts": [
+                {
+                  "text": "marginfi bank's liquidity vault",
+                  "value": {
+                    "type": "words",
+                    "value": {
+                      "id": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA/lending_account_borrow-label-accounts_liquidity_vault",
+                      "parts": [
+                        {
+                          "text": "marginfi bank's liquidity vault"
+                        }
+                      ],
+                      "text": "marginfi bank's liquidity vault"
+                    }
+                  }
+                },
+                {
+                  "text": " ("
+                },
+                {
+                  "short": {
+                    "address": "3WozDBEqbWJ7oe8CDd2MEJYAv4ZUaxNTuMesQ6kwTvki",
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": null
+                  },
+                  "text": "3Woz…Tvki"
+                },
+                {
+                  "text": ")"
+                }
+              ],
+              "text": "marginfi bank's liquidity vault (3Woz…Tvki)"
+            }
           },
           "to": {
             "address": "AxZk6RboztNxgYn63HcUCkZ6zoAU84pkAxNu8Tu9cQEp",
@@ -553,7 +643,7 @@
               "text": ", depositing "
             },
             {
-              "text": "0.00148844 SOL",
+              "text": "0.000754475 SOL",
               "value": {
                 "type": "amount",
                 "value": {
@@ -567,12 +657,12 @@
                   "bound": "exact",
                   "note": null,
                   "note_words": null,
-                  "units": "1488440",
+                  "units": "754475",
                   "words": {
                     "id": "amount",
                     "parts": [
                       {
-                        "text": "0.00148844 "
+                        "text": "0.000754475 "
                       },
                       {
                         "text": "SOL",
@@ -582,7 +672,7 @@
                         }
                       }
                     ],
-                    "text": "0.00148844 SOL"
+                    "text": "0.000754475 SOL"
                   }
                 }
               }
@@ -591,7 +681,7 @@
               "text": " unless it already exists"
             }
           ],
-          "text": "Create Your USDS account (AxZk…cQEp), managed by Token program (Toke…Q5DA), depositing 0.00148844 SOL unless it already exists"
+          "text": "Create Your USDS account (AxZk…cQEp), managed by Token program (Toke…Q5DA), depositing 0.000754475 SOL unless it already exists"
         },
         "type": "create",
         "value": {
@@ -679,12 +769,12 @@
             "bound": "exact",
             "note": null,
             "note_words": null,
-            "units": "1488440",
+            "units": "754475",
             "words": {
               "id": "amount",
               "parts": [
                 {
-                  "text": "0.00148844 "
+                  "text": "0.000754475 "
                 },
                 {
                   "text": "SOL",
@@ -694,10 +784,11 @@
                   }
                 }
               ],
-              "text": "0.00148844 SOL"
+              "text": "0.000754475 SOL"
             }
           },
           "if_missing": true,
+          "not_returned": false,
           "owner": {
             "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "is_self": false,
@@ -2372,7 +2463,7 @@
                     "text": "up to "
                   },
                   {
-                    "text": "0.00148844 SOL",
+                    "text": "0.000754475 SOL",
                     "value": {
                       "type": "amount",
                       "value": {
@@ -2386,12 +2477,12 @@
                         "bound": "exact",
                         "note": null,
                         "note_words": null,
-                        "units": "1488440",
+                        "units": "754475",
                         "words": {
                           "id": "amount",
                           "parts": [
                             {
-                              "text": "0.00148844 "
+                              "text": "0.000754475 "
                             },
                             {
                               "text": "SOL",
@@ -2401,7 +2492,7 @@
                               }
                             }
                           ],
-                          "text": "0.00148844 SOL"
+                          "text": "0.000754475 SOL"
                         }
                       }
                     }
@@ -2410,7 +2501,7 @@
                     "text": ", if the account this transaction creates when missing does not exist yet; refunded to whoever closes the account"
                   }
                 ],
-                "text": "up to 0.00148844 SOL, if the account this transaction creates when missing does not exist yet; refunded to whoever closes the account"
+                "text": "up to 0.000754475 SOL, if the account this transaction creates when missing does not exist yet; refunded to whoever closes the account"
               }
             }
           }
@@ -2607,7 +2698,7 @@
       ],
       "text": "Borrow 30 USDS from a marginfi bank to Your USDS account (AxZk…cQEp)"
     },
-    "text": "Borrow 30 USDS from a marginfi bank to Your USDS account (AxZk…cQEp)\nOK\n\n== Borrow | marginfi (Project 0) (descriptor reviewed 2026-10-07, upgradeable by J3oB…FD47)\n  Borrow: 30 USDS\n  To account: Your USDS account (AxZk…cQEp)\n  marginfi account: BpaF2P4GahAXQ1TPVWJgW5Bx4j8mk8ENQTtjE6S13NX9\n  Bank: FDsf8sj6SoV313qrA91yms3u5b3P4hBxEPvanVs8LtJV\n  Group: 4qp6Fx6tnZkY5Wropq9wUYgtFxXKwE6viZxFHg3rdAG8\n  Additional accounts: 19, not named by this descriptor\n\n== Also [collapsed]\n  Compute unit limit: 351345\n  Compute unit price: 53,258 micro-lamports per compute unit\n  Create token account if missing: Token account: Your USDS account (AxZk…cQEp)\n  Create token account if missing: Owner: Your wallet (4c76…KBc6)\n  Create token account if missing: Mint: USDS mint (USDS…TwcA)\n  Create token account if missing: Rent paid by: Your wallet (4c76…KBc6)\n  Create token account if missing: Token program: Token program (Toke…Q5DA)\n  Guard: Checked account: Your wallet (4c76…KBc6)\n  Guard: Conditions: [Lamports(value: 49181434, operator: GreaterThanOrEqual), KnownOwner(value: System, operator: Equal), DataLength(value: 0, operator: Equal)]\n  Guard: Logging: plain-text message on failure only\n  Guard: Checked account: Your USDS account (AxZk…cQEp)\n  Guard: Conditions: [Amount(value: 27000000, operator: GreaterThanOrEqual), Delegate(value: none, operator: Equal), DelegatedAmount(value: 0, operator: LessThanOrEqual), TokenAccountOwnerIsDerived]\n  Guard: Logging: plain-text message on failure only\n\n== Signers\n  Fee payer: Your wallet (4c76…KBc6)\n\n== Fee\n  Total: 0.000023712 SOL\n  Base: 0.000005 SOL\n  Priority: 0.000018712 SOL\n  Priority basis: 53,258 micro-lamports per compute unit × 351,345 compute units requested\n  Rent deposits: up to 0.00148844 SOL, if the account this transaction creates when missing does not exist yet; refunded to whoever closes the account\n\n== Validity\n  Expires: in about a minute (recent blockhash)\n\nEffects:\n  - You receive 30 USDS into Your USDS account (AxZk…cQEp) from 3WozDBEqbWJ7oe8CDd2MEJYAv4ZUaxNTuMesQ6kwTvki\n  - Create Your USDS account (AxZk…cQEp), managed by Token program (Toke…Q5DA), depositing 0.00148844 SOL unless it already exists\n  - You pay a fee of 0.000023712 SOL\n  - Valid for about a minute (recent blockhash)\n\nRaw: solana v0 (557 bytes)\n  digest: 3e3d548b965f0ecec807729b0339aada69384442d88ed016de4efe0ecac43eee\n",
+    "text": "Borrow 30 USDS from a marginfi bank to Your USDS account (AxZk…cQEp)\nOK\n\n== Borrow | marginfi (Project 0) (descriptor reviewed 2026-10-07, upgradeable by J3oB…FD47)\n  Borrow: 30 USDS\n  To account: Your USDS account (AxZk…cQEp)\n  marginfi account: BpaF2P4GahAXQ1TPVWJgW5Bx4j8mk8ENQTtjE6S13NX9\n  Bank: FDsf8sj6SoV313qrA91yms3u5b3P4hBxEPvanVs8LtJV\n  Group: 4qp6Fx6tnZkY5Wropq9wUYgtFxXKwE6viZxFHg3rdAG8\n  Additional accounts: 19, not named by this descriptor\n\n== Also [collapsed]\n  Compute unit limit: 351345\n  Compute unit price: 53,258 micro-lamports per compute unit\n  Create token account if missing: Token account: Your USDS account (AxZk…cQEp)\n  Create token account if missing: Owner: Your wallet (4c76…KBc6)\n  Create token account if missing: Mint: USDS mint (USDS…TwcA)\n  Create token account if missing: Rent paid by: Your wallet (4c76…KBc6)\n  Create token account if missing: Token program: Token program (Toke…Q5DA)\n  Guard: Checked account: Your wallet (4c76…KBc6)\n  Guard: Conditions: [Lamports(value: 49181434, operator: GreaterThanOrEqual), KnownOwner(value: System, operator: Equal), DataLength(value: 0, operator: Equal)]\n  Guard: Logging: plain-text message on failure only\n  Guard: Checked account: Your USDS account (AxZk…cQEp)\n  Guard: Conditions: [Amount(value: 27000000, operator: GreaterThanOrEqual), Delegate(value: none, operator: Equal), DelegatedAmount(value: 0, operator: LessThanOrEqual), TokenAccountOwnerIsDerived]\n  Guard: Logging: plain-text message on failure only\n\n== Signers\n  Fee payer: Your wallet (4c76…KBc6)\n\n== Fee\n  Total: 0.000023712 SOL\n  Base: 0.000005 SOL\n  Priority: 0.000018712 SOL\n  Priority basis: 53,258 micro-lamports per compute unit × 351,345 compute units requested\n  Rent deposits: up to 0.000754475 SOL, if the account this transaction creates when missing does not exist yet; refunded to whoever closes the account\n\n== Validity\n  Expires: in about a minute (recent blockhash)\n\nEffects:\n  - You receive 30 USDS into Your USDS account (AxZk…cQEp) from marginfi bank's liquidity vault (3Woz…Tvki)\n  - Create Your USDS account (AxZk…cQEp), managed by Token program (Toke…Q5DA), depositing 0.000754475 SOL unless it already exists\n  - You pay a fee of 0.000023712 SOL\n  - Valid for about a minute (recent blockhash)\n\nRaw: solana v0 (557 bytes)\n  digest: 3e3d548b965f0ecec807729b0339aada69384442d88ed016de4efe0ecac43eee\n",
     "verdict": "ok"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "recorded": "2026-12-10",
+  "recorded": "2026-12-12",
   "engine": "the SignLens engine 0.3.0",
   "explanation": {
     "actions": [
@@ -229,6 +229,7 @@
           },
           "deposit": null,
           "if_missing": false,
+          "not_returned": false,
           "owner": {
             "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
             "is_self": false,
@@ -432,7 +433,7 @@
               "text": ", depositing "
             },
             {
-              "text": "0.00151384 SOL",
+              "text": "0.00076735 SOL",
               "value": {
                 "type": "amount",
                 "value": {
@@ -446,12 +447,12 @@
                   "bound": "exact",
                   "note": null,
                   "note_words": null,
-                  "units": "1513840",
+                  "units": "767350",
                   "words": {
                     "id": "amount",
                     "parts": [
                       {
-                        "text": "0.00151384 "
+                        "text": "0.00076735 "
                       },
                       {
                         "text": "SOL",
@@ -461,13 +462,13 @@
                         }
                       }
                     ],
-                    "text": "0.00151384 SOL"
+                    "text": "0.00076735 SOL"
                   }
                 }
               }
             }
           ],
-          "text": "Create Your token account (5T5z…SvD7), managed by Token-2022 program (Toke…xuEb), depositing 0.00151384 SOL"
+          "text": "Create Your token account (5T5z…SvD7), managed by Token-2022 program (Toke…xuEb), depositing 0.00076735 SOL"
         },
         "type": "create",
         "value": {
@@ -535,12 +536,12 @@
             "bound": "exact",
             "note": null,
             "note_words": null,
-            "units": "1513840",
+            "units": "767350",
             "words": {
               "id": "amount",
               "parts": [
                 {
-                  "text": "0.00151384 "
+                  "text": "0.00076735 "
                 },
                 {
                   "text": "SOL",
@@ -550,10 +551,11 @@
                   }
                 }
               ],
-              "text": "0.00151384 SOL"
+              "text": "0.00076735 SOL"
             }
           },
           "if_missing": false,
+          "not_returned": false,
           "owner": {
             "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
             "is_self": false,
@@ -789,6 +791,7 @@
             }
           },
           "if_missing": false,
+          "not_returned": false,
           "owner": {
             "address": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
             "is_self": false,
@@ -2698,7 +2701,7 @@
                 "id": "explain-rent",
                 "parts": [
                   {
-                    "text": "0.00546712 SOL",
+                    "text": "0.00472063 SOL",
                     "value": {
                       "type": "amount",
                       "value": {
@@ -2712,12 +2715,12 @@
                         "bound": "exact",
                         "note": null,
                         "note_words": null,
-                        "units": "5467120",
+                        "units": "4720630",
                         "words": {
                           "id": "amount",
                           "parts": [
                             {
-                              "text": "0.00546712 "
+                              "text": "0.00472063 "
                             },
                             {
                               "text": "SOL",
@@ -2727,7 +2730,7 @@
                               }
                             }
                           ],
-                          "text": "0.00546712 SOL"
+                          "text": "0.00472063 SOL"
                         }
                       }
                     }
@@ -2746,7 +2749,7 @@
                     "text": " account of unknown size; refunded to whoever closes the accounts"
                   }
                 ],
-                "text": "0.00546712 SOL, plus the rent of 1 account of unknown size; refunded to whoever closes the accounts"
+                "text": "0.00472063 SOL, plus the rent of 1 account of unknown size; refunded to whoever closes the accounts"
               }
             }
           }
@@ -2929,7 +2932,7 @@
       ],
       "text": "2 actions: Open an Orca Whirlpool position from tick -54248 to tick -54240; Add ≤ 2.0004 SOL and ≤ 0.0019912 ETH to an Orca Whirlpool position"
     },
-    "text": "2 actions: Open an Orca Whirlpool position from tick -54248 to tick -54240; Add ≤ 2.0004 SOL and ≤ 0.0019912 ETH to an Orca Whirlpool position\nOK\n\n== Open position | Orca Whirlpool (descriptor reviewed 2026-11-20, upgradeable by GwH3…x4PV)\n  Lower tick: -54248\n  Upper tick: -54240\n  Pool: HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF\n  Position NFT goes to: Your wallet (EyLF…1dh9)\n  Position NFT: 3kFw22y27E6xExMogkU2tbVvRhFGu3wBhzssoUgnu98a\n  Rent paid by: Your wallet (EyLF…1dh9)\n\n== Add liquidity | Orca Whirlpool (descriptor reviewed 2026-11-20, upgradeable by GwH3…x4PV)\n  Deposit: ≤ 2.0004 SOL\n  Deposit: ≤ 0.0019912 ETH\n  Pool: HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF\n  Position: CNAyBB6RQm4a1NniAuNsVQAaJCrxhXKzKyUt9hG38NWu\n  From account A: Your SOL account (5iyQ…okUb)\n  From account B: Your ETH account (C2D6…SXph)\n\n== Signers\n  Fee payer: Your wallet (EyLF…1dh9)\n  Signer: 3kFw22y27E6xExMogkU2tbVvRhFGu3wBhzssoUgnu98a\n\n== Fee\n  Total: 0.00001 SOL\n  Base: 0.00001 SOL\n  Rent deposits: 0.00546712 SOL, plus the rent of 1 account of unknown size; refunded to whoever closes the accounts\n\n== Validity\n  Expires: in about a minute (recent blockhash)\n\nEffects:\n  - Create 3kFw22y27E6xExMogkU2tbVvRhFGu3wBhzssoUgnu98a, managed by Token-2022 program (Toke…xuEb)\n  - Create Your token account (5T5z…SvD7), managed by Token-2022 program (Toke…xuEb), depositing 0.00151384 SOL\n  - Create CNAyBB6RQm4a1NniAuNsVQAaJCrxhXKzKyUt9hG38NWu, managed by Orca Whirlpool (whir…tyCc), depositing 0.00395328 SOL\n  - Create an empty position and mint its NFT, the only claim on the liquidity later added to it, to the position NFT owner\n  - You send ≤ 2.0004 SOL from Your wallet (EyLF…1dh9) to Orca Whirlpool (whir…tyCc)\n  - You send ≤ 0.0019912 ETH from Your wallet (EyLF…1dh9) to Orca Whirlpool (whir…tyCc)\n  - You pay a fee of 0.00001 SOL\n  - Valid for about a minute (recent blockhash)\n\nRaw: solana legacy (633 bytes)\n  digest: 260480de9df69125dff4b64fc85e71d8f956728e15842be4a2a42c214d72e92e\n",
+    "text": "2 actions: Open an Orca Whirlpool position from tick -54248 to tick -54240; Add ≤ 2.0004 SOL and ≤ 0.0019912 ETH to an Orca Whirlpool position\nOK\n\n== Open position | Orca Whirlpool (descriptor reviewed 2026-11-20, upgradeable by GwH3…x4PV)\n  Lower tick: -54248\n  Upper tick: -54240\n  Pool: HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF\n  Position NFT goes to: Your wallet (EyLF…1dh9)\n  Position NFT: 3kFw22y27E6xExMogkU2tbVvRhFGu3wBhzssoUgnu98a\n  Rent paid by: Your wallet (EyLF…1dh9)\n\n== Add liquidity | Orca Whirlpool (descriptor reviewed 2026-11-20, upgradeable by GwH3…x4PV)\n  Deposit: ≤ 2.0004 SOL\n  Deposit: ≤ 0.0019912 ETH\n  Pool: HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF\n  Position: CNAyBB6RQm4a1NniAuNsVQAaJCrxhXKzKyUt9hG38NWu\n  From account A: Your SOL account (5iyQ…okUb)\n  From account B: Your ETH account (C2D6…SXph)\n\n== Signers\n  Fee payer: Your wallet (EyLF…1dh9)\n  Signer: 3kFw22y27E6xExMogkU2tbVvRhFGu3wBhzssoUgnu98a\n\n== Fee\n  Total: 0.00001 SOL\n  Base: 0.00001 SOL\n  Rent deposits: 0.00472063 SOL, plus the rent of 1 account of unknown size; refunded to whoever closes the accounts\n\n== Validity\n  Expires: in about a minute (recent blockhash)\n\nEffects:\n  - Create 3kFw22y27E6xExMogkU2tbVvRhFGu3wBhzssoUgnu98a, managed by Token-2022 program (Toke…xuEb)\n  - Create Your token account (5T5z…SvD7), managed by Token-2022 program (Toke…xuEb), depositing 0.00076735 SOL\n  - Create CNAyBB6RQm4a1NniAuNsVQAaJCrxhXKzKyUt9hG38NWu, managed by Orca Whirlpool (whir…tyCc), depositing 0.00395328 SOL\n  - Create an empty position and mint its NFT, the only claim on the liquidity later added to it, to the position NFT owner\n  - You send ≤ 2.0004 SOL from Your wallet (EyLF…1dh9) to Orca Whirlpool (whir…tyCc)\n  - You send ≤ 0.0019912 ETH from Your wallet (EyLF…1dh9) to Orca Whirlpool (whir…tyCc)\n  - You pay a fee of 0.00001 SOL\n  - Valid for about a minute (recent blockhash)\n\nRaw: solana legacy (633 bytes)\n  digest: 260480de9df69125dff4b64fc85e71d8f956728e15842be4a2a42c214d72e92e\n",
     "verdict": "ok"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "recorded": "2026-12-10",
+  "recorded": "2026-12-12",
   "engine": "the SignLens engine 0.3.0",
   "explanation": {
     "actions": [
@@ -181,7 +181,7 @@
               "text": ", depositing "
             },
             {
-              "text": "0.00123444 SOL",
+              "text": "0.000625725 SOL",
               "value": {
                 "type": "amount",
                 "value": {
@@ -195,12 +195,12 @@
                   "bound": "exact",
                   "note": null,
                   "note_words": null,
-                  "units": "1234440",
+                  "units": "625725",
                   "words": {
                     "id": "amount",
                     "parts": [
                       {
-                        "text": "0.00123444 "
+                        "text": "0.000625725 "
                       },
                       {
                         "text": "SOL",
@@ -210,13 +210,13 @@
                         }
                       }
                     ],
-                    "text": "0.00123444 SOL"
+                    "text": "0.000625725 SOL"
                   }
                 }
               }
             }
           ],
-          "text": "Create BKyRZVwXQaGASD6WStSgQAVaFA3KMexjSKXfQ7AtQrHd, managed by Jupiter DAO governance (Gova…N7rY), depositing 0.00123444 SOL"
+          "text": "Create BKyRZVwXQaGASD6WStSgQAVaFA3KMexjSKXfQ7AtQrHd, managed by Jupiter DAO governance (Gova…N7rY), depositing 0.000625725 SOL"
         },
         "type": "create",
         "value": {
@@ -239,12 +239,12 @@
             "bound": "exact",
             "note": null,
             "note_words": null,
-            "units": "1234440",
+            "units": "625725",
             "words": {
               "id": "amount",
               "parts": [
                 {
-                  "text": "0.00123444 "
+                  "text": "0.000625725 "
                 },
                 {
                   "text": "SOL",
@@ -254,10 +254,11 @@
                   }
                 }
               ],
-              "text": "0.00123444 SOL"
+              "text": "0.000625725 SOL"
             }
           },
           "if_missing": false,
+          "not_returned": false,
           "owner": {
             "address": "GovaE4iu227srtG2s3tZzB4RmWBzw8sTwrCLZz7kN7rY",
             "is_self": false,
@@ -1346,7 +1347,7 @@
                 "id": "explain-rent",
                 "parts": [
                   {
-                    "text": "0.00123444 SOL",
+                    "text": "0.000625725 SOL",
                     "value": {
                       "type": "amount",
                       "value": {
@@ -1360,12 +1361,12 @@
                         "bound": "exact",
                         "note": null,
                         "note_words": null,
-                        "units": "1234440",
+                        "units": "625725",
                         "words": {
                           "id": "amount",
                           "parts": [
                             {
-                              "text": "0.00123444 "
+                              "text": "0.000625725 "
                             },
                             {
                               "text": "SOL",
@@ -1375,7 +1376,7 @@
                               }
                             }
                           ],
-                          "text": "0.00123444 SOL"
+                          "text": "0.000625725 SOL"
                         }
                       }
                     }
@@ -1384,7 +1385,7 @@
                     "text": "; refunded to whoever closes the account"
                   }
                 ],
-                "text": "0.00123444 SOL; refunded to whoever closes the account"
+                "text": "0.000625725 SOL; refunded to whoever closes the account"
               }
             }
           }
@@ -1509,7 +1510,7 @@
       ],
       "text": "Vote for option 2, “Don't burn the $Jup in the Litterbox”, on Jupiter DAO proposal HpYm…Ba99, per your RPC, with the stake in 4s8S…3s8G"
     },
-    "text": "Vote for option 2, “Don't burn the $Jup in the Litterbox”, on Jupiter DAO proposal HpYm…Ba99, per your RPC, with the stake in 4s8S…3s8G\nOK\n\n== Vote | Jupiter DAO staking (descriptor reviewed 2026-10-25, upgradeable by CvQZ…tipQ)\n  Side: 2\n  Option: Don't burn the $Jup in the Litterbox (claimed, unverified)\n  Proposal: HpYmjb9VWSZUYsWbZMJg2UshbQA8E5xwEzeGyRKSBa99\n  Proposal title: Proposal: Burning the Litterbox (claimed, unverified)\n  Vote: BKyRZVwXQaGASD6WStSgQAVaFA3KMexjSKXfQ7AtQrHd\n  Staking account: 4s8S3dsjxfM3hvoQA7J6PXPCacnh43TEdbGJQk7e3s8G\n\n== Also [collapsed]\n  Create vote record: Proposal: HpYmjb9VWSZUYsWbZMJg2UshbQA8E5xwEzeGyRKSBa99\n  Create vote record: Voter: Your wallet (64n5…gjai)\n  Create vote record: Vote record: BKyRZVwXQaGASD6WStSgQAVaFA3KMexjSKXfQ7AtQrHd\n  Create vote record: Rent paid by: Your wallet (64n5…gjai)\n  Compute unit limit: 150000\n  Compute unit price: 666 micro-lamports per compute unit\n\n== Signers\n  Fee payer: Your wallet (64n5…gjai)\n\n== Fee\n  Total: 0.0000051 SOL\n  Base: 0.000005 SOL\n  Priority: 0.0000001 SOL\n  Priority basis: 666 micro-lamports per compute unit × 150,000 compute units requested\n  Rent deposits: 0.00123444 SOL; refunded to whoever closes the account\n\n== Validity\n  Expires: in about a minute (recent blockhash)\n\nEffects:\n  - Vote with the staking account's voting power, moving nothing: side 2 votes for a yes/no proposal, or for an option proposal's second option\n  - Create BKyRZVwXQaGASD6WStSgQAVaFA3KMexjSKXfQ7AtQrHd, managed by Jupiter DAO governance (Gova…N7rY), depositing 0.00123444 SOL\n  - The record starts empty; the vote cast through the staking program in the same transaction fills it\n  - You pay a fee of 0.0000051 SOL\n  - Valid for about a minute (recent blockhash)\n\nRaw: solana legacy (443 bytes)\n  digest: 647785e8079fc5f939106256bcfe328572188af9a4927254cb41e76093e05697\n",
+    "text": "Vote for option 2, “Don't burn the $Jup in the Litterbox”, on Jupiter DAO proposal HpYm…Ba99, per your RPC, with the stake in 4s8S…3s8G\nOK\n\n== Vote | Jupiter DAO staking (descriptor reviewed 2026-10-25, upgradeable by CvQZ…tipQ)\n  Side: 2\n  Option: Don't burn the $Jup in the Litterbox (claimed, unverified)\n  Proposal: HpYmjb9VWSZUYsWbZMJg2UshbQA8E5xwEzeGyRKSBa99\n  Proposal title: Proposal: Burning the Litterbox (claimed, unverified)\n  Vote: BKyRZVwXQaGASD6WStSgQAVaFA3KMexjSKXfQ7AtQrHd\n  Staking account: 4s8S3dsjxfM3hvoQA7J6PXPCacnh43TEdbGJQk7e3s8G\n\n== Also [collapsed]\n  Create vote record: Proposal: HpYmjb9VWSZUYsWbZMJg2UshbQA8E5xwEzeGyRKSBa99\n  Create vote record: Voter: Your wallet (64n5…gjai)\n  Create vote record: Vote record: BKyRZVwXQaGASD6WStSgQAVaFA3KMexjSKXfQ7AtQrHd\n  Create vote record: Rent paid by: Your wallet (64n5…gjai)\n  Compute unit limit: 150000\n  Compute unit price: 666 micro-lamports per compute unit\n\n== Signers\n  Fee payer: Your wallet (64n5…gjai)\n\n== Fee\n  Total: 0.0000051 SOL\n  Base: 0.000005 SOL\n  Priority: 0.0000001 SOL\n  Priority basis: 666 micro-lamports per compute unit × 150,000 compute units requested\n  Rent deposits: 0.000625725 SOL; refunded to whoever closes the account\n\n== Validity\n  Expires: in about a minute (recent blockhash)\n\nEffects:\n  - Vote with the staking account's voting power, moving nothing: side 2 votes for a yes/no proposal, or for an option proposal's second option\n  - Create BKyRZVwXQaGASD6WStSgQAVaFA3KMexjSKXfQ7AtQrHd, managed by Jupiter DAO governance (Gova…N7rY), depositing 0.000625725 SOL\n  - The record starts empty; the vote cast through the staking program in the same transaction fills it\n  - You pay a fee of 0.0000051 SOL\n  - Valid for about a minute (recent blockhash)\n\nRaw: solana legacy (443 bytes)\n  digest: 647785e8079fc5f939106256bcfe328572188af9a4927254cb41e76093e05697\n",
     "verdict": "ok"
   }
 }

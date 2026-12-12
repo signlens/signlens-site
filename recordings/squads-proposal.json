@@ -1,5 +1,5 @@
 {
-  "recorded": "2026-12-10",
+  "recorded": "2026-12-12",
   "engine": "the SignLens engine 0.3.0",
   "explanation": {
     "actions": [
@@ -696,6 +696,7 @@
           },
           "deposit": null,
           "if_missing": false,
+          "not_returned": false,
           "owner": {
             "address": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
             "is_self": false,
@@ -865,6 +866,7 @@
           },
           "deposit": null,
           "if_missing": false,
+          "not_returned": false,
           "owner": {
             "address": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
             "is_self": false,
