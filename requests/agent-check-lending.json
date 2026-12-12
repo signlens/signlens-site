@@ -1,0 +1,49 @@
+{
+  "path": "/v2/check",
+  "body": {
+    "transaction": "ATfcxQrnrupE9KVi5nqyEvXOy4FqEw7ln52881+PrhK8bgM/egGBnVHr2i405WHPUivRT48aWC6nvvK5Jk2reA6AAQAECRSD/w/D044i0VMCZAa0Jq8G+DmnnOw7rLIwPcRqyWabMnGd1uXgoLULBnLv0aKZcALmUvOLOXMmzau6irVm2vtGBU+ct6BNXHuxnVBSkIUsiQM0KkDyveN/UR5KIbWxNZFoPljsgIm2dB7RVunduAdUmBmL6bQtE6wBQooRYe1v/yG2hx4xTJbghIuhURfsjO+EM7WllP8riHmLfm03uE4qy7rHSTbiUiI68uJLjWgBxwwON1pf6bQG+5rFmRObKoyXJY9OJInxuz0QKRSODYMLWhOZ2v8QhASOe9jb6fhZAwZGb+UhFzL/7K26csOb57yM5bvF9xJrLEObOkAAAAAEsqyxEljM42gsQYuocv89+RECcS8VrxK2vmmzQ1sACFB/ow4OTBRnMPnoaU71GlI9b7vwSS6IalsVgJHQeM3QCAcABQLfQgMABwAJAyYSAQAAAAAABgYAAQASDxUBAQgGCRAICAgFCALaiutPyRlmCAYNEAgICAUIAtqK60/JGWYIBg4QCAgIBQgC2orrT8kZZggFEAIOCQ0IIYST5JfASFkIEQACEBEOEgwLCgEIFRUUAwQTENjgvxvMl2av3txIFAEAAAABEKr2VPFcItjJqoBiK+y0hysPWlLMj0Z9ig2lixkZfWkGmUVEQkZABwcBAkF0BAY=",
+    "loaded_writable": [
+      "37Jk2zkz23vkAYBT66HM2gaqJuNg2nYLsCreQAVt5MWK",
+      "3DzjXRfxRm6iejfyyMynR4tScddaanrePJ1NJU2XnPPL",
+      "B8V6WVjPxW1UGwVDfxH2d2r8SyT4cqn7dQRK6XneVa7D",
+      "Bgq7trRgVMeq33yt235zM2onQ4bRDBsY5EWiTetF4qw6",
+      "d4A2prbA2whesmvHaL88BH6Ewn5N4bTSU2Ze8P6Bc4Q",
+      "D6q6wuQSrifJKZYpR1M8R4YawnLDtDsMmWM1NbBmgJ59"
+    ],
+    "loaded_readonly": [
+      "11111111111111111111111111111111",
+      "7u3HeHxYDLhnCoErrtycNokbQYbWGzLs6JSDqGAv5PfF",
+      "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
+      "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr",
+      "Sysvar1nstructions1111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "policy": {
+      "schema": "signlens-policy/1",
+      "chain": "solana",
+      "wallets": [
+        "2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW"
+      ],
+      "programs": [
+        "11111111111111111111111111111111",
+        "ComputeBudget111111111111111111111111111111",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+        "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD"
+      ],
+      "spend": {
+        "native": "5000000000",
+        "tokens": [
+          {
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "max": "5000000000"
+          }
+        ]
+      },
+      "max_slippage_bps": 100,
+      "max_jito_tip": "100000"
+    }
+  }
+}

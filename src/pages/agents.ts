@@ -12,8 +12,20 @@ import { API, CONTACT_EMAIL } from '../site.ts';
 const DENIED = 'agent-check-denied';
 /** A swap on Jupiter inside its policy: allowed. */
 const ALLOWED = 'agent-check-allowed';
+/** A deposit into Kamino Lend under a policy with a token cap: allowed. */
+const LENDING = 'agent-check-lending';
 
-const UPDATED = '2026-12-10';
+/** The programs the fuller policy lists, by name. */
+const LISTED_PROGRAMS: [string, string][] = [
+    ['System', '11111111111111111111111111111111'],
+    ['Compute Budget', 'ComputeBudget111111111111111111111111111111'],
+    ['Token', 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA'],
+    ['Associated Token', 'ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL'],
+    ['Jupiter', 'JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4'],
+    ['Kamino Lend', 'KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD'],
+];
+
+const UPDATED = '2026-12-12';
 
 interface Check {
     schema: string;
@@ -203,6 +215,7 @@ export function forAgentsPage(): Page {
 
 export function policyCheckPage(): Page {
     const allowed = check(ALLOWED);
+    const lending = check(LENDING);
     const body = html`<h1>The SignLens policy check</h1>
 <p class="lead">The policy check answers one question for the owner of a wallet an AI agent holds: does this Solana transaction, as SignLens explains it, stay inside the policy I wrote? Send the transaction and the policy to <code>POST ${API}/v2/check</code>; the answer is <code>allow</code> or <code>deny</code>, with reasons as stable codes and the explanation they rest on. <a href="/for-agents">What it is for</a>.</p>
 <h2 id="request">The request</h2>
@@ -222,6 +235,10 @@ export function policyCheckPage(): Page {
 <tbody role="rowgroup">${POLICY_FIELDS.map(([name, what]) => html`<tr role="row"><td role="cell" data-label="Field"><code>${name}</code></td><td role="cell" data-label="What it says">${html([what] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
 </table></div>
 <p>What a policy does not name is not allowed: a list left out is empty, a cap left out is no allowance, a switch left out is off. A field the check does not know, or an address listed twice, refuses the policy, so that a misspelt rule is never silently dropped.</p>
+<h3 id="token-caps">A policy with a token cap</h3>
+<p>A policy for an agent that swaps on Jupiter and lends on Kamino, with a cap of 5,000 USDC a transaction. <code>spend.tokens</code> is a list, one entry for each mint, with the mint and its <code>max</code> in base units:</p>
+<pre tabindex="0" aria-label="A policy with a token cap">${policyOf(LENDING)}</pre>
+<p>Its programs are ${LISTED_PROGRAMS.map(([name, address], i) => html`${i === 0 ? '' : i === LISTED_PROGRAMS.length - 1 ? ' and ' : ', '}${name} (<code>${address}</code>)`)}, and the mint is USDC's. Asked about <a href="/examples/lending">a deposit of 4,635.28675 USDC into Kamino Lend</a> that its wallet signed on mainnet, the answer is <code>${lending.decision}</code>.</p>
 <h3 id="sol">SOL and wrapped SOL</h3>
 <p>SOL has one budget, <code>spend.native</code>, in lamports, whichever way it leaves:</p>
 <div class="table stack"><table role="table">

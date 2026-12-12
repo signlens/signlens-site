@@ -1,0 +1,2459 @@
+{
+  "recorded": "2026-12-12",
+  "engine": "the SignLens engine",
+  "answer": {
+    "decision": "allow",
+    "explanation": {
+      "actions": [
+        {
+          "instruction": 7,
+          "summary": {
+            "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/deposit_reserve_liquidity_and_obligation_collateral_v2-summary",
+            "parts": [
+              {
+                "text": "Deposit "
+              },
+              {
+                "text": "4,635.28675 USDC",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 6,
+                      "description": null,
+                      "id": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                      "symbol": "USDC",
+                      "trust": "verified"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "4635286750",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "4,635.28675 "
+                        },
+                        {
+                          "text": "USDC",
+                          "value": {
+                            "type": "text",
+                            "value": "USDC"
+                          }
+                        }
+                      ],
+                      "text": "4,635.28675 USDC"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " into Kamino Lend as collateral"
+              }
+            ],
+            "text": "Deposit 4,635.28675 USDC into Kamino Lend as collateral"
+          }
+        }
+      ],
+      "chain": "solana",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-send",
+            "parts": [
+              {
+                "text": "You send "
+              },
+              {
+                "text": "4,635.28675 USDC",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 6,
+                      "description": null,
+                      "id": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                      "symbol": "USDC",
+                      "trust": "verified"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "4635286750",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "4,635.28675 "
+                        },
+                        {
+                          "text": "USDC",
+                          "value": {
+                            "type": "text",
+                            "value": "USDC"
+                          }
+                        }
+                      ],
+                      "text": "4,635.28675 USDC"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "Your wallet (2P5t…sPxW)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW",
+                    "is_self": true,
+                    "label": {
+                      "id": "accounts-your-wallet",
+                      "parts": [
+                        {
+                          "text": "Your wallet"
+                        }
+                      ],
+                      "text": "Your wallet"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your wallet",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-your-wallet",
+                              "parts": [
+                                {
+                                  "text": "Your wallet"
+                                }
+                              ],
+                              "text": "Your wallet"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "2P5t…sPxW"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your wallet (2P5t…sPxW)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "Kamino Lend (KLen…gmjD)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+                    "is_self": false,
+                    "label": {
+                      "id": "accounts-name",
+                      "parts": [
+                        {
+                          "text": "Kamino Lend",
+                          "value": {
+                            "type": "text",
+                            "value": "Kamino Lend"
+                          }
+                        }
+                      ],
+                      "text": "Kamino Lend"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Kamino Lend",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-name",
+                              "parts": [
+                                {
+                                  "text": "Kamino Lend",
+                                  "value": {
+                                    "type": "text",
+                                    "value": "Kamino Lend"
+                                  }
+                                }
+                              ],
+                              "text": "Kamino Lend"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+                            "is_self": false,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "KLen…gmjD"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Kamino Lend (KLen…gmjD)"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "You send 4,635.28675 USDC from Your wallet (2P5t…sPxW) to Kamino Lend (KLen…gmjD)"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 6,
+                "description": null,
+                "id": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "symbol": "USDC",
+                "trust": "verified"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "4635286750",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "4,635.28675 "
+                  },
+                  {
+                    "text": "USDC",
+                    "value": {
+                      "type": "text",
+                      "value": "USDC"
+                    }
+                  }
+                ],
+                "text": "4,635.28675 USDC"
+              }
+            },
+            "from": {
+              "address": "2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-wallet",
+                "parts": [
+                  {
+                    "text": "Your wallet"
+                  }
+                ],
+                "text": "Your wallet"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your wallet",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-wallet",
+                        "parts": [
+                          {
+                            "text": "Your wallet"
+                          }
+                        ],
+                        "text": "Your wallet"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "2P5t…sPxW"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your wallet (2P5t…sPxW)"
+              }
+            },
+            "to": {
+              "address": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "is_self": false,
+              "label": {
+                "id": "accounts-name",
+                "parts": [
+                  {
+                    "text": "Kamino Lend",
+                    "value": {
+                      "type": "text",
+                      "value": "Kamino Lend"
+                    }
+                  }
+                ],
+                "text": "Kamino Lend"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Kamino Lend",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-name",
+                        "parts": [
+                          {
+                            "text": "Kamino Lend",
+                            "value": {
+                              "type": "text",
+                              "value": "Kamino Lend"
+                            }
+                          }
+                        ],
+                        "text": "Kamino Lend"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+                      "is_self": false,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "KLen…gmjD"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Kamino Lend (KLen…gmjD)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/deposit_reserve_liquidity_and_obligation_collateral_v2-effects-other",
+            "parts": [
+              {
+                "text": "Credit the deposit to the obligation as collateral"
+              }
+            ],
+            "text": "Credit the deposit to the obligation as collateral"
+          },
+          "type": "other",
+          "value": {
+            "description": {
+              "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/deposit_reserve_liquidity_and_obligation_collateral_v2-effects-other",
+              "parts": [
+                {
+                  "text": "Credit the deposit to the obligation as collateral"
+                }
+              ],
+              "text": "Credit the deposit to the obligation as collateral"
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-create-deposit-if-missing",
+            "parts": [
+              {
+                "text": "Create "
+              },
+              {
+                "text": "Your USDC account (4Pus…gpZ8)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "4PusLnTYexjqGnHofx85uCymgdGc4QYmNhzKwtJjgpZ8",
+                    "is_self": true,
+                    "label": {
+                      "id": "accounts-your-token",
+                      "parts": [
+                        {
+                          "text": "Your "
+                        },
+                        {
+                          "text": "USDC",
+                          "value": {
+                            "type": "text",
+                            "value": "USDC"
+                          }
+                        },
+                        {
+                          "text": " account"
+                        }
+                      ],
+                      "text": "Your USDC account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your USDC account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-your-token",
+                              "parts": [
+                                {
+                                  "text": "Your "
+                                },
+                                {
+                                  "text": "USDC",
+                                  "value": {
+                                    "type": "text",
+                                    "value": "USDC"
+                                  }
+                                },
+                                {
+                                  "text": " account"
+                                }
+                              ],
+                              "text": "Your USDC account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "4PusLnTYexjqGnHofx85uCymgdGc4QYmNhzKwtJjgpZ8",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "4Pus…gpZ8"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your USDC account (4Pus…gpZ8)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": ", managed by "
+              },
+              {
+                "text": "Token program (Toke…Q5DA)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                    "is_self": false,
+                    "label": {
+                      "id": "accounts-name",
+                      "parts": [
+                        {
+                          "text": "Token program",
+                          "value": {
+                            "type": "text",
+                            "value": "Token program"
+                          }
+                        }
+                      ],
+                      "text": "Token program"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Token program",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-name",
+                              "parts": [
+                                {
+                                  "text": "Token program",
+                                  "value": {
+                                    "type": "text",
+                                    "value": "Token program"
+                                  }
+                                }
+                              ],
+                              "text": "Token program"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                            "is_self": false,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "Toke…Q5DA"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Token program (Toke…Q5DA)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": ", depositing "
+              },
+              {
+                "text": "0.000754475 SOL",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 9,
+                      "description": null,
+                      "id": "native",
+                      "symbol": "SOL",
+                      "trust": "fact"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "754475",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "0.000754475 "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        }
+                      ],
+                      "text": "0.000754475 SOL"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " unless it already exists"
+              }
+            ],
+            "text": "Create Your USDC account (4Pus…gpZ8), managed by Token program (Toke…Q5DA), depositing 0.000754475 SOL unless it already exists"
+          },
+          "type": "create",
+          "value": {
+            "account": {
+              "address": "4PusLnTYexjqGnHofx85uCymgdGc4QYmNhzKwtJjgpZ8",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-token",
+                "parts": [
+                  {
+                    "text": "Your "
+                  },
+                  {
+                    "text": "USDC",
+                    "value": {
+                      "type": "text",
+                      "value": "USDC"
+                    }
+                  },
+                  {
+                    "text": " account"
+                  }
+                ],
+                "text": "Your USDC account"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your USDC account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-token",
+                        "parts": [
+                          {
+                            "text": "Your "
+                          },
+                          {
+                            "text": "USDC",
+                            "value": {
+                              "type": "text",
+                              "value": "USDC"
+                            }
+                          },
+                          {
+                            "text": " account"
+                          }
+                        ],
+                        "text": "Your USDC account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "4PusLnTYexjqGnHofx85uCymgdGc4QYmNhzKwtJjgpZ8",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "4Pus…gpZ8"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your USDC account (4Pus…gpZ8)"
+              }
+            },
+            "deposit": {
+              "asset": {
+                "decimals": 9,
+                "description": null,
+                "id": "native",
+                "symbol": "SOL",
+                "trust": "fact"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "754475",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "0.000754475 "
+                  },
+                  {
+                    "text": "SOL",
+                    "value": {
+                      "type": "text",
+                      "value": "SOL"
+                    }
+                  }
+                ],
+                "text": "0.000754475 SOL"
+              }
+            },
+            "if_missing": true,
+            "not_returned": false,
+            "owner": {
+              "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "is_self": false,
+              "label": {
+                "id": "accounts-name",
+                "parts": [
+                  {
+                    "text": "Token program",
+                    "value": {
+                      "type": "text",
+                      "value": "Token program"
+                    }
+                  }
+                ],
+                "text": "Token program"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Token program",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-name",
+                        "parts": [
+                          {
+                            "text": "Token program",
+                            "value": {
+                              "type": "text",
+                              "value": "Token program"
+                            }
+                          }
+                        ],
+                        "text": "Token program"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                      "is_self": false,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "Toke…Q5DA"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Token program (Toke…Q5DA)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/refresh_reserve-effects-other",
+            "parts": [
+              {
+                "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+              }
+            ],
+            "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+          },
+          "type": "other",
+          "value": {
+            "description": {
+              "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/refresh_reserve-effects-other",
+              "parts": [
+                {
+                  "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+                }
+              ],
+              "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/refresh_reserve-effects-other",
+            "parts": [
+              {
+                "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+              }
+            ],
+            "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+          },
+          "type": "other",
+          "value": {
+            "description": {
+              "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/refresh_reserve-effects-other",
+              "parts": [
+                {
+                  "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+                }
+              ],
+              "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/refresh_reserve-effects-other",
+            "parts": [
+              {
+                "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+              }
+            ],
+            "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+          },
+          "type": "other",
+          "value": {
+            "description": {
+              "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/refresh_reserve-effects-other",
+              "parts": [
+                {
+                  "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+                }
+              ],
+              "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/refresh_obligation-effects-other",
+            "parts": [
+              {
+                "text": "Recompute the obligation's collateral and debt values; no tokens move"
+              }
+            ],
+            "text": "Recompute the obligation's collateral and debt values; no tokens move"
+          },
+          "type": "other",
+          "value": {
+            "description": {
+              "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/refresh_obligation-effects-other",
+              "parts": [
+                {
+                  "text": "Recompute the obligation's collateral and debt values; no tokens move"
+                }
+              ],
+              "text": "Recompute the obligation's collateral and debt values; no tokens move"
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-fee-own",
+            "parts": [
+              {
+                "text": "You pay a fee of "
+              },
+              {
+                "text": "0.00002 SOL",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 9,
+                      "description": null,
+                      "id": "native",
+                      "symbol": "SOL",
+                      "trust": "fact"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "20000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "0.00002 "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        }
+                      ],
+                      "text": "0.00002 SOL"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "You pay a fee of 0.00002 SOL"
+          },
+          "type": "fee",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 9,
+                "description": null,
+                "id": "native",
+                "symbol": "SOL",
+                "trust": "fact"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "20000",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "0.00002 "
+                  },
+                  {
+                    "text": "SOL",
+                    "value": {
+                      "type": "text",
+                      "value": "SOL"
+                    }
+                  }
+                ],
+                "text": "0.00002 SOL"
+              }
+            },
+            "payer": {
+              "address": "2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-wallet",
+                "parts": [
+                  {
+                    "text": "Your wallet"
+                  }
+                ],
+                "text": "Your wallet"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your wallet",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-wallet",
+                        "parts": [
+                          {
+                            "text": "Your wallet"
+                          }
+                        ],
+                        "text": "Your wallet"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "2P5t…sPxW"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your wallet (2P5t…sPxW)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-recent-blockhash",
+            "parts": [
+              {
+                "text": "Valid for about a minute (recent blockhash)"
+              }
+            ],
+            "text": "Valid for about a minute (recent blockhash)"
+          },
+          "type": "lifetime",
+          "value": {
+            "type": "recent_blockhash"
+          }
+        }
+      ],
+      "findings": [],
+      "locale": {
+        "asked": [],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": {
+        "digest": "00aceb9aa518bff00dfe2464dfe370cd22dc63e59126a1521d38557ae97a3612",
+        "format": "solana v0"
+      },
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/glossary-deposit",
+                "parts": [
+                  {
+                    "text": "What you put into the reserve. It earns interest and backs what you borrow."
+                  }
+                ],
+                "text": "What you put into the reserve. It earns interest and backs what you borrow."
+              },
+              "label": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/deposit_reserve_liquidity_and_obligation_collateral_v2-fields-args_liquidity_amount",
+                "parts": [
+                  {
+                    "text": "Deposit"
+                  }
+                ],
+                "text": "Deposit"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                    "symbol": "USDC",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "4635286750",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "4,635.28675 "
+                      },
+                      {
+                        "text": "USDC",
+                        "value": {
+                          "type": "text",
+                          "value": "USDC"
+                        }
+                      }
+                    ],
+                    "text": "4,635.28675 USDC"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/glossary-obligation",
+                "parts": [
+                  {
+                    "text": "Your account with Kamino Lend: what you have deposited and what you owe."
+                  }
+                ],
+                "text": "Your account with Kamino Lend: what you have deposited and what you owe."
+              },
+              "label": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/deposit_reserve_liquidity_and_obligation_collateral_v2-fields-accounts_deposit_accounts_obligation",
+                "parts": [
+                  {
+                    "text": "Obligation"
+                  }
+                ],
+                "text": "Obligation"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "5iLEgayZ19eL6vGLEtELtCpYrGxZYGL4xEBsxMaYAfFz",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/glossary-reserve",
+                "parts": [
+                  {
+                    "text": "The pool for one token in the market. Deposits go in, loans come out."
+                  }
+                ],
+                "text": "The pool for one token in the market. Deposits go in, loans come out."
+              },
+              "label": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/deposit_reserve_liquidity_and_obligation_collateral_v2-fields-accounts_deposit_accounts_reserve",
+                "parts": [
+                  {
+                    "text": "Reserve"
+                  }
+                ],
+                "text": "Reserve"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "D6q6wuQSrifJKZYpR1M8R4YawnLDtDsMmWM1NbBmgJ59",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/glossary-from_account",
+                "parts": [
+                  {
+                    "text": "The token account the tokens leave. It should be one of yours."
+                  }
+                ],
+                "text": "The token account the tokens leave. It should be one of yours."
+              },
+              "label": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/deposit_reserve_liquidity_and_obligation_collateral_v2-fields-accounts_deposit_accounts_user_source_liquidity",
+                "parts": [
+                  {
+                    "text": "From account"
+                  }
+                ],
+                "text": "From account"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "4PusLnTYexjqGnHofx85uCymgdGc4QYmNhzKwtJjgpZ8",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-token",
+                    "parts": [
+                      {
+                        "text": "Your "
+                      },
+                      {
+                        "text": "USDC",
+                        "value": {
+                          "type": "text",
+                          "value": "USDC"
+                        }
+                      },
+                      {
+                        "text": " account"
+                      }
+                    ],
+                    "text": "Your USDC account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your USDC account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-token",
+                            "parts": [
+                              {
+                                "text": "Your "
+                              },
+                              {
+                                "text": "USDC",
+                                "value": {
+                                  "type": "text",
+                                  "value": "USDC"
+                                }
+                              },
+                              {
+                                "text": " account"
+                              }
+                            ],
+                            "text": "Your USDC account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "4PusLnTYexjqGnHofx85uCymgdGc4QYmNhzKwtJjgpZ8",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "4Pus…gpZ8"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your USDC account (4Pus…gpZ8)"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 7
+            }
+          },
+          "subtitle": {
+            "id": "descriptor-subtitle",
+            "parts": [
+              {
+                "text": "Kamino Lend",
+                "value": {
+                  "type": "text",
+                  "value": "Kamino Lend"
+                }
+              },
+              {
+                "text": " (descriptor reviewed "
+              },
+              {
+                "text": "2026-11-20",
+                "value": {
+                  "type": "text",
+                  "value": "2026-11-20"
+                }
+              },
+              {
+                "text": ", upgradeable by "
+              },
+              {
+                "short": {
+                  "address": "GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                },
+                "text": "GzFg…kzkW"
+              },
+              {
+                "text": ")"
+              }
+            ],
+            "text": "Kamino Lend (descriptor reviewed 2026-11-20, upgradeable by GzFg…kzkW)"
+          },
+          "title": {
+            "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/deposit_reserve_liquidity_and_obligation_collateral_v2-intent",
+            "parts": [
+              {
+                "text": "Deposit collateral"
+              }
+            ],
+            "text": "Deposit collateral"
+          }
+        },
+        {
+          "collapsed": true,
+          "fields": [
+            {
+              "help": {
+                "id": "label-compute-unit-limit.help",
+                "parts": [
+                  {
+                    "text": "How much work the transaction may do. It affects the fee, not what the transaction does."
+                  }
+                ],
+                "text": "How much work the transaction may do. It affects the fee, not what the transaction does."
+              },
+              "label": {
+                "id": "label-compute-unit-limit",
+                "parts": [
+                  {
+                    "text": "Compute unit limit"
+                  }
+                ],
+                "text": "Compute unit limit"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "integer",
+                "value": "213727"
+              }
+            },
+            {
+              "help": {
+                "id": "label-compute-unit-price.help",
+                "parts": [
+                  {
+                    "text": "The tip per unit of work, in millionths of a lamport. With the limit, it sets the priority fee."
+                  }
+                ],
+                "text": "The tip per unit of work, in millionths of a lamport. With the limit, it sets the priority fee."
+              },
+              "label": {
+                "id": "label-compute-unit-price",
+                "parts": [
+                  {
+                    "text": "Compute unit price"
+                  }
+                ],
+                "text": "Compute unit price"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "compute-budget-price",
+                  "parts": [
+                    {
+                      "text": "70,182 micro-lamports per compute unit"
+                    }
+                  ],
+                  "text": "70,182 micro-lamports per compute unit"
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-token-account.help",
+                "parts": [
+                  {
+                    "text": "An account that holds one token for one wallet. A wallet has a separate one for each token it holds."
+                  }
+                ],
+                "text": "An account that holds one token for one wallet. A wallet has a separate one for each token it holds."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Create token account if missing: Token account"
+                  }
+                ],
+                "text": "Create token account if missing: Token account"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "4PusLnTYexjqGnHofx85uCymgdGc4QYmNhzKwtJjgpZ8",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-token",
+                    "parts": [
+                      {
+                        "text": "Your "
+                      },
+                      {
+                        "text": "USDC",
+                        "value": {
+                          "type": "text",
+                          "value": "USDC"
+                        }
+                      },
+                      {
+                        "text": " account"
+                      }
+                    ],
+                    "text": "Your USDC account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your USDC account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-token",
+                            "parts": [
+                              {
+                                "text": "Your "
+                              },
+                              {
+                                "text": "USDC",
+                                "value": {
+                                  "type": "text",
+                                  "value": "USDC"
+                                }
+                              },
+                              {
+                                "text": " account"
+                              }
+                            ],
+                            "text": "Your USDC account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "4PusLnTYexjqGnHofx85uCymgdGc4QYmNhzKwtJjgpZ8",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "4Pus…gpZ8"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your USDC account (4Pus…gpZ8)"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Create token account if missing: Owner"
+                  }
+                ],
+                "text": "Create token account if missing: Owner"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-wallet",
+                    "parts": [
+                      {
+                        "text": "Your wallet"
+                      }
+                    ],
+                    "text": "Your wallet"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your wallet",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-wallet",
+                            "parts": [
+                              {
+                                "text": "Your wallet"
+                              }
+                            ],
+                            "text": "Your wallet"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "2P5t…sPxW"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your wallet (2P5t…sPxW)"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-mint.help",
+                "parts": [
+                  {
+                    "text": "The address that identifies the token itself, as opposed to an account holding some of it."
+                  }
+                ],
+                "text": "The address that identifies the token itself, as opposed to an account holding some of it."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Create token account if missing: Mint"
+                  }
+                ],
+                "text": "Create token account if missing: Mint"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                  "is_self": false,
+                  "label": {
+                    "id": "accounts-mint",
+                    "parts": [
+                      {
+                        "text": "USDC",
+                        "value": {
+                          "type": "text",
+                          "value": "USDC"
+                        }
+                      },
+                      {
+                        "text": " mint"
+                      }
+                    ],
+                    "text": "USDC mint"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "USDC mint",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-mint",
+                            "parts": [
+                              {
+                                "text": "USDC",
+                                "value": {
+                                  "type": "text",
+                                  "value": "USDC"
+                                }
+                              },
+                              {
+                                "text": " mint"
+                              }
+                            ],
+                            "text": "USDC mint"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                          "is_self": false,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "EPjF…Dt1v"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "USDC mint (EPjF…Dt1v)"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-rent-paid-by.help",
+                "parts": [
+                  {
+                    "text": "Who pays the deposit that keeps a new account on chain. It comes back when the account is closed."
+                  }
+                ],
+                "text": "Who pays the deposit that keeps a new account on chain. It comes back when the account is closed."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Create token account if missing: Rent paid by"
+                  }
+                ],
+                "text": "Create token account if missing: Rent paid by"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-wallet",
+                    "parts": [
+                      {
+                        "text": "Your wallet"
+                      }
+                    ],
+                    "text": "Your wallet"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your wallet",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-wallet",
+                            "parts": [
+                              {
+                                "text": "Your wallet"
+                              }
+                            ],
+                            "text": "Your wallet"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "2P5t…sPxW"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your wallet (2P5t…sPxW)"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-token-program.help",
+                "parts": [
+                  {
+                    "text": "The program that manages this token: SPL Token or Token-2022."
+                  }
+                ],
+                "text": "The program that manages this token: SPL Token or Token-2022."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Create token account if missing: Token program"
+                  }
+                ],
+                "text": "Create token account if missing: Token program"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                  "is_self": false,
+                  "label": {
+                    "id": "accounts-name",
+                    "parts": [
+                      {
+                        "text": "Token program",
+                        "value": {
+                          "type": "text",
+                          "value": "Token program"
+                        }
+                      }
+                    ],
+                    "text": "Token program"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Token program",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-name",
+                            "parts": [
+                              {
+                                "text": "Token program",
+                                "value": {
+                                  "type": "text",
+                                  "value": "Token program"
+                                }
+                              }
+                            ],
+                            "text": "Token program"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                          "is_self": false,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "Toke…Q5DA"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Token program (Toke…Q5DA)"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/glossary-reserve",
+                "parts": [
+                  {
+                    "text": "The pool for one token in the market. Deposits go in, loans come out."
+                  }
+                ],
+                "text": "The pool for one token in the market. Deposits go in, loans come out."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Refresh reserve: Reserve"
+                  }
+                ],
+                "text": "Refresh reserve: Reserve"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "37Jk2zkz23vkAYBT66HM2gaqJuNg2nYLsCreQAVt5MWK",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/glossary-reserve",
+                "parts": [
+                  {
+                    "text": "The pool for one token in the market. Deposits go in, loans come out."
+                  }
+                ],
+                "text": "The pool for one token in the market. Deposits go in, loans come out."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Refresh reserve: Reserve"
+                  }
+                ],
+                "text": "Refresh reserve: Reserve"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "d4A2prbA2whesmvHaL88BH6Ewn5N4bTSU2Ze8P6Bc4Q",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/glossary-reserve",
+                "parts": [
+                  {
+                    "text": "The pool for one token in the market. Deposits go in, loans come out."
+                  }
+                ],
+                "text": "The pool for one token in the market. Deposits go in, loans come out."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Refresh reserve: Reserve"
+                  }
+                ],
+                "text": "Refresh reserve: Reserve"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "D6q6wuQSrifJKZYpR1M8R4YawnLDtDsMmWM1NbBmgJ59",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/glossary-obligation",
+                "parts": [
+                  {
+                    "text": "Your account with Kamino Lend: what you have deposited and what you owe."
+                  }
+                ],
+                "text": "Your account with Kamino Lend: what you have deposited and what you owe."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Refresh obligation: Obligation"
+                  }
+                ],
+                "text": "Refresh obligation: Obligation"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "5iLEgayZ19eL6vGLEtELtCpYrGxZYGL4xEBsxMaYAfFz",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-additional-accounts.help",
+                "parts": [
+                  {
+                    "text": "Additional accounts this instruction uses that its reviewed descriptor does not name. It is normal for instructions to need several."
+                  }
+                ],
+                "text": "Additional accounts this instruction uses that its reviewed descriptor does not name. It is normal for instructions to need several."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Refresh obligation: Additional accounts"
+                  }
+                ],
+                "text": "Refresh obligation: Additional accounts"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "descriptor-additional-accounts",
+                  "parts": [
+                    {
+                      "text": "3",
+                      "value": {
+                        "type": "integer",
+                        "value": "3"
+                      }
+                    },
+                    {
+                      "text": ", not named by this descriptor"
+                    }
+                  ],
+                  "text": "3, not named by this descriptor"
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "housekeeping"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-also",
+            "parts": [
+              {
+                "text": "Also"
+              }
+            ],
+            "text": "Also"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "label-fee-payer.help",
+                "parts": [
+                  {
+                    "text": "The account that pays the fee: the first signer."
+                  }
+                ],
+                "text": "The account that pays the fee: the first signer."
+              },
+              "label": {
+                "id": "label-fee-payer",
+                "parts": [
+                  {
+                    "text": "Fee payer"
+                  }
+                ],
+                "text": "Fee payer"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-wallet",
+                    "parts": [
+                      {
+                        "text": "Your wallet"
+                      }
+                    ],
+                    "text": "Your wallet"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your wallet",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-wallet",
+                            "parts": [
+                              {
+                                "text": "Your wallet"
+                              }
+                            ],
+                            "text": "Your wallet"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "2P5t…sPxW"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your wallet (2P5t…sPxW)"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "signers"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-signers",
+            "parts": [
+              {
+                "text": "Signers"
+              }
+            ],
+            "text": "Signers"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "label-total.help",
+                "parts": [
+                  {
+                    "text": "What the network charges for this transaction. The fee payer pays it whether the transaction succeeds or fails."
+                  }
+                ],
+                "text": "What the network charges for this transaction. The fee payer pays it whether the transaction succeeds or fails."
+              },
+              "label": {
+                "id": "label-total",
+                "parts": [
+                  {
+                    "text": "Total"
+                  }
+                ],
+                "text": "Total"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "SOL",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "20000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.00002 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "0.00002 SOL"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-base.help",
+                "parts": [
+                  {
+                    "text": "The flat part of the fee: the network charges it per signature."
+                  }
+                ],
+                "text": "The flat part of the fee: the network charges it per signature."
+              },
+              "label": {
+                "id": "label-base",
+                "parts": [
+                  {
+                    "text": "Base"
+                  }
+                ],
+                "text": "Base"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "SOL",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "5000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.000005 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "0.000005 SOL"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-priority.help",
+                "parts": [
+                  {
+                    "text": "A tip the site added so validators take the transaction sooner. It is optional, and it is yours to pay."
+                  }
+                ],
+                "text": "A tip the site added so validators take the transaction sooner. It is optional, and it is yours to pay."
+              },
+              "label": {
+                "id": "label-priority",
+                "parts": [
+                  {
+                    "text": "Priority"
+                  }
+                ],
+                "text": "Priority"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "SOL",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "15000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.000015 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "0.000015 SOL"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-priority-basis.help",
+                "parts": [
+                  {
+                    "text": "How the tip was computed: the price per unit of work, times the work the transaction asked to be allowed."
+                  }
+                ],
+                "text": "How the tip was computed: the price per unit of work, times the work the transaction asked to be allowed."
+              },
+              "label": {
+                "id": "label-priority-basis",
+                "parts": [
+                  {
+                    "text": "Priority basis"
+                  }
+                ],
+                "text": "Priority basis"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "explain-priority-basis",
+                  "parts": [
+                    {
+                      "text": "70,182 micro-lamports per compute unit × 213,727 compute units requested"
+                    }
+                  ],
+                  "text": "70,182 micro-lamports per compute unit × 213,727 compute units requested"
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-rent-deposits.help",
+                "parts": [
+                  {
+                    "text": "SOL locked to keep the accounts this transaction creates on chain. It is a deposit, not a fee: closing an account returns it to whoever closes it."
+                  }
+                ],
+                "text": "SOL locked to keep the accounts this transaction creates on chain. It is a deposit, not a fee: closing an account returns it to whoever closes it."
+              },
+              "label": {
+                "id": "label-rent-deposits",
+                "parts": [
+                  {
+                    "text": "Rent deposits"
+                  }
+                ],
+                "text": "Rent deposits"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "explain-rent",
+                  "parts": [
+                    {
+                      "text": "up to "
+                    },
+                    {
+                      "text": "0.000754475 SOL",
+                      "value": {
+                        "type": "amount",
+                        "value": {
+                          "asset": {
+                            "decimals": 9,
+                            "description": null,
+                            "id": "native",
+                            "symbol": "SOL",
+                            "trust": "fact"
+                          },
+                          "bound": "exact",
+                          "note": null,
+                          "note_words": null,
+                          "units": "754475",
+                          "words": {
+                            "id": "amount",
+                            "parts": [
+                              {
+                                "text": "0.000754475 "
+                              },
+                              {
+                                "text": "SOL",
+                                "value": {
+                                  "type": "text",
+                                  "value": "SOL"
+                                }
+                              }
+                            ],
+                            "text": "0.000754475 SOL"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "text": ", if the account this transaction creates when missing does not exist yet; refunded to whoever closes the account"
+                    }
+                  ],
+                  "text": "up to 0.000754475 SOL, if the account this transaction creates when missing does not exist yet; refunded to whoever closes the account"
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "fees"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-fee",
+            "parts": [
+              {
+                "text": "Fee"
+              }
+            ],
+            "text": "Fee"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "label-expires.help",
+                "parts": [
+                  {
+                    "text": "How long the signature can be used. About a minute is normal; a durable nonce keeps it usable until the nonce is advanced."
+                  }
+                ],
+                "text": "How long the signature can be used. About a minute is normal; a durable nonce keeps it usable until the nonce is advanced."
+              },
+              "label": {
+                "id": "label-expires",
+                "parts": [
+                  {
+                    "text": "Expires"
+                  }
+                ],
+                "text": "Expires"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "explain-expires-soon",
+                  "parts": [
+                    {
+                      "text": "in about a minute (recent blockhash)"
+                    }
+                  ],
+                  "text": "in about a minute (recent blockhash)"
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "lifetime"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-validity",
+            "parts": [
+              {
+                "text": "Validity"
+              }
+            ],
+            "text": "Validity"
+          }
+        }
+      ],
+      "summary": {
+        "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/deposit_reserve_liquidity_and_obligation_collateral_v2-summary",
+        "parts": [
+          {
+            "text": "Deposit "
+          },
+          {
+            "text": "4,635.28675 USDC",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 6,
+                  "description": null,
+                  "id": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                  "symbol": "USDC",
+                  "trust": "verified"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "4635286750",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "4,635.28675 "
+                    },
+                    {
+                      "text": "USDC",
+                      "value": {
+                        "type": "text",
+                        "value": "USDC"
+                      }
+                    }
+                  ],
+                  "text": "4,635.28675 USDC"
+                }
+              }
+            }
+          },
+          {
+            "text": " into Kamino Lend as collateral"
+          }
+        ],
+        "text": "Deposit 4,635.28675 USDC into Kamino Lend as collateral"
+      },
+      "verdict": "ok"
+    },
+    "policy": {
+      "hash": "ac5aa5ecd19b31dc68befd9c541d4eabca0d5ac4b51abed555b22dc1e86cd5c6",
+      "schema": "signlens-policy/1"
+    },
+    "program_accounts": [],
+    "reasons": [],
+    "schema": "signlens-check/1",
+    "unjudged": [
+      1,
+      3,
+      4,
+      5,
+      6
+    ]
+  }
+}
