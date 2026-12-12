@@ -319,7 +319,7 @@ const FAQ: { id: string; name: string; questions: [string, string, string | Html
             [
                 'api',
                 'Is there an API? Can a wallet use SignLens without the extension?',
-                html`Yes. The engine behind the extension answers on a free API, with no key: send a transaction to <code>${API.replace('https://', '')}/v2/explain</code> and get the verdict, the summary, the findings and the effects as JSON. It can also run inside a wallet, with no network access, by agreement. <a href="/for-wallets">SignLens for wallets</a> has an example to paste, and <a href="/api">the API reference</a> the fields and limits.`,
+                html`Yes. Try the engine behind the extension through the public API, with no key: send a transaction to <code>${API.replace('https://', '')}/v2/explain</code> and get the verdict, the summary, the findings and the effects as JSON. For production, wallets use a dedicated API or build the engine into the wallet, where it runs with no network access, by agreement. <a href="/for-wallets">SignLens for wallets</a> has an example to paste, and <a href="/api">the API reference</a> the fields and limits.`,
             ],
             [
                 'srfc-39-enough',

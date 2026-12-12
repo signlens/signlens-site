@@ -152,7 +152,7 @@ function codes(list: string): Html[] {
 export function forAgentsPage(): Page {
     const denied = check(DENIED);
     const body = html`<h1>SignLens for agents</h1>
-<p class="lead">SignLens checks a Solana transaction that an AI agent is about to sign against a policy the wallet's owner wrote, and answers allow or deny, with the reasons. It reads the transaction as it reads one for a person: every instruction decoded, who receives what, and which accounts are the agent's own. Your agent's code acts on the answer: it signs on allow and stops on deny. The check is one request to a free API, with no key. The policy travels with each request: the API keeps neither it nor the transaction, and holds no key of the wallet's.</p>
+<p class="lead">SignLens checks a Solana transaction that an AI agent is about to sign against a policy the wallet's owner wrote, and answers allow or deny, with the reasons. It reads the transaction as it reads one for a person: every instruction decoded, who receives what, and which accounts are the agent's own. Your agent's code acts on the answer: it signs on allow and stops on deny. The check is one request to an API, open to try with no key. The policy travels with each request: the API keeps neither it nor the transaction, and holds no key of the wallet's.</p>
 <h2 id="policy">What the owner says in a policy</h2>
 <p>An agent signs with nobody reading the wallet's window. Its owner says beforehand what it may do, in a small JSON document that travels with each request:</p>
 <ul>
@@ -181,7 +181,7 @@ export function forAgentsPage(): Page {
 </ul>
 <p>The decision is reproducible: the same transaction and the same policy give the same answer, and every reason points at the effect or the finding it rests on.</p>
 <h2 id="try">Try it</h2>
-<p>Paste the request above into a shell. The check answers at <code>POST ${API}/v2/check</code>, free and with no key, at ten requests a minute for each client IP address. Call it from the code that holds the agent's key, before it signs:</p>
+<p>Paste the request above into a shell. The check answers at <code>POST ${API}/v2/check</code>, open to try with no key, at ten requests a minute for each client IP address. Call it from the code that holds the agent's key, before it signs:</p>
 <ol>
 <li>Build the transaction as you do now, and read the addresses its lookup tables load from your RPC.</li>
 <li>Send it with the owner's policy.</li>
@@ -189,12 +189,12 @@ export function forAgentsPage(): Page {
 </ol>
 <p><a href="/policy-check">The reference</a> has the request's fields, the policy, the answer, every rule and its reason codes.</p>
 <h2 id="contact">Talk to us</h2>
-<p>Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> about higher limits, a program your agent needs, or how the check fits your wallet.</p>`;
+<p>Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> about production use, a program your agent needs, or how the check fits your wallet.</p>`;
     return {
         path: '/for-agents',
         title: 'SignLens for agents: a policy check before an agent signs',
         description:
-            "Send a Solana transaction and the wallet owner's policy; get allow or deny, with reasons, from the engine that explains transactions. Free API, no key.",
+            "Send a Solana transaction and the wallet owner's policy; get allow or deny, with reasons, from the engine that explains transactions. Open to try, no key.",
         updated: UPDATED,
         section: 'agents',
         body,
@@ -273,7 +273,7 @@ export function policyCheckPage(): Page {
 <p>Act on the <code>code</code>. The codes, the policy's fields and the answer's shape are a contract: a change that is not an addition comes as <code>signlens-policy/2</code> or <code>signlens-check/2</code>.</p>
 <h2 id="limits">Limits</h2>
 <ul>
-<li>Ten requests a minute for each client IP address, counted together with explanations. Past that the answer is <code>429</code> with <code>Retry-After</code>. For more, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
+<li>Ten requests a minute for each client IP address, counted together with explanations. Past that the answer is <code>429</code> with <code>Retry-After</code>. For production use, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
 <li>A request is at most 64 KiB.</li>
 <li>An error is <code>{"schema": "signlens-api-error/1", "error": {"code": "…", "message": "…"}}</code>, with status <code>400</code> for a request or a policy the check refuses. Treat anything but a <code>200</code> with <code>"decision": "allow"</code> as a deny.</li>
 </ul>

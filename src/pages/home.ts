@@ -87,7 +87,7 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 <h2 id="for">Who ${NAME} is for</h2>
 <ul class="cards grid doors">
 <li><h3><a href="/install">Using a browser wallet</a></h3><p>A free extension for Chrome, Brave, Edge and Firefox. It explains each request in plain words before Phantom, Backpack, Solflare or another wallet asks you to sign.</p><p><a href="/install">Install it</a>, or <a href="/examples/">see what it shows</a>.</p></li>
-<li><h3><a href="/for-wallets">Building a wallet</a></h3><p>The engine behind the extension, for your own screen: a verdict, the findings and each effect as JSON, from a free API or built into your wallet. On ${COVERAGE.date} it fully explained ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed on Solana.</p><p><a href="/for-wallets">${NAME} for wallets</a>, and <a href="/api">the API</a>.</p></li>
+<li><h3><a href="/for-wallets">Building a wallet</a></h3><p>The engine behind the extension, for your own screen: a verdict, the findings and each effect as JSON, from an API or built into your wallet. On ${COVERAGE.date} it fully explained ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed on Solana.</p><p><a href="/for-wallets">${NAME} for wallets</a>, and <a href="/api">the API</a>.</p></li>
 <li><h3><a href="/for-agents">Building an agent</a></h3><p>Before your agent signs, send the transaction and the policy its wallet's owner wrote. The same engine answers allow or deny, with the reasons.</p><p><a href="/for-agents">${NAME} for agents</a>, and <a href="/policy-check">the policy check</a>.</p></li>
 </ul>
 </section>
@@ -135,8 +135,8 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 <p>SignLens is not affiliated with any of these projects; their names are their owners' trademarks.</p>
 </section>
 <section class="band">
-<h2 id="for-wallets">For wallets: the same engine, on a free API</h2>
-<p>The extension is one way to use ${NAME}. The engine behind it is available to wallets: send it what a dapp wants signed, on Solana and, early, on Ethereum and Base, and it answers with a verdict, a summary, the findings and each effect in words, as JSON for your own screen. It answers on a free API with no key, and it runs inside a wallet with no network access, which wallet teams license. The extension is open source so that anyone can check what it does; the engine and its descriptions are ${NAME}'s own work.</p>
+<h2 id="for-wallets">For wallets: the same engine, behind an API or in your wallet</h2>
+<p>The extension is one way to use ${NAME}. The engine behind it is available to wallets: send it what a dapp wants signed, on Solana and, early, on Ethereum and Base, and it answers with a verdict, a summary, the findings and each effect in words, as JSON for your own screen. Try it through the public API, with no key. For production, wallets use a dedicated API or build the engine into the wallet, where it runs with no network access; both are by agreement. The extension is open source so that anyone can check what it does; the engine and its descriptions are ${NAME}'s own work.</p>
 ${comparisonTable()}
 <p class="fine">Measured on ${COVERAGE.date}; Ledger's and sRFC 39's figures are upper bounds. <a href="/coverage">The method and the sample</a>.</p>
 <p><a href="/for-wallets">${NAME} for wallets</a>, <a href="/srfc-39">what a wallet gets that sRFC 39 alone does not give</a>, <a href="/api">the API reference</a>, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>

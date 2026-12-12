@@ -96,7 +96,7 @@ function measured(): string {
 
 export function forWalletsPage(): Page {
     const body = html`<h1>SignLens for wallets</h1>
-<p class="lead">SignLens is a clear-signing engine for wallets. Give it what a dapp asks your user to sign, on Solana and, early, on Ethereum and Base, and it answers with what your wallet can show before the user signs: a verdict, a one-line summary, the findings, and each effect in words, as JSON. A wallet uses it through a free API, with no key and no sign-up, or builds the engine into the wallet, where it runs with no network access.</p>
+<p class="lead">SignLens is a clear-signing engine for wallets. Give it what a dapp asks your user to sign, on Solana and, early, on Ethereum and Base, and it answers with what your wallet can show before the user signs: a verdict, a one-line summary, the findings, and each effect in words, as JSON. Try it through the public API, with no key and no sign-up. In production a wallet uses a dedicated API or builds the engine into the wallet, where it runs with no network access.</p>
 <p>${measured()} (<a href="/coverage">the measurement</a>).</p>
 <h2 id="try">Try it</h2>
 <p>This transaction changes the owner of the signer's USDC account. Nothing leaves the wallet, so a balance preview shows no change. Ask the API about it:</p>
@@ -123,7 +123,7 @@ ${comparisonTable()}
 <h2 id="ways">Two ways to use it</h2>
 <dl class="facts">
 <dt>The API</dt>
-<dd>What the extension itself uses, at <code>${API.replace('https://', '')}</code>. Free to try at ten requests a minute for each client IP address, with no key. Call it from your app or your server. For more than that, write to us. <a href="/api">The API reference</a>.</dd>
+<dd>What the extension itself uses, at <code>${API.replace('https://', '')}</code>. Open to try with no key, at ten requests a minute for each client IP address: call it from your app or your server. For production, a wallet gets a dedicated API with limits and availability by agreement: write to us. <a href="/api">The API reference</a>.</dd>
 <dt>Inside your wallet</dt>
 <dd>The engine is one library with no network access of its own: your wallet hands it the bytes and gets the document back, so nothing leaves the device. It builds as WebAssembly for a browser extension or a desktop app, and as a native library for iOS and Android. Wallet teams license it from SignLens. <a href="/engine">The engine inside a wallet</a>.</dd>
 </dl>
@@ -138,7 +138,7 @@ ${comparisonTable()}
         path: '/for-wallets',
         title: 'SignLens for wallets: a clear-signing engine and API',
         description:
-            'A clear-signing engine for wallets, on Solana and, early, Ethereum and Base: verdict, findings and effects as JSON, from a free API or inside the wallet.',
+            'A clear-signing engine for wallets, on Solana and, early, Ethereum and Base: verdict, findings and effects as JSON, from an API or inside the wallet.',
         updated: UPDATED,
         section: 'wallets',
         body,
@@ -179,7 +179,7 @@ export function enginePage(): Page {
 <dd>The engine runs in the app that talks to the device, on the desktop, the phone or in the browser, and explains the transaction before the app sends it to the device.</dd>
 </dl>
 <h2 id="same">The same answer as the API</h2>
-<p>The engine built into a wallet and the engine behind <code>${API.replace('https://', '')}</code> are the same: the document is <code>signlens-explanation/2</code> either way, with the same verdicts, finding codes and wording, in English or in Simplified Chinese. A team can build against <a href="/api">the free API</a> first and move the engine into the wallet later without changing what its screen reads.</p>
+<p>The engine built into a wallet and the engine behind <code>${API.replace('https://', '')}</code> are the same: the document is <code>signlens-explanation/2</code> either way, with the same verdicts, finding codes and wording, in English or in Simplified Chinese. A team can build against <a href="/api">the public API</a> first and move the engine into the wallet later without changing what its screen reads.</p>
 <p>It explains Solana transactions and messages, and, early, Ethereum and Base requests. ${measured()} (<a href="/coverage">the measurement</a>).</p>
 <h2 id="chain">What the wallet reads from the chain</h2>
 <p>The engine reads no network, so the wallet gives it what the signed bytes refer to and the wallet already reads from its RPC: the addresses a Solana transaction's lookup tables load, the token accounts among its accounts, a simulation if the wallet ran one. Each is checked against the bytes, not trusted: <a href="/api#explain">the request's fields</a>.</p>
