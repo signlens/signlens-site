@@ -128,6 +128,8 @@ Measured on ${c.date}, on ${c.sample} transactions ordinary users signed on Sola
 
 Every page is also Markdown: the links below are, and any page answers Markdown to a request with \`Accept: text/markdown\`. The whole site as one Markdown file: ${ORIGIN}/llms-full.txt
 
+SignLens is built and operated by Boris Onchev, a software engineer with more than ten years of experience, whose work includes a fork of the Trezor firmware and an app for Ledger devices (https://github.com/OBorce). Contact: ${CONTACT_EMAIL}
+
 ## For people with a browser wallet
 
 The SignLens extension is free and open source. Dapps connect it like a wallet; it explains each request in its own window, with a verdict (OK, Warning or Blocked), a one-line summary, the findings and what the transaction does, and then passes the request, unchanged, to the user's own wallet, which asks for the signature as usual.

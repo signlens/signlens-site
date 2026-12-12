@@ -217,6 +217,11 @@ const FAQ: { id: string; name: string; questions: [string, string, string | Html
                 'Is SignLens in my language?',
                 'The extension and its explanations are in English and in Simplified Chinese, reviewed in full by a native speaker. SignLens uses Chinese when your browser asks for it, and English otherwise, unless you choose one under "Language" on the setup page or at the top of the settings in the popup. An explanation in Chinese has a "Show in English" button, to read it against the English.',
             ],
+            [
+                'who',
+                'Who makes SignLens?',
+                html`SignLens is built and operated by Boris Onchev, a software engineer with more than ten years of experience, whose work includes a fork of the Trezor firmware and an app for Ledger devices. Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>, or see <a href="https://github.com/OBorce">github.com/OBorce</a>.`,
+            ],
         ],
     },
     {
