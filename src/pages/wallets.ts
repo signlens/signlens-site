@@ -10,7 +10,7 @@ import { API, CONTACT_EMAIL, REPOSITORY } from '../site.ts';
 import { comparisonTable } from './coverage.ts';
 
 /** When the section's pages were last rewritten. */
-const UPDATED = '2026-12-10';
+const UPDATED = '2026-12-13';
 
 /** The transaction the examples ask about: an owner change, which a balance preview shows nothing of. */
 const EXAMPLE = 'token-account-handed-over';
@@ -310,7 +310,7 @@ export function apiPage(): Page {
 <p>A document with <code>"schema": "signlens-explanation/2"</code>:</p>
 <pre tabindex="0" aria-label="The answer">${answer()}</pre>
 <dl class="facts">
-<dt><code>verdict</code></dt><dd><code>ok</code>, <code>warn</code> or <code>block</code>. Block means a critical finding, or an instruction the engine cannot explain, such as one of a program it has no description of.</dd>
+<dt><code>verdict</code></dt><dd><code>ok</code>, <code>warn</code> or <code>block</code>, from the most severe finding: <code>ok</code> with nothing above <code>info</code>, <code>warn</code> with a <code>warning</code> or a <code>high</code> finding, <code>block</code> with a <code>critical</code> one or with an instruction the engine cannot explain, such as one of a program it has no description of.</dd>
 <dt><code>summary</code></dt><dd>One line saying what the transaction does.</dd>
 <dt><code>findings</code></dt><dd>What the user should read before signing, each with a stable <code>code</code> and a <code>severity</code>: <code>critical</code>, <code>high</code>, <code>warning</code> or <code>info</code>.</dd>
 <dt><code>effects</code></dt><dd>What the transaction does, as sentences and as values: what is sent, received, approved, created, closed or handed over.</dd>

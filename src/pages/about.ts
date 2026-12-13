@@ -33,6 +33,7 @@ export function howItWorksPage(): Page {
 <li><b class="badge verdict-block">Blocked</b>: something critical, or an instruction SignLens cannot explain, such as one of an <a href="/warnings/unknown-program">unknown program</a>. SignLens refuses it unless you choose "Continue anyway" and confirm.</li>
 <li><b class="badge verdict-block">Error</b>: no explanation, because the API was away or refused. Nothing is known about the transaction, so it is treated as blocked, never as a pass. "Try again" asks once more while the request waits.</li>
 </ul>
+<p id="severity">The verdict follows the most severe finding. Each finding is marked Info, Warning, High or Critical. With nothing above Info the verdict is OK; a Warning or a High finding makes it Warning; a Critical finding makes it Blocked. An <a href="/warnings/unlimited-token-approval">unlimited approval</a> is a High finding, so its verdict is Warning; an <a href="/warnings/token-account-owner-change">owner change</a> is Critical, so it is Blocked.</p>
 <h2>Where the words come from</h2>
 <p>Each program SignLens explains has a reviewed description of its instructions, built from the program's published interface and checked against real mainnet transactions. The badge marks a token or an account SignLens knows by its address, from a verified token list or by deriving it, not by the name it gives itself. The engine words every sentence, in English, or in Simplified Chinese, reviewed by a native speaker, when your browser asks for it. A simulation is a claim by the Solana node that ran it: SignLens holds it against the decoded instructions, and more leaving than they state is a finding.</p>
 <h2>What runs where</h2>
@@ -77,7 +78,7 @@ ${shown('raydium-clmm-open-position')}
         title: 'How SignLens works: clear signing for any Solana wallet',
         description:
             'Dapps connect SignLens like a wallet, but it holds no keys: it explains each request in its own window, then passes it unchanged to your real wallet.',
-        updated: '2026-12-10',
+        updated: '2026-12-13',
         body,
     };
 }
@@ -286,7 +287,7 @@ const FAQ: { id: string; name: string; questions: [string, string, string | Html
             [
                 'stop-drainer',
                 'Can SignLens stop a wallet drainer?',
-                html`It reads each transaction before your wallet signs it. Changing the owner of your account is flagged as critical and blocks the request; an unlimited approval is a High finding; and a custom drainer program is blocked as unknown because SignLens has no reviewed description of it (as in <a href="/incidents/owner-change-phishing-2025">the November 2025 case</a>). It cannot help when a seed phrase or a key is stolen, which needs no signature, or when the computer itself is compromised.`,
+                html`It reads each transaction before your wallet signs it. Changing the owner of your account is flagged as critical and blocks the request; an unlimited approval is a High finding, which makes <a href="/how-it-works#severity">the verdict</a> Warning; and a custom drainer program is blocked as unknown because SignLens has no reviewed description of it (as in <a href="/incidents/owner-change-phishing-2025">the November 2025 case</a>). It cannot help when a seed phrase or a key is stolen, which needs no signature, or when the computer itself is compromised.`,
             ],
             [
                 'unknown',
@@ -382,7 +383,7 @@ ${FAQ.map((section) => html`<h2 id="${section.id}">${section.name}</h2>${section
         title: 'SignLens FAQ: clear signing for Solana, explained',
         description:
             'Is SignLens a wallet? Which wallets does it work with? What is blind signing? What does it send to its server? Answers about SignLens.',
-        updated: '2026-12-10',
+        updated: '2026-12-13',
         body,
         jsonLd: {
             '@context': 'https://schema.org',
