@@ -25,7 +25,7 @@ const LISTED_PROGRAMS: [string, string][] = [
     ['Kamino Lend', 'KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD'],
 ];
 
-const UPDATED = '2026-12-12';
+const UPDATED = '2026-12-13';
 
 interface Check {
     schema: string;
@@ -197,7 +197,7 @@ export function forAgentsPage(): Page {
 <ol>
 <li>Build the transaction as you do now, and read the addresses its lookup tables load from your RPC.</li>
 <li>Send it with the owner's policy.</li>
-<li>Sign when the <code>decision</code> is <code>allow</code>. On <code>deny</code>, or on anything but a <code>200</code>, do not sign; the reasons say what to tell the owner.</li>
+<li>Sign when the <code>decision</code> is <code>allow</code>. On <code>deny</code>, on anything but a <code>200</code>, and when the request times out or cannot reach the API, do not sign; the reasons of a deny say what to tell the owner.</li>
 </ol>
 <p><a href="/policy-check">The reference</a> has the request's fields, the policy, the answer, every rule and its reason codes.</p>
 <h2 id="contact">Talk to us</h2>
@@ -228,6 +228,8 @@ export function policyCheckPage(): Page {
 <dt><code>token_accounts</code>, <code>simulation</code>, <code>accounts</code>, <code>locale</code></dt><dd>As for <a href="/api#explain">an explanation</a>.</dd>
 </dl>
 <p>The agent's wallets and the recipients are the policy's, so <code>own_keys</code> and <code>contacts</code> are not sent.</p>
+<p>A request for a transaction that uses lookup tables, with the addresses they load. It is the one behind <a href="#token-caps">the policy with a token cap</a> below:</p>
+<pre tabindex="0" aria-label="A request with loaded addresses">${curl(LENDING)}</pre>
 <h2 id="policy">The policy</h2>
 <pre tabindex="0" aria-label="A policy">${policyOf(ALLOWED)}</pre>
 <div class="table stack"><table role="table">
@@ -292,7 +294,7 @@ export function policyCheckPage(): Page {
 <ul>
 <li>Ten requests a minute for each client IP address, counted together with explanations. Past that the answer is <code>429</code> with <code>Retry-After</code>. For production use, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
 <li>A request is at most 64 KiB.</li>
-<li>An error is <code>{"schema": "signlens-api-error/1", "error": {"code": "…", "message": "…"}}</code>, with status <code>400</code> for a request or a policy the check refuses. Treat anything but a <code>200</code> with <code>"decision": "allow"</code> as a deny.</li>
+<li>An error is <code>{"schema": "signlens-api-error/1", "error": {"code": "…", "message": "…"}}</code>, with status <code>400</code> for a request or a policy the check refuses. Treat anything but a <code>200</code> with <code>"decision": "allow"</code> as a deny, a request that times out or cannot reach the API included: the agent does not sign.</li>
 </ul>
 <h2 id="kept">What is kept</h2>
 <p>The API keeps no policy and no transaction: the policy travels with each request, and there is no account to hold one. What is kept is one log line for each request: the time, the decision, the reason codes, a hash of the policy as judged, the verdict, the finding codes, the program names and a hash of the transaction's message. It holds nothing the policy says, no wallet, recipient, program list or cap, and never the transaction's bytes or an address. <a href="/privacy#policy-check">The privacy page</a> has the rest.</p>`;
