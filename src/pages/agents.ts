@@ -200,6 +200,9 @@ export function forAgentsPage(): Page {
 <li>Sign when the <code>decision</code> is <code>allow</code>. On <code>deny</code>, on anything but a <code>200</code>, and when the request times out or cannot reach the API, do not sign; the reasons of a deny say what to tell the owner.</li>
 </ol>
 <p><a href="/policy-check">The reference</a> has the request's fields, the policy, the answer, every rule and its reason codes.</p>
+<h2 id="where">Where the call sits</h2>
+<p>The call goes in the code that signs, just before it signs. When a wallet provider holds the agent's key, that is the code that asks the provider for a signature: it sends the transaction to the check first, and asks for the signature only on an allow.</p>
+<p>Keep that code, and the policy it sends, in a service of your own that the model cannot change: the model proposes a transaction, the service checks it and signs it. The owner writes the policy there, and the <code>policy.hash</code> in each answer says which policy was judged.</p>
 <h2 id="contact">Talk to us</h2>
 <p>Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> about a program your agent needs or how the check fits your wallet. For production, an agent team gets a dedicated API, with limits and availability by agreement.</p>`;
     return {
