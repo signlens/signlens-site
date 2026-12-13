@@ -11,7 +11,7 @@ ${installButtons()}
 <h2>Then connect through SignLens</h2>
 <ol>
 <li>A new install opens a setup page in a tab of its own: add your wallet addresses there, so that explanations can say "you", and pin SignLens to the toolbar.</li>
-<li>In a dapp, choose <b>SignLens</b> when it asks you to connect a wallet, not your wallet itself. SignLens connects, in turn, to your own wallet in the same page; when the page has several, it asks you once which one, and keeps your choice. In an Ethereum dapp SignLens is in the wallet list the same way, beside MetaMask or Rabby, and passes each request on to the Ethereum wallet you chose.</li>
+<li>In a dapp, choose <b>SignLens</b> when it asks you to connect a wallet, not your wallet itself. SignLens connects, in turn, to your own wallet in the same page; when the page has several, it asks you once which one, and keeps your choice. In an Ethereum dapp SignLens is in the wallet list the same way, beside MetaMask or Rabby, and passes each request on to the Ethereum wallet you chose. To sign on Ethereum with MetaMask while Phantom or Backpack is your Solana wallet, choose MetaMask under "Pass Ethereum requests to", in the Ethereum group of SignLens's settings.</li>
 <li>From then on every request opens the SignLens window first. Continue, and your wallet asks you as usual.</li>
 </ol>
 <p>If you turn off "Show the explanation and ask first" in the settings, only the requests SignLens would refuse open the window; the rest go straight on to your wallet.</p>
@@ -26,7 +26,7 @@ ${installButtons()}
         path: '/install',
         title: 'Install SignLens for Chrome and Firefox',
         description: `Install the SignLens ${VERSION} beta from the Chrome Web Store for Chrome, Brave and Edge, or from Firefox Add-ons, and connect it in front of your wallet.`,
-        updated: '2026-12-10',
+        updated: '2026-12-13',
         body,
     };
 }
