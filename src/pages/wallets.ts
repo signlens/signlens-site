@@ -29,6 +29,30 @@ export function answer(): string {
     return short(load(EXAMPLE).recording.explanation as unknown as Record<string, unknown>);
 }
 
+/** The same answer whole, as it was recorded. */
+function wholeAnswer(): string {
+    return JSON.stringify(load(EXAMPLE).recording.explanation, null, 2);
+}
+
+/** Every error the explain and check endpoints answer: the status, the code, and when. */
+const ERRORS: [string, string, string][] = [
+    ['400', 'json', 'The body is not JSON, lacks a required field, or has a field the API does not know.'],
+    ['400', 'request', 'A field holds a value it does not take; the message names the field by its place.'],
+    ['400', 'key', 'An address that is not a base58 public key of 32 bytes.'],
+    ['400', 'transaction', 'The transaction is not base64, is empty or over 4,096 bytes, or is not a well-formed Solana transaction.'],
+    ['400', 'too_large', 'The transaction is well formed but larger than the network accepts, so it cannot be sent as built.'],
+    ['400', 'lookup_tables', "The loaded addresses sent do not match in number what the transaction's lookup tables load."],
+    ['400', 'undecodable', "An Ethereum or Base request that signs or sends nothing, or whose parameters are not its method's."],
+    ['400', 'policy', 'For <code>/v2/check</code>: the policy is not a <code>signlens-policy/1</code> document.'],
+    ['400, 411, 413', 'body', 'The body could not be read, has no <code>Content-Length</code>, or is over 64 KiB.'],
+    ['404', 'path', 'No such path.'],
+    ['405', 'method', 'The path takes the other method.'],
+    ['415', 'content_type', 'A <code>POST</code> without <code>Content-Type: application/json</code>.'],
+    ['429', 'rate', 'Past the limit; <code>Retry-After</code> says when to ask again.'],
+    ['500', 'engine', 'The engine failed to answer.'],
+    ['503', 'busy', 'Every worker is busy; <code>Retry-After</code> says when to ask again.'],
+];
+
 /** Why a wallet that reads display rules itself does not get the same result; the home page and the FAQ say it shorter. */
 export const WHY_NOT_ALONE: [string, string][] = [
     [
@@ -319,6 +343,7 @@ export function apiPage(): Page {
 <dt><code>raw.digest</code></dt><dd>The SHA-256 of the message that was explained, to check that the answer is about the bytes you sent.</dd>
 </dl>
 <p>Each message has its <code>text</code> and its <code>parts</code>, in which an amount, a token or an address is a value of its own, so that a wallet can draw it its own way.</p>
+<details class="full"><summary>The whole answer to this request</summary><pre tabindex="0" aria-label="The whole answer">${wholeAnswer()}</pre></details>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Ten explanations a minute for each client IP address, Solana and Ethereum together. Past that the answer is <code>429</code> with <code>Retry-After</code>. For more, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
@@ -327,7 +352,11 @@ export function apiPage(): Page {
 <li>This is a beta. A client must treat anything but a <code>200</code> as "no explanation", never as a pass.</li>
 </ul>
 <h2 id="errors">Errors</h2>
-<p>An error is <code>{"schema": "signlens-api-error/1", "error": {"code": "…", "message": "…"}}</code>, with status <code>400</code> for a request the engine refuses and <code>429</code> for one past a limit. Act on the <code>code</code>; the <code>message</code> is written to be shown.</p>
+<p>An error is <code>{"schema": "signlens-api-error/1", "error": {"code": "…", "message": "…"}}</code>. Act on the <code>code</code>; the <code>message</code> is written to be shown.</p>
+<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Status</th><th scope="col" role="columnheader">Code</th><th scope="col" role="columnheader">When</th></tr></thead>
+<tbody role="rowgroup">${ERRORS.map(([status, code, when]) => html`<tr role="row"><td role="cell" data-label="Status">${status}</td><td role="cell" data-label="Code"><code>${code}</code></td><td role="cell" data-label="When">${html([when] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
+</table></div>
 <h2 id="status">What is running</h2>
 <p><code>GET ${API}/v1/health</code> answers the engine's version, the build, how many programs its descriptions cover and the languages it carries.</p>
 <h2 id="kept">What is kept</h2>
