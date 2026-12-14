@@ -19,6 +19,13 @@ const LENDING = 'agent-check-lending';
 const REPAY = 'agent-check-repay';
 const REPAY_ACCOUNT = 'agent-check-repay-account';
 
+/** Liquidity added to a Meteora DLMM position that already existed, asked about without the position's account and with it. */
+const LIQUIDITY = 'agent-check-liquidity';
+const LIQUIDITY_ACCOUNT = 'agent-check-liquidity-account';
+
+/** What the explanation of that instruction says of the position, which the page quotes. */
+const UNSEEN = 'SignLens cannot see who owns that position';
+
 /** The programs the fuller policy lists, by name. */
 const LISTED_PROGRAMS: [string, string][] = [
     ['System', '11111111111111111111111111111111'],
@@ -38,7 +45,7 @@ interface Check {
     unjudged: unknown[];
     program_accounts: unknown[];
     policy: { schema: string; hash: string };
-    explanation: { schema: string; verdict: string; summary?: { text: string } };
+    explanation: { schema: string; verdict: string; summary?: { text: string }; effects?: { message: { text: string } }[] };
 }
 
 function check(slug: string): Check {
@@ -241,6 +248,14 @@ export function policyCheckPage(): Page {
     const repay = check(REPAY);
     const repayAccount = check(REPAY_ACCOUNT);
     const obligation = repay.reasons[0]?.address ?? '';
+    const liquidity = check(LIQUIDITY);
+    const liquidityAccount = check(LIQUIDITY_ACCOUNT);
+    const position = liquidity.reasons[0]?.address ?? '';
+    for (const answer of [liquidity, liquidityAccount]) {
+        if (!answer.explanation.effects?.some((effect) => effect.message.text.includes(UNSEEN))) {
+            throw new Error('policy check: the explanation no longer says what the page quotes of the position');
+        }
+    }
     const body = html`<h1>The SignLens policy check</h1>
 <p class="lead">The policy check answers one question for the owner of a wallet an AI agent holds: does this Solana transaction, as SignLens explains it, stay inside the policy I wrote? Send the transaction and the policy to <code>POST ${API}/v2/check</code>; the answer is <code>allow</code> or <code>deny</code>, with reasons as stable codes and the explanation they rest on. <a href="/for-agents">What it is for</a>.</p>
 <h2 id="request">The request</h2>
@@ -320,7 +335,7 @@ export function policyCheckPage(): Page {
 <ul>
 <li><b>The program requires the owner to sign</b>, as a Kamino Lend deposit does. The owner is the account that signs, and nothing is asked of you.</li>
 <li><b>The position's address derives from its owner's.</b> The check derives it from the addresses in the transaction.</li>
-<li><b>The position's data names its owner</b>, as a Kamino Lend obligation's does (the program accepts a repayment of anyone's obligation), or the position belongs to whoever holds a token, as a Jupiter Lend position does. You read the accounts and send them in <code>accounts</code>. Without them the answer is <code>beneficiary.unproven</code>, with the position in <code>address</code> and the addresses to read in <code>hint</code>.</li>
+<li><b>The position's data names its owner</b>, as a Kamino Lend obligation's does (the program accepts a repayment of anyone's obligation) and a Meteora DLMM position's does, or the position belongs to whoever holds a token, as a Jupiter Lend position does. You read the accounts and send them in <code>accounts</code>. Without them the answer is <code>beneficiary.unproven</code>, with the position in <code>address</code> and the addresses to read in <code>hint</code>.</li>
 </ul>
 <p>On <code>beneficiary.unproven</code> with a <code>hint</code>, read each address with <code>getAccountInfo</code>, or all of them with <code>getMultipleAccounts</code>, and ask again with <code>accounts</code>. Read it from an RPC you trust, at the time of the check.</p>
 <p id="account-data">What the check requires of each entry of <code>accounts</code>:</p>
@@ -339,6 +354,17 @@ export function policyCheckPage(): Page {
 <pre tabindex="0" aria-label="The accounts field">${accountsOf(REPAY_ACCOUNT)}</pre>
 <pre tabindex="0" aria-label="The answer with the position's account">${answerOf(REPAY_ACCOUNT)}</pre>
 <p>The decision is <code>${repayAccount.decision}</code>: the obligation's data names the policy's wallet as its owner.</p>
+<h4 id="liquidity-without-account">Adding liquidity, asked without the position's account</h4>
+<p>At most 1.146455857 SOL added to a Meteora DLMM position that already existed, which its wallet signed on mainnet, under a policy that lists Meteora DLMM and caps SOL at 2 a transaction:</p>
+<pre tabindex="0" aria-label="The request for the added liquidity">${curl(LIQUIDITY)}</pre>
+<pre tabindex="0" aria-label="The answer without the position's account">${answerOf(LIQUIDITY)}</pre>
+<p>The decision is <code>${liquidity.decision}</code>. Meteora DLMM is listed and the SOL is inside the cap; what is not shown is whose position the liquidity is credited to. The <code>hint</code> names the position, <code>${position}</code>.</p>
+<h4 id="liquidity-with-account">Asked with it</h4>
+<p>The same request with the position's account, as an RPC returned it (the <code>data</code> is cut short here):</p>
+<pre tabindex="0" aria-label="The accounts field">${accountsOf(LIQUIDITY_ACCOUNT)}</pre>
+<pre tabindex="0" aria-label="The answer with the position's account">${answerOf(LIQUIDITY_ACCOUNT)}</pre>
+<p>The decision is <code>${liquidityAccount.decision}</code>: the position's data names the policy's wallet as its owner.</p>
+<p id="explanation-and-check">The explanation inside both of these answers says of the liquidity "${UNSEEN}", as the explanation of <a href="/examples/liquidity#meteora-dlmm-add-liquidity">the same instruction among the examples</a> does. That sentence words the transaction's bytes, which name the position and not its owner, and it is the same whatever accounts are sent. The owner is the check's to settle: it reads the position's account when you send it, and allows the payment when the owner that account names is one of the policy's wallets or recipients.</p>
 <p>A position's owner that is neither a wallet nor a recipient of the policy is <code>beneficiary.not_allowed</code>, with the position in <code>address</code> and whose it is in <code>owner</code>. To let an agent pay into someone's position on purpose, list that owner in <code>recipients</code>.</p>
 <p>A position that the same transaction creates has no data yet, so a payment into it is <code>beneficiary.unproven</code> whatever is sent: a new Meteora DLMM position funded in the transaction that opens it. Open the position in one transaction and fund it in the next. Where nothing in the transaction or in an account establishes the owner, the answer is <code>beneficiary.unproven</code> with no <code>hint</code>.</p>
 <p>Taking out of a position, and an instruction that pays nothing in, are not judged by this rule.</p>

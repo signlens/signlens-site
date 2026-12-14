@@ -1,0 +1,4075 @@
+{
+  "recorded": "2026-12-14",
+  "engine": "the SignLens engine",
+  "answer": {
+    "decision": "deny",
+    "explanation": {
+      "actions": [
+        {
+          "instruction": 3,
+          "summary": {
+            "id": "system-send-summary",
+            "parts": [
+              {
+                "text": "Send "
+              },
+              {
+                "text": "1.146455857 SOL",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 9,
+                      "description": null,
+                      "id": "native",
+                      "symbol": "SOL",
+                      "trust": "fact"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "1146455857",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "1.146455857 "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        }
+                      ],
+                      "text": "1.146455857 SOL"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "Your SOL account (C8RG…gpr7)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                    "is_self": true,
+                    "label": {
+                      "id": "accounts-your-token",
+                      "parts": [
+                        {
+                          "text": "Your "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        },
+                        {
+                          "text": " account"
+                        }
+                      ],
+                      "text": "Your SOL account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your SOL account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-your-token",
+                              "parts": [
+                                {
+                                  "text": "Your "
+                                },
+                                {
+                                  "text": "SOL",
+                                  "value": {
+                                    "type": "text",
+                                    "value": "SOL"
+                                  }
+                                },
+                                {
+                                  "text": " account"
+                                }
+                              ],
+                              "text": "Your SOL account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "C8RG…gpr7"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your SOL account (C8RG…gpr7)"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "Send 1.146455857 SOL to Your SOL account (C8RG…gpr7)"
+          }
+        },
+        {
+          "instruction": 5,
+          "summary": {
+            "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-summary-else-then",
+            "parts": [
+              {
+                "text": "Add "
+              },
+              {
+                "text": "≤ 1.146455857 SOL",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 9,
+                      "description": null,
+                      "id": "So11111111111111111111111111111111111111112",
+                      "symbol": "SOL",
+                      "trust": "verified"
+                    },
+                    "bound": "at_most",
+                    "note": null,
+                    "note_words": null,
+                    "units": "1146455857",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "≤ 1.146455857 "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        }
+                      ],
+                      "text": "≤ 1.146455857 SOL"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " to a Meteora DLMM position"
+              }
+            ],
+            "text": "Add ≤ 1.146455857 SOL to a Meteora DLMM position"
+          }
+        }
+      ],
+      "chain": "solana",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-transfer",
+            "parts": [
+              {
+                "text": "Transfer "
+              },
+              {
+                "text": "1.146455857 SOL",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 9,
+                      "description": null,
+                      "id": "native",
+                      "symbol": "SOL",
+                      "trust": "fact"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "1146455857",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "1.146455857 "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        }
+                      ],
+                      "text": "1.146455857 SOL"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "Your wallet (91Bz…9MEh)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                    "is_self": true,
+                    "label": {
+                      "id": "accounts-your-wallet",
+                      "parts": [
+                        {
+                          "text": "Your wallet"
+                        }
+                      ],
+                      "text": "Your wallet"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your wallet",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-your-wallet",
+                              "parts": [
+                                {
+                                  "text": "Your wallet"
+                                }
+                              ],
+                              "text": "Your wallet"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "91Bz…9MEh"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your wallet (91Bz…9MEh)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "Your SOL account (C8RG…gpr7)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                    "is_self": true,
+                    "label": {
+                      "id": "accounts-your-token",
+                      "parts": [
+                        {
+                          "text": "Your "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        },
+                        {
+                          "text": " account"
+                        }
+                      ],
+                      "text": "Your SOL account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your SOL account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-your-token",
+                              "parts": [
+                                {
+                                  "text": "Your "
+                                },
+                                {
+                                  "text": "SOL",
+                                  "value": {
+                                    "type": "text",
+                                    "value": "SOL"
+                                  }
+                                },
+                                {
+                                  "text": " account"
+                                }
+                              ],
+                              "text": "Your SOL account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "C8RG…gpr7"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your SOL account (C8RG…gpr7)"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "Transfer 1.146455857 SOL from Your wallet (91Bz…9MEh) to Your SOL account (C8RG…gpr7)"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 9,
+                "description": null,
+                "id": "native",
+                "symbol": "SOL",
+                "trust": "fact"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "1146455857",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "1.146455857 "
+                  },
+                  {
+                    "text": "SOL",
+                    "value": {
+                      "type": "text",
+                      "value": "SOL"
+                    }
+                  }
+                ],
+                "text": "1.146455857 SOL"
+              }
+            },
+            "from": {
+              "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-wallet",
+                "parts": [
+                  {
+                    "text": "Your wallet"
+                  }
+                ],
+                "text": "Your wallet"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your wallet",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-wallet",
+                        "parts": [
+                          {
+                            "text": "Your wallet"
+                          }
+                        ],
+                        "text": "Your wallet"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "91Bz…9MEh"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your wallet (91Bz…9MEh)"
+              }
+            },
+            "to": {
+              "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-token",
+                "parts": [
+                  {
+                    "text": "Your "
+                  },
+                  {
+                    "text": "SOL",
+                    "value": {
+                      "type": "text",
+                      "value": "SOL"
+                    }
+                  },
+                  {
+                    "text": " account"
+                  }
+                ],
+                "text": "Your SOL account"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your SOL account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-token",
+                        "parts": [
+                          {
+                            "text": "Your "
+                          },
+                          {
+                            "text": "SOL",
+                            "value": {
+                              "type": "text",
+                              "value": "SOL"
+                            }
+                          },
+                          {
+                            "text": " account"
+                          }
+                        ],
+                        "text": "Your SOL account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "C8RG…gpr7"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your SOL account (C8RG…gpr7)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-send",
+            "parts": [
+              {
+                "text": "You send "
+              },
+              {
+                "text": "≤ 1.146455857 SOL",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 9,
+                      "description": null,
+                      "id": "So11111111111111111111111111111111111111112",
+                      "symbol": "SOL",
+                      "trust": "verified"
+                    },
+                    "bound": "at_most",
+                    "note": null,
+                    "note_words": null,
+                    "units": "1146455857",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "≤ 1.146455857 "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        }
+                      ],
+                      "text": "≤ 1.146455857 SOL"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "Your wallet (91Bz…9MEh)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                    "is_self": true,
+                    "label": {
+                      "id": "accounts-your-wallet",
+                      "parts": [
+                        {
+                          "text": "Your wallet"
+                        }
+                      ],
+                      "text": "Your wallet"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your wallet",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-your-wallet",
+                              "parts": [
+                                {
+                                  "text": "Your wallet"
+                                }
+                              ],
+                              "text": "Your wallet"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "91Bz…9MEh"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your wallet (91Bz…9MEh)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "Meteora DLMM (LBUZ…Pwxo)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+                    "is_self": false,
+                    "label": {
+                      "id": "accounts-name",
+                      "parts": [
+                        {
+                          "text": "Meteora DLMM",
+                          "value": {
+                            "type": "text",
+                            "value": "Meteora DLMM"
+                          }
+                        }
+                      ],
+                      "text": "Meteora DLMM"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Meteora DLMM",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-name",
+                              "parts": [
+                                {
+                                  "text": "Meteora DLMM",
+                                  "value": {
+                                    "type": "text",
+                                    "value": "Meteora DLMM"
+                                  }
+                                }
+                              ],
+                              "text": "Meteora DLMM"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+                            "is_self": false,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "LBUZ…Pwxo"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Meteora DLMM (LBUZ…Pwxo)"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "You send ≤ 1.146455857 SOL from Your wallet (91Bz…9MEh) to Meteora DLMM (LBUZ…Pwxo)"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 9,
+                "description": null,
+                "id": "So11111111111111111111111111111111111111112",
+                "symbol": "SOL",
+                "trust": "verified"
+              },
+              "bound": "at_most",
+              "note": null,
+              "note_words": null,
+              "units": "1146455857",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "≤ 1.146455857 "
+                  },
+                  {
+                    "text": "SOL",
+                    "value": {
+                      "type": "text",
+                      "value": "SOL"
+                    }
+                  }
+                ],
+                "text": "≤ 1.146455857 SOL"
+              }
+            },
+            "from": {
+              "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-wallet",
+                "parts": [
+                  {
+                    "text": "Your wallet"
+                  }
+                ],
+                "text": "Your wallet"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your wallet",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-wallet",
+                        "parts": [
+                          {
+                            "text": "Your wallet"
+                          }
+                        ],
+                        "text": "Your wallet"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "91Bz…9MEh"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your wallet (91Bz…9MEh)"
+              }
+            },
+            "to": {
+              "address": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+              "is_self": false,
+              "label": {
+                "id": "accounts-name",
+                "parts": [
+                  {
+                    "text": "Meteora DLMM",
+                    "value": {
+                      "type": "text",
+                      "value": "Meteora DLMM"
+                    }
+                  }
+                ],
+                "text": "Meteora DLMM"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Meteora DLMM",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-name",
+                        "parts": [
+                          {
+                            "text": "Meteora DLMM",
+                            "value": {
+                              "type": "text",
+                              "value": "Meteora DLMM"
+                            }
+                          }
+                        ],
+                        "text": "Meteora DLMM"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+                      "is_self": false,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "LBUZ…Pwxo"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Meteora DLMM (LBUZ…Pwxo)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-effects-else-then-other",
+            "parts": [
+              {
+                "text": "Credit the liquidity to the position named, spread over its bins as the instruction says; SignLens cannot see who owns that position"
+              }
+            ],
+            "text": "Credit the liquidity to the position named, spread over its bins as the instruction says; SignLens cannot see who owns that position"
+          },
+          "type": "other",
+          "value": {
+            "description": {
+              "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-effects-else-then-other",
+              "parts": [
+                {
+                  "text": "Credit the liquidity to the position named, spread over its bins as the instruction says; SignLens cannot see who owns that position"
+                }
+              ],
+              "text": "Credit the liquidity to the position named, spread over its bins as the instruction says; SignLens cannot see who owns that position"
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-create-deposit-if-missing",
+            "parts": [
+              {
+                "text": "Create "
+              },
+              {
+                "text": "Your SOL account (C8RG…gpr7)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                    "is_self": true,
+                    "label": {
+                      "id": "accounts-your-token",
+                      "parts": [
+                        {
+                          "text": "Your "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        },
+                        {
+                          "text": " account"
+                        }
+                      ],
+                      "text": "Your SOL account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your SOL account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-your-token",
+                              "parts": [
+                                {
+                                  "text": "Your "
+                                },
+                                {
+                                  "text": "SOL",
+                                  "value": {
+                                    "type": "text",
+                                    "value": "SOL"
+                                  }
+                                },
+                                {
+                                  "text": " account"
+                                }
+                              ],
+                              "text": "Your SOL account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "C8RG…gpr7"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your SOL account (C8RG…gpr7)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": ", managed by "
+              },
+              {
+                "text": "Token program (Toke…Q5DA)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                    "is_self": false,
+                    "label": {
+                      "id": "accounts-name",
+                      "parts": [
+                        {
+                          "text": "Token program",
+                          "value": {
+                            "type": "text",
+                            "value": "Token program"
+                          }
+                        }
+                      ],
+                      "text": "Token program"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Token program",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-name",
+                              "parts": [
+                                {
+                                  "text": "Token program",
+                                  "value": {
+                                    "type": "text",
+                                    "value": "Token program"
+                                  }
+                                }
+                              ],
+                              "text": "Token program"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                            "is_self": false,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "Toke…Q5DA"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Token program (Toke…Q5DA)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": ", depositing "
+              },
+              {
+                "text": "0.000754475 SOL",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 9,
+                      "description": null,
+                      "id": "native",
+                      "symbol": "SOL",
+                      "trust": "fact"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "754475",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "0.000754475 "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        }
+                      ],
+                      "text": "0.000754475 SOL"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " unless it already exists"
+              }
+            ],
+            "text": "Create Your SOL account (C8RG…gpr7), managed by Token program (Toke…Q5DA), depositing 0.000754475 SOL unless it already exists"
+          },
+          "type": "create",
+          "value": {
+            "account": {
+              "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-token",
+                "parts": [
+                  {
+                    "text": "Your "
+                  },
+                  {
+                    "text": "SOL",
+                    "value": {
+                      "type": "text",
+                      "value": "SOL"
+                    }
+                  },
+                  {
+                    "text": " account"
+                  }
+                ],
+                "text": "Your SOL account"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your SOL account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-token",
+                        "parts": [
+                          {
+                            "text": "Your "
+                          },
+                          {
+                            "text": "SOL",
+                            "value": {
+                              "type": "text",
+                              "value": "SOL"
+                            }
+                          },
+                          {
+                            "text": " account"
+                          }
+                        ],
+                        "text": "Your SOL account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "C8RG…gpr7"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your SOL account (C8RG…gpr7)"
+              }
+            },
+            "deposit": {
+              "asset": {
+                "decimals": 9,
+                "description": null,
+                "id": "native",
+                "symbol": "SOL",
+                "trust": "fact"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "754475",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "0.000754475 "
+                  },
+                  {
+                    "text": "SOL",
+                    "value": {
+                      "type": "text",
+                      "value": "SOL"
+                    }
+                  }
+                ],
+                "text": "0.000754475 SOL"
+              }
+            },
+            "if_missing": true,
+            "not_returned": false,
+            "owner": {
+              "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "is_self": false,
+              "label": {
+                "id": "accounts-name",
+                "parts": [
+                  {
+                    "text": "Token program",
+                    "value": {
+                      "type": "text",
+                      "value": "Token program"
+                    }
+                  }
+                ],
+                "text": "Token program"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Token program",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-name",
+                        "parts": [
+                          {
+                            "text": "Token program",
+                            "value": {
+                              "type": "text",
+                              "value": "Token program"
+                            }
+                          }
+                        ],
+                        "text": "Token program"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                      "is_self": false,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "Toke…Q5DA"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Token program (Toke…Q5DA)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-close",
+            "parts": [
+              {
+                "text": "Close "
+              },
+              {
+                "text": "Your SOL account (C8RG…gpr7)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                    "is_self": true,
+                    "label": {
+                      "id": "accounts-your-token",
+                      "parts": [
+                        {
+                          "text": "Your "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        },
+                        {
+                          "text": " account"
+                        }
+                      ],
+                      "text": "Your SOL account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your SOL account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-your-token",
+                              "parts": [
+                                {
+                                  "text": "Your "
+                                },
+                                {
+                                  "text": "SOL",
+                                  "value": {
+                                    "type": "text",
+                                    "value": "SOL"
+                                  }
+                                },
+                                {
+                                  "text": " account"
+                                }
+                              ],
+                              "text": "Your SOL account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "C8RG…gpr7"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your SOL account (C8RG…gpr7)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " and send its SOL to "
+              },
+              {
+                "text": "Your wallet (91Bz…9MEh)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                    "is_self": true,
+                    "label": {
+                      "id": "accounts-your-wallet",
+                      "parts": [
+                        {
+                          "text": "Your wallet"
+                        }
+                      ],
+                      "text": "Your wallet"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your wallet",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-your-wallet",
+                              "parts": [
+                                {
+                                  "text": "Your wallet"
+                                }
+                              ],
+                              "text": "Your wallet"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "91Bz…9MEh"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your wallet (91Bz…9MEh)"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "Close Your SOL account (C8RG…gpr7) and send its SOL to Your wallet (91Bz…9MEh)"
+          },
+          "type": "close",
+          "value": {
+            "account": {
+              "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-token",
+                "parts": [
+                  {
+                    "text": "Your "
+                  },
+                  {
+                    "text": "SOL",
+                    "value": {
+                      "type": "text",
+                      "value": "SOL"
+                    }
+                  },
+                  {
+                    "text": " account"
+                  }
+                ],
+                "text": "Your SOL account"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your SOL account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-token",
+                        "parts": [
+                          {
+                            "text": "Your "
+                          },
+                          {
+                            "text": "SOL",
+                            "value": {
+                              "type": "text",
+                              "value": "SOL"
+                            }
+                          },
+                          {
+                            "text": " account"
+                          }
+                        ],
+                        "text": "Your SOL account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "C8RG…gpr7"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your SOL account (C8RG…gpr7)"
+              }
+            },
+            "destination": {
+              "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-wallet",
+                "parts": [
+                  {
+                    "text": "Your wallet"
+                  }
+                ],
+                "text": "Your wallet"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your wallet",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-wallet",
+                        "parts": [
+                          {
+                            "text": "Your wallet"
+                          }
+                        ],
+                        "text": "Your wallet"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "91Bz…9MEh"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your wallet (91Bz…9MEh)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-fee-own",
+            "parts": [
+              {
+                "text": "You pay a fee of "
+              },
+              {
+                "text": "0.000020792 SOL",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 9,
+                      "description": null,
+                      "id": "native",
+                      "symbol": "SOL",
+                      "trust": "fact"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "20792",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "0.000020792 "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        }
+                      ],
+                      "text": "0.000020792 SOL"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "You pay a fee of 0.000020792 SOL"
+          },
+          "type": "fee",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 9,
+                "description": null,
+                "id": "native",
+                "symbol": "SOL",
+                "trust": "fact"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "20792",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "0.000020792 "
+                  },
+                  {
+                    "text": "SOL",
+                    "value": {
+                      "type": "text",
+                      "value": "SOL"
+                    }
+                  }
+                ],
+                "text": "0.000020792 SOL"
+              }
+            },
+            "payer": {
+              "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-wallet",
+                "parts": [
+                  {
+                    "text": "Your wallet"
+                  }
+                ],
+                "text": "Your wallet"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your wallet",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-wallet",
+                        "parts": [
+                          {
+                            "text": "Your wallet"
+                          }
+                        ],
+                        "text": "Your wallet"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "91Bz…9MEh"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your wallet (91Bz…9MEh)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-recent-blockhash",
+            "parts": [
+              {
+                "text": "Valid for about a minute (recent blockhash)"
+              }
+            ],
+            "text": "Valid for about a minute (recent blockhash)"
+          },
+          "type": "lifetime",
+          "value": {
+            "type": "recent_blockhash"
+          }
+        }
+      ],
+      "findings": [],
+      "locale": {
+        "asked": [],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": {
+        "digest": "219c413a26cc0b9b00acbfd04f9dfc74747a25cbc758ba945f457109f51fdeec",
+        "format": "solana legacy"
+      },
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "label-amount",
+                "parts": [
+                  {
+                    "text": "Amount"
+                  }
+                ],
+                "text": "Amount"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "SOL",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "1146455857",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "1.146455857 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "1.146455857 SOL"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "label-from",
+                "parts": [
+                  {
+                    "text": "From"
+                  }
+                ],
+                "text": "From"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-wallet",
+                    "parts": [
+                      {
+                        "text": "Your wallet"
+                      }
+                    ],
+                    "text": "Your wallet"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your wallet",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-wallet",
+                            "parts": [
+                              {
+                                "text": "Your wallet"
+                              }
+                            ],
+                            "text": "Your wallet"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "91Bz…9MEh"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your wallet (91Bz…9MEh)"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "label-to",
+                "parts": [
+                  {
+                    "text": "To"
+                  }
+                ],
+                "text": "To"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-token",
+                    "parts": [
+                      {
+                        "text": "Your "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      },
+                      {
+                        "text": " account"
+                      }
+                    ],
+                    "text": "Your SOL account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your SOL account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-token",
+                            "parts": [
+                              {
+                                "text": "Your "
+                              },
+                              {
+                                "text": "SOL",
+                                "value": {
+                                  "type": "text",
+                                  "value": "SOL"
+                                }
+                              },
+                              {
+                                "text": " account"
+                              }
+                            ],
+                            "text": "Your SOL account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "C8RG…gpr7"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your SOL account (C8RG…gpr7)"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 3
+            }
+          },
+          "subtitle": {
+            "id": "decode-program-verified",
+            "parts": [
+              {
+                "text": "System program",
+                "value": {
+                  "type": "text",
+                  "value": "System program"
+                }
+              }
+            ],
+            "text": "System program"
+          },
+          "title": {
+            "id": "system-transfer-title",
+            "parts": [
+              {
+                "text": "Transfer"
+              }
+            ],
+            "text": "Transfer"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/glossary-deposit",
+                "parts": [
+                  {
+                    "text": "What you put in for liquidity, at most. The pool takes the amounts its current price allows."
+                  }
+                ],
+                "text": "What you put in for liquidity, at most. The pool takes the amounts its current price allows."
+              },
+              "label": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-fields-derived_max_y",
+                "parts": [
+                  {
+                    "text": "Deposit"
+                  }
+                ],
+                "text": "Deposit"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "So11111111111111111111111111111111111111112",
+                    "symbol": "SOL",
+                    "trust": "verified"
+                  },
+                  "bound": "at_most",
+                  "note": null,
+                  "note_words": null,
+                  "units": "1146455857",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "≤ 1.146455857 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "≤ 1.146455857 SOL"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/glossary-position",
+                "parts": [
+                  {
+                    "text": "Your liquidity position: which price bins you provide in, and what it has earned."
+                  }
+                ],
+                "text": "Your liquidity position: which price bins you provide in, and what it has earned."
+              },
+              "label": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-fields-accounts_position",
+                "parts": [
+                  {
+                    "text": "Position"
+                  }
+                ],
+                "text": "Position"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "8SCuC4rfjrYAySaetfUBtdn6EPHiHpZ6cw1G3P3p19P2",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/glossary-pool",
+                "parts": [
+                  {
+                    "text": "The liquidity pool the trade goes through: the reserves of two tokens and the price between them."
+                  }
+                ],
+                "text": "The liquidity pool the trade goes through: the reserves of two tokens and the price between them."
+              },
+              "label": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-fields-accounts_lb_pair",
+                "parts": [
+                  {
+                    "text": "Pool"
+                  }
+                ],
+                "text": "Pool"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "CHcTjbnaBMHQFwyA6KpAqgte9GqvnEvWP5jGzDE7e3At",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/glossary-shape",
+                "parts": [
+                  {
+                    "text": "How the deposit is spread across the bins: spot, curve or bid-ask."
+                  }
+                ],
+                "text": "How the deposit is spread across the bins: spot, curve or bid-ask."
+              },
+              "label": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-fields-args_liquidity_parameter_strategy_parameters_strategy_type",
+                "parts": [
+                  {
+                    "text": "Shape"
+                  }
+                ],
+                "text": "Shape"
+              },
+              "trust": "verified",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/enum-strategy_type-bid_ask_im_balanced",
+                  "parts": [
+                    {
+                      "text": "Bid-ask"
+                    }
+                  ],
+                  "text": "Bid-ask"
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/glossary-lowest_bin",
+                "parts": [
+                  {
+                    "text": "The bottom of the position's price range, as a bin index."
+                  }
+                ],
+                "text": "The bottom of the position's price range, as a bin index."
+              },
+              "label": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-fields-args_liquidity_parameter_strategy_parameters_min_bin_id",
+                "parts": [
+                  {
+                    "text": "Lowest bin"
+                  }
+                ],
+                "text": "Lowest bin"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "integer",
+                "value": "802"
+              }
+            },
+            {
+              "help": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/glossary-highest_bin",
+                "parts": [
+                  {
+                    "text": "The top of the position's price range, as a bin index."
+                  }
+                ],
+                "text": "The top of the position's price range, as a bin index."
+              },
+              "label": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-fields-args_liquidity_parameter_strategy_parameters_max_bin_id",
+                "parts": [
+                  {
+                    "text": "Highest bin"
+                  }
+                ],
+                "text": "Highest bin"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "integer",
+                "value": "804"
+              }
+            },
+            {
+              "help": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/glossary-active_bin_expected",
+                "parts": [
+                  {
+                    "text": "The price bin the site thinks is current. The add fails if the pool has moved further than allowed."
+                  }
+                ],
+                "text": "The price bin the site thinks is current. The add fails if the pool has moved further than allowed."
+              },
+              "label": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-fields-args_liquidity_parameter_active_id",
+                "parts": [
+                  {
+                    "text": "Active bin expected"
+                  }
+                ],
+                "text": "Active bin expected"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "integer",
+                "value": "806"
+              }
+            },
+            {
+              "help": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/glossary-active_bin_may_differ_by",
+                "parts": [
+                  {
+                    "text": "How many bins the current price may have moved since the quote before the add fails."
+                  }
+                ],
+                "text": "How many bins the current price may have moved since the quote before the add fails."
+              },
+              "label": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-fields-args_liquidity_parameter_max_active_bin_slippage",
+                "parts": [
+                  {
+                    "text": "Active bin may differ by"
+                  }
+                ],
+                "text": "Active bin may differ by"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "integer",
+                "value": "10"
+              }
+            },
+            {
+              "help": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/glossary-from_account_x",
+                "parts": [
+                  {
+                    "text": "Your account for the pool's X token."
+                  }
+                ],
+                "text": "Your account for the pool's X token."
+              },
+              "label": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-fields-accounts_user_token_x",
+                "parts": [
+                  {
+                    "text": "From account X"
+                  }
+                ],
+                "text": "From account X"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "GdbX5Eykewt9KKbTLdHhvD9QXamgzW4WMgBEsKVKHTMe",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-token",
+                    "parts": [
+                      {
+                        "text": "Your "
+                      },
+                      {
+                        "text": "GLDx",
+                        "value": {
+                          "type": "text",
+                          "value": "GLDx"
+                        }
+                      },
+                      {
+                        "text": " account"
+                      }
+                    ],
+                    "text": "Your GLDx account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your GLDx account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-token",
+                            "parts": [
+                              {
+                                "text": "Your "
+                              },
+                              {
+                                "text": "GLDx",
+                                "value": {
+                                  "type": "text",
+                                  "value": "GLDx"
+                                }
+                              },
+                              {
+                                "text": " account"
+                              }
+                            ],
+                            "text": "Your GLDx account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "GdbX5Eykewt9KKbTLdHhvD9QXamgzW4WMgBEsKVKHTMe",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "GdbX…HTMe"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your GLDx account (GdbX…HTMe)"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/glossary-from_account_y",
+                "parts": [
+                  {
+                    "text": "Your account for the pool's Y token."
+                  }
+                ],
+                "text": "Your account for the pool's Y token."
+              },
+              "label": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-fields-accounts_user_token_y",
+                "parts": [
+                  {
+                    "text": "From account Y"
+                  }
+                ],
+                "text": "From account Y"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-token",
+                    "parts": [
+                      {
+                        "text": "Your "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      },
+                      {
+                        "text": " account"
+                      }
+                    ],
+                    "text": "Your SOL account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your SOL account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-token",
+                            "parts": [
+                              {
+                                "text": "Your "
+                              },
+                              {
+                                "text": "SOL",
+                                "value": {
+                                  "type": "text",
+                                  "value": "SOL"
+                                }
+                              },
+                              {
+                                "text": " account"
+                              }
+                            ],
+                            "text": "Your SOL account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "C8RG…gpr7"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your SOL account (C8RG…gpr7)"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/glossary-reserve_x",
+                "parts": [
+                  {
+                    "text": "The pool's reserve of its X token."
+                  }
+                ],
+                "text": "The pool's reserve of its X token."
+              },
+              "label": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-fields-accounts_reserve_x",
+                "parts": [
+                  {
+                    "text": "Reserve X"
+                  }
+                ],
+                "text": "Reserve X"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "51uk9AiQbemj7vHY6MbZMxMeQ46WZLfmPCjSdm7qHAMW",
+                  "is_self": false,
+                  "label": {
+                    "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-label-accounts_reserve_x",
+                    "parts": [
+                      {
+                        "text": "Meteora DLMM reserve for token X"
+                      }
+                    ],
+                    "text": "Meteora DLMM reserve for token X"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Meteora DLMM reserve for token X",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-label-accounts_reserve_x",
+                            "parts": [
+                              {
+                                "text": "Meteora DLMM reserve for token X"
+                              }
+                            ],
+                            "text": "Meteora DLMM reserve for token X"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "51uk9AiQbemj7vHY6MbZMxMeQ46WZLfmPCjSdm7qHAMW",
+                          "is_self": false,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "51uk…HAMW"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Meteora DLMM reserve for token X (51uk…HAMW)"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/glossary-reserve_y",
+                "parts": [
+                  {
+                    "text": "The pool's reserve of its Y token."
+                  }
+                ],
+                "text": "The pool's reserve of its Y token."
+              },
+              "label": {
+                "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-fields-accounts_reserve_y",
+                "parts": [
+                  {
+                    "text": "Reserve Y"
+                  }
+                ],
+                "text": "Reserve Y"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "8gYCdPT7QD61qPLK3vtLrcou5wra4XXuAKhpQzftYydT",
+                  "is_self": false,
+                  "label": {
+                    "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-label-accounts_reserve_y",
+                    "parts": [
+                      {
+                        "text": "Meteora DLMM reserve for token Y"
+                      }
+                    ],
+                    "text": "Meteora DLMM reserve for token Y"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Meteora DLMM reserve for token Y",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-label-accounts_reserve_y",
+                            "parts": [
+                              {
+                                "text": "Meteora DLMM reserve for token Y"
+                              }
+                            ],
+                            "text": "Meteora DLMM reserve for token Y"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "8gYCdPT7QD61qPLK3vtLrcou5wra4XXuAKhpQzftYydT",
+                          "is_self": false,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "8gYC…YydT"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Meteora DLMM reserve for token Y (8gYC…YydT)"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-additional-accounts.help",
+                "parts": [
+                  {
+                    "text": "Additional accounts this instruction uses that its reviewed descriptor does not name. It is normal for instructions to need several."
+                  }
+                ],
+                "text": "Additional accounts this instruction uses that its reviewed descriptor does not name. It is normal for instructions to need several."
+              },
+              "label": {
+                "id": "label-additional-accounts",
+                "parts": [
+                  {
+                    "text": "Additional accounts"
+                  }
+                ],
+                "text": "Additional accounts"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "descriptor-additional-accounts",
+                  "parts": [
+                    {
+                      "text": "1",
+                      "value": {
+                        "type": "integer",
+                        "value": "1"
+                      }
+                    },
+                    {
+                      "text": ", not named by this descriptor"
+                    }
+                  ],
+                  "text": "1, not named by this descriptor"
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 5
+            }
+          },
+          "subtitle": {
+            "id": "descriptor-subtitle",
+            "parts": [
+              {
+                "text": "Meteora DLMM",
+                "value": {
+                  "type": "text",
+                  "value": "Meteora DLMM"
+                }
+              },
+              {
+                "text": " (descriptor reviewed "
+              },
+              {
+                "text": "2026-11-30",
+                "value": {
+                  "type": "text",
+                  "value": "2026-11-30"
+                }
+              },
+              {
+                "text": ", upgradeable by "
+              },
+              {
+                "short": {
+                  "address": "JADaUV8kvDpDbJr55wxXJHVaBS3VCj8thZZHjfeuCVLd",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                },
+                "text": "JADa…CVLd"
+              },
+              {
+                "text": ")"
+              }
+            ],
+            "text": "Meteora DLMM (descriptor reviewed 2026-11-30, upgradeable by JADa…CVLd)"
+          },
+          "title": {
+            "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo/add_liquidity_by_strategy2-intent",
+            "parts": [
+              {
+                "text": "Add liquidity"
+              }
+            ],
+            "text": "Add liquidity"
+          }
+        },
+        {
+          "collapsed": true,
+          "fields": [
+            {
+              "help": {
+                "id": "label-compute-unit-price.help",
+                "parts": [
+                  {
+                    "text": "The tip per unit of work, in millionths of a lamport. With the limit, it sets the priority fee."
+                  }
+                ],
+                "text": "The tip per unit of work, in millionths of a lamport. With the limit, it sets the priority fee."
+              },
+              "label": {
+                "id": "label-compute-unit-price",
+                "parts": [
+                  {
+                    "text": "Compute unit price"
+                  }
+                ],
+                "text": "Compute unit price"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "compute-budget-price",
+                  "parts": [
+                    {
+                      "text": "150,000 micro-lamports per compute unit"
+                    }
+                  ],
+                  "text": "150,000 micro-lamports per compute unit"
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-compute-unit-limit.help",
+                "parts": [
+                  {
+                    "text": "How much work the transaction may do. It affects the fee, not what the transaction does."
+                  }
+                ],
+                "text": "How much work the transaction may do. It affects the fee, not what the transaction does."
+              },
+              "label": {
+                "id": "label-compute-unit-limit",
+                "parts": [
+                  {
+                    "text": "Compute unit limit"
+                  }
+                ],
+                "text": "Compute unit limit"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "integer",
+                "value": "105274"
+              }
+            },
+            {
+              "help": {
+                "id": "label-token-account.help",
+                "parts": [
+                  {
+                    "text": "An account that holds one token for one wallet. A wallet has a separate one for each token it holds."
+                  }
+                ],
+                "text": "An account that holds one token for one wallet. A wallet has a separate one for each token it holds."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Create token account if missing: Token account"
+                  }
+                ],
+                "text": "Create token account if missing: Token account"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-token",
+                    "parts": [
+                      {
+                        "text": "Your "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      },
+                      {
+                        "text": " account"
+                      }
+                    ],
+                    "text": "Your SOL account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your SOL account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-token",
+                            "parts": [
+                              {
+                                "text": "Your "
+                              },
+                              {
+                                "text": "SOL",
+                                "value": {
+                                  "type": "text",
+                                  "value": "SOL"
+                                }
+                              },
+                              {
+                                "text": " account"
+                              }
+                            ],
+                            "text": "Your SOL account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "C8RG…gpr7"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your SOL account (C8RG…gpr7)"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Create token account if missing: Owner"
+                  }
+                ],
+                "text": "Create token account if missing: Owner"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-wallet",
+                    "parts": [
+                      {
+                        "text": "Your wallet"
+                      }
+                    ],
+                    "text": "Your wallet"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your wallet",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-wallet",
+                            "parts": [
+                              {
+                                "text": "Your wallet"
+                              }
+                            ],
+                            "text": "Your wallet"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "91Bz…9MEh"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your wallet (91Bz…9MEh)"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-mint.help",
+                "parts": [
+                  {
+                    "text": "The address that identifies the token itself, as opposed to an account holding some of it."
+                  }
+                ],
+                "text": "The address that identifies the token itself, as opposed to an account holding some of it."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Create token account if missing: Mint"
+                  }
+                ],
+                "text": "Create token account if missing: Mint"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "So11111111111111111111111111111111111111112",
+                  "is_self": false,
+                  "label": {
+                    "id": "accounts-mint",
+                    "parts": [
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      },
+                      {
+                        "text": " mint"
+                      }
+                    ],
+                    "text": "SOL mint"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "SOL mint",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-mint",
+                            "parts": [
+                              {
+                                "text": "SOL",
+                                "value": {
+                                  "type": "text",
+                                  "value": "SOL"
+                                }
+                              },
+                              {
+                                "text": " mint"
+                              }
+                            ],
+                            "text": "SOL mint"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "So11111111111111111111111111111111111111112",
+                          "is_self": false,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "So11…1112"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "SOL mint (So11…1112)"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-rent-paid-by.help",
+                "parts": [
+                  {
+                    "text": "Who pays the deposit that keeps a new account on chain. It comes back when the account is closed."
+                  }
+                ],
+                "text": "Who pays the deposit that keeps a new account on chain. It comes back when the account is closed."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Create token account if missing: Rent paid by"
+                  }
+                ],
+                "text": "Create token account if missing: Rent paid by"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-wallet",
+                    "parts": [
+                      {
+                        "text": "Your wallet"
+                      }
+                    ],
+                    "text": "Your wallet"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your wallet",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-wallet",
+                            "parts": [
+                              {
+                                "text": "Your wallet"
+                              }
+                            ],
+                            "text": "Your wallet"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "91Bz…9MEh"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your wallet (91Bz…9MEh)"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-token-program.help",
+                "parts": [
+                  {
+                    "text": "The program that manages this token: SPL Token or Token-2022."
+                  }
+                ],
+                "text": "The program that manages this token: SPL Token or Token-2022."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Create token account if missing: Token program"
+                  }
+                ],
+                "text": "Create token account if missing: Token program"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                  "is_self": false,
+                  "label": {
+                    "id": "accounts-name",
+                    "parts": [
+                      {
+                        "text": "Token program",
+                        "value": {
+                          "type": "text",
+                          "value": "Token program"
+                        }
+                      }
+                    ],
+                    "text": "Token program"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Token program",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-name",
+                            "parts": [
+                              {
+                                "text": "Token program",
+                                "value": {
+                                  "type": "text",
+                                  "value": "Token program"
+                                }
+                              }
+                            ],
+                            "text": "Token program"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                          "is_self": false,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "Toke…Q5DA"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Token program (Toke…Q5DA)"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Sync wrapped SOL: Account"
+                  }
+                ],
+                "text": "Sync wrapped SOL: Account"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-token",
+                    "parts": [
+                      {
+                        "text": "Your "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      },
+                      {
+                        "text": " account"
+                      }
+                    ],
+                    "text": "Your SOL account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your SOL account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-token",
+                            "parts": [
+                              {
+                                "text": "Your "
+                              },
+                              {
+                                "text": "SOL",
+                                "value": {
+                                  "type": "text",
+                                  "value": "SOL"
+                                }
+                              },
+                              {
+                                "text": " account"
+                              }
+                            ],
+                            "text": "Your SOL account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "C8RG…gpr7"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your SOL account (C8RG…gpr7)"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-token-account.help",
+                "parts": [
+                  {
+                    "text": "An account that holds one token for one wallet. A wallet has a separate one for each token it holds."
+                  }
+                ],
+                "text": "An account that holds one token for one wallet. A wallet has a separate one for each token it holds."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Close token account: Token account"
+                  }
+                ],
+                "text": "Close token account: Token account"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-token",
+                    "parts": [
+                      {
+                        "text": "Your "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      },
+                      {
+                        "text": " account"
+                      }
+                    ],
+                    "text": "Your SOL account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your SOL account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-token",
+                            "parts": [
+                              {
+                                "text": "Your "
+                              },
+                              {
+                                "text": "SOL",
+                                "value": {
+                                  "type": "text",
+                                  "value": "SOL"
+                                }
+                              },
+                              {
+                                "text": " account"
+                              }
+                            ],
+                            "text": "Your SOL account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "C8RG…gpr7"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your SOL account (C8RG…gpr7)"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Close token account: SOL goes to"
+                  }
+                ],
+                "text": "Close token account: SOL goes to"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-wallet",
+                    "parts": [
+                      {
+                        "text": "Your wallet"
+                      }
+                    ],
+                    "text": "Your wallet"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your wallet",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-wallet",
+                            "parts": [
+                              {
+                                "text": "Your wallet"
+                              }
+                            ],
+                            "text": "Your wallet"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "91Bz…9MEh"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your wallet (91Bz…9MEh)"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Close token account: Owner"
+                  }
+                ],
+                "text": "Close token account: Owner"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-wallet",
+                    "parts": [
+                      {
+                        "text": "Your wallet"
+                      }
+                    ],
+                    "text": "Your wallet"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your wallet",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-wallet",
+                            "parts": [
+                              {
+                                "text": "Your wallet"
+                              }
+                            ],
+                            "text": "Your wallet"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "91Bz…9MEh"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your wallet (91Bz…9MEh)"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "housekeeping"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-also",
+            "parts": [
+              {
+                "text": "Also"
+              }
+            ],
+            "text": "Also"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "label-fee-payer.help",
+                "parts": [
+                  {
+                    "text": "The account that pays the fee: the first signer."
+                  }
+                ],
+                "text": "The account that pays the fee: the first signer."
+              },
+              "label": {
+                "id": "label-fee-payer",
+                "parts": [
+                  {
+                    "text": "Fee payer"
+                  }
+                ],
+                "text": "Fee payer"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-wallet",
+                    "parts": [
+                      {
+                        "text": "Your wallet"
+                      }
+                    ],
+                    "text": "Your wallet"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your wallet",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-wallet",
+                            "parts": [
+                              {
+                                "text": "Your wallet"
+                              }
+                            ],
+                            "text": "Your wallet"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "91BzyKvkc6GQzFHXcNm1XifeGvfjfQUwEnKCCSs99MEh",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "91Bz…9MEh"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your wallet (91Bz…9MEh)"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "signers"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-signers",
+            "parts": [
+              {
+                "text": "Signers"
+              }
+            ],
+            "text": "Signers"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "label-total.help",
+                "parts": [
+                  {
+                    "text": "What the network charges for this transaction. The fee payer pays it whether the transaction succeeds or fails."
+                  }
+                ],
+                "text": "What the network charges for this transaction. The fee payer pays it whether the transaction succeeds or fails."
+              },
+              "label": {
+                "id": "label-total",
+                "parts": [
+                  {
+                    "text": "Total"
+                  }
+                ],
+                "text": "Total"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "SOL",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "20792",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.000020792 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "0.000020792 SOL"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-base.help",
+                "parts": [
+                  {
+                    "text": "The flat part of the fee: the network charges it per signature."
+                  }
+                ],
+                "text": "The flat part of the fee: the network charges it per signature."
+              },
+              "label": {
+                "id": "label-base",
+                "parts": [
+                  {
+                    "text": "Base"
+                  }
+                ],
+                "text": "Base"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "SOL",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "5000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.000005 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "0.000005 SOL"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-priority.help",
+                "parts": [
+                  {
+                    "text": "A tip the site added so validators take the transaction sooner. It is optional, and it is yours to pay."
+                  }
+                ],
+                "text": "A tip the site added so validators take the transaction sooner. It is optional, and it is yours to pay."
+              },
+              "label": {
+                "id": "label-priority",
+                "parts": [
+                  {
+                    "text": "Priority"
+                  }
+                ],
+                "text": "Priority"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "SOL",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "15792",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.000015792 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "0.000015792 SOL"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-priority-basis.help",
+                "parts": [
+                  {
+                    "text": "How the tip was computed: the price per unit of work, times the work the transaction asked to be allowed."
+                  }
+                ],
+                "text": "How the tip was computed: the price per unit of work, times the work the transaction asked to be allowed."
+              },
+              "label": {
+                "id": "label-priority-basis",
+                "parts": [
+                  {
+                    "text": "Priority basis"
+                  }
+                ],
+                "text": "Priority basis"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "explain-priority-basis",
+                  "parts": [
+                    {
+                      "text": "150,000 micro-lamports per compute unit × 105,274 compute units requested"
+                    }
+                  ],
+                  "text": "150,000 micro-lamports per compute unit × 105,274 compute units requested"
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-rent-deposits.help",
+                "parts": [
+                  {
+                    "text": "SOL locked to keep the accounts this transaction creates on chain. It is a deposit, not a fee: closing an account returns it to whoever closes it."
+                  }
+                ],
+                "text": "SOL locked to keep the accounts this transaction creates on chain. It is a deposit, not a fee: closing an account returns it to whoever closes it."
+              },
+              "label": {
+                "id": "label-rent-deposits",
+                "parts": [
+                  {
+                    "text": "Rent deposits"
+                  }
+                ],
+                "text": "Rent deposits"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "explain-rent",
+                  "parts": [
+                    {
+                      "text": "up to "
+                    },
+                    {
+                      "text": "0.000754475 SOL",
+                      "value": {
+                        "type": "amount",
+                        "value": {
+                          "asset": {
+                            "decimals": 9,
+                            "description": null,
+                            "id": "native",
+                            "symbol": "SOL",
+                            "trust": "fact"
+                          },
+                          "bound": "exact",
+                          "note": null,
+                          "note_words": null,
+                          "units": "754475",
+                          "words": {
+                            "id": "amount",
+                            "parts": [
+                              {
+                                "text": "0.000754475 "
+                              },
+                              {
+                                "text": "SOL",
+                                "value": {
+                                  "type": "text",
+                                  "value": "SOL"
+                                }
+                              }
+                            ],
+                            "text": "0.000754475 SOL"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "text": ", if the account this transaction creates when missing does not exist yet; refunded to whoever closes the account"
+                    }
+                  ],
+                  "text": "up to 0.000754475 SOL, if the account this transaction creates when missing does not exist yet; refunded to whoever closes the account"
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "fees"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-fee",
+            "parts": [
+              {
+                "text": "Fee"
+              }
+            ],
+            "text": "Fee"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "label-expires.help",
+                "parts": [
+                  {
+                    "text": "How long the signature can be used. About a minute is normal; a durable nonce keeps it usable until the nonce is advanced."
+                  }
+                ],
+                "text": "How long the signature can be used. About a minute is normal; a durable nonce keeps it usable until the nonce is advanced."
+              },
+              "label": {
+                "id": "label-expires",
+                "parts": [
+                  {
+                    "text": "Expires"
+                  }
+                ],
+                "text": "Expires"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "explain-expires-soon",
+                  "parts": [
+                    {
+                      "text": "in about a minute (recent blockhash)"
+                    }
+                  ],
+                  "text": "in about a minute (recent blockhash)"
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "lifetime"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-validity",
+            "parts": [
+              {
+                "text": "Validity"
+              }
+            ],
+            "text": "Validity"
+          }
+        }
+      ],
+      "summary": {
+        "id": "explain-actions",
+        "parts": [
+          {
+            "text": "2",
+            "value": {
+              "type": "integer",
+              "value": "2"
+            }
+          },
+          {
+            "text": " actions: Send "
+          },
+          {
+            "text": "1.146455857 SOL",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 9,
+                  "description": null,
+                  "id": "native",
+                  "symbol": "SOL",
+                  "trust": "fact"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "1146455857",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "1.146455857 "
+                    },
+                    {
+                      "text": "SOL",
+                      "value": {
+                        "type": "text",
+                        "value": "SOL"
+                      }
+                    }
+                  ],
+                  "text": "1.146455857 SOL"
+                }
+              }
+            }
+          },
+          {
+            "text": " to "
+          },
+          {
+            "text": "Your SOL account (C8RG…gpr7)",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                "is_self": true,
+                "label": {
+                  "id": "accounts-your-token",
+                  "parts": [
+                    {
+                      "text": "Your "
+                    },
+                    {
+                      "text": "SOL",
+                      "value": {
+                        "type": "text",
+                        "value": "SOL"
+                      }
+                    },
+                    {
+                      "text": " account"
+                    }
+                  ],
+                  "text": "Your SOL account"
+                },
+                "label_trust": "verified",
+                "stand_in": null,
+                "words": {
+                  "id": "address-labelled",
+                  "parts": [
+                    {
+                      "text": "Your SOL account",
+                      "value": {
+                        "type": "words",
+                        "value": {
+                          "id": "accounts-your-token",
+                          "parts": [
+                            {
+                              "text": "Your "
+                            },
+                            {
+                              "text": "SOL",
+                              "value": {
+                                "type": "text",
+                                "value": "SOL"
+                              }
+                            },
+                            {
+                              "text": " account"
+                            }
+                          ],
+                          "text": "Your SOL account"
+                        }
+                      }
+                    },
+                    {
+                      "text": " ("
+                    },
+                    {
+                      "short": {
+                        "address": "C8RGLspmcSEYkL62VxgQW3gHSyrkkSk7i4HC58XQgpr7",
+                        "is_self": true,
+                        "label": null,
+                        "label_trust": "verified",
+                        "stand_in": null,
+                        "words": null
+                      },
+                      "text": "C8RG…gpr7"
+                    },
+                    {
+                      "text": ")"
+                    }
+                  ],
+                  "text": "Your SOL account (C8RG…gpr7)"
+                }
+              }
+            }
+          },
+          {
+            "text": "; Add "
+          },
+          {
+            "text": "≤ 1.146455857 SOL",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 9,
+                  "description": null,
+                  "id": "So11111111111111111111111111111111111111112",
+                  "symbol": "SOL",
+                  "trust": "verified"
+                },
+                "bound": "at_most",
+                "note": null,
+                "note_words": null,
+                "units": "1146455857",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "≤ 1.146455857 "
+                    },
+                    {
+                      "text": "SOL",
+                      "value": {
+                        "type": "text",
+                        "value": "SOL"
+                      }
+                    }
+                  ],
+                  "text": "≤ 1.146455857 SOL"
+                }
+              }
+            }
+          },
+          {
+            "text": " to a Meteora DLMM position"
+          }
+        ],
+        "text": "2 actions: Send 1.146455857 SOL to Your SOL account (C8RG…gpr7); Add ≤ 1.146455857 SOL to a Meteora DLMM position"
+      },
+      "verdict": "ok"
+    },
+    "policy": {
+      "hash": "9c6823f0b069a14d35891657a10d883db5712c1e3b905a7a83df6dc6af20b6b1",
+      "schema": "signlens-policy/1"
+    },
+    "program_accounts": [],
+    "reasons": [
+      {
+        "address": "8SCuC4rfjrYAySaetfUBtdn6EPHiHpZ6cw1G3P3p19P2",
+        "code": "beneficiary.unproven",
+        "effect": 1,
+        "hint": [
+          "8SCuC4rfjrYAySaetfUBtdn6EPHiHpZ6cw1G3P3p19P2"
+        ],
+        "instruction": 5,
+        "rule": "beneficiary"
+      }
+    ],
+    "schema": "signlens-check/1",
+    "unjudged": [
+      2
+    ]
+  }
+}
