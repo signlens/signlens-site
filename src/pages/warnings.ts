@@ -137,7 +137,10 @@ ${shown('lookalike-recipient')}
         body: html`<p class="lead">SignLens explains a program from a reviewed description of its instructions. When a transaction calls a program it has none for, it cannot say what that program will do with your accounts, so it says exactly that, and blocks the request by default. You can still choose "Continue anyway".</p>
 <p>One call is the exception: a call to an unknown program that names no accounts at all. The runtime gives such a program nothing to read or change, so the most it can do is make the whole transaction fail; trading tools use calls like this to tag their transactions. SignLens still says the program is unknown and that the call names no accounts, as a warning rather than a block.</p>
 <p>A drainer's own program is unknown by nature, and the instructions that do the damage can run inside it, where no preview of the transaction's top level shows them. That is how the November 2025 owner-change phishing worked: its transaction called the attacker's program three times, and SignLens blocks it with a critical finding for each (<a href="/incidents/owner-change-phishing-2025">the case, read by SignLens</a>).</p>
-<p>New and small dapps are unknown too, so a block is not a verdict that a dapp is malicious: it says SignLens cannot vouch for it. The <a href="/#works-with">programs SignLens explains</a> grow with each release; the feedback strip under every explanation is how to ask for one.</p>`,
+<p>New and small dapps are unknown too, so a block is not a verdict that a dapp is malicious: it says SignLens cannot vouch for it. The <a href="/#works-with">programs SignLens explains</a> grow with each release; the feedback strip under every explanation is how to ask for one.</p>
+<h2 id="what-to-do">What to do</h2>
+<p>Look at where the request came from. If you did not start it, if it arrived by a link, a message or an airdrop page, or if the page asks for it the moment you connect, reject it.</p>
+<p>If it is a dapp you opened yourself and mean to use, read what the window does show: the unknown program's address, which you can compare with the one the dapp publishes, and every other instruction of the transaction, which SignLens still explains. "Continue anyway" then asks you to confirm and passes the request to your wallet, which shows its own prompt before it signs. The feedback strip under the explanation is where to ask for the program to be added.</p>`,
     },
     {
         slug: 'multisig-approval',
@@ -191,7 +194,7 @@ function warningPage(w: Warning): Page {
 ${published(w.published)}
 ${w.body}
 <p>Other warnings: ${WARNINGS.filter((o) => o !== w).map((o, i) => html`${i > 0 ? ', ' : ''}<a href="/warnings/${o.slug}">${o.name.toLowerCase()}</a>`)}.</p>`;
-    const updated = '2026-11-01';
+    const updated = '2026-12-14';
     return {
         path: `/warnings/${w.slug}`,
         title: w.title,
