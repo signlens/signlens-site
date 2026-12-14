@@ -1,0 +1,1512 @@
+{
+  "recorded": "2026-12-14",
+  "engine": "the SignLens engine",
+  "answer": {
+    "decision": "allow",
+    "explanation": {
+      "actions": [
+        {
+          "instruction": 3,
+          "summary": {
+            "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/repay_obligation_liquidity_v2-summary-else",
+            "parts": [
+              {
+                "text": "Repay "
+              },
+              {
+                "text": "≤ 5,062.69419 USDC",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 6,
+                      "description": null,
+                      "id": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                      "symbol": "USDC",
+                      "trust": "verified"
+                    },
+                    "bound": "at_most",
+                    "note": null,
+                    "note_words": null,
+                    "units": "5062694190",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "≤ 5,062.69419 "
+                        },
+                        {
+                          "text": "USDC",
+                          "value": {
+                            "type": "text",
+                            "value": "USDC"
+                          }
+                        }
+                      ],
+                      "text": "≤ 5,062.69419 USDC"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " of a Kamino Lend obligation's debt"
+              }
+            ],
+            "text": "Repay ≤ 5,062.69419 USDC of a Kamino Lend obligation's debt"
+          }
+        }
+      ],
+      "chain": "solana",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-send",
+            "parts": [
+              {
+                "text": "You send "
+              },
+              {
+                "text": "≤ 5,062.69419 USDC",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 6,
+                      "description": null,
+                      "id": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                      "symbol": "USDC",
+                      "trust": "verified"
+                    },
+                    "bound": "at_most",
+                    "note": null,
+                    "note_words": null,
+                    "units": "5062694190",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "≤ 5,062.69419 "
+                        },
+                        {
+                          "text": "USDC",
+                          "value": {
+                            "type": "text",
+                            "value": "USDC"
+                          }
+                        }
+                      ],
+                      "text": "≤ 5,062.69419 USDC"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "Your wallet (4QuF…ADg5)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "4QuFMumwnBEacLwdP1KSHzro1FVXAqtq5PriMA5zADg5",
+                    "is_self": true,
+                    "label": {
+                      "id": "accounts-your-wallet",
+                      "parts": [
+                        {
+                          "text": "Your wallet"
+                        }
+                      ],
+                      "text": "Your wallet"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your wallet",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-your-wallet",
+                              "parts": [
+                                {
+                                  "text": "Your wallet"
+                                }
+                              ],
+                              "text": "Your wallet"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "4QuFMumwnBEacLwdP1KSHzro1FVXAqtq5PriMA5zADg5",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "4QuF…ADg5"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your wallet (4QuF…ADg5)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "Kamino Lend (KLen…gmjD)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+                    "is_self": false,
+                    "label": {
+                      "id": "accounts-name",
+                      "parts": [
+                        {
+                          "text": "Kamino Lend",
+                          "value": {
+                            "type": "text",
+                            "value": "Kamino Lend"
+                          }
+                        }
+                      ],
+                      "text": "Kamino Lend"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Kamino Lend",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "accounts-name",
+                              "parts": [
+                                {
+                                  "text": "Kamino Lend",
+                                  "value": {
+                                    "type": "text",
+                                    "value": "Kamino Lend"
+                                  }
+                                }
+                              ],
+                              "text": "Kamino Lend"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+                            "is_self": false,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "KLen…gmjD"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Kamino Lend (KLen…gmjD)"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "You send ≤ 5,062.69419 USDC from Your wallet (4QuF…ADg5) to Kamino Lend (KLen…gmjD)"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 6,
+                "description": null,
+                "id": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "symbol": "USDC",
+                "trust": "verified"
+              },
+              "bound": "at_most",
+              "note": null,
+              "note_words": null,
+              "units": "5062694190",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "≤ 5,062.69419 "
+                  },
+                  {
+                    "text": "USDC",
+                    "value": {
+                      "type": "text",
+                      "value": "USDC"
+                    }
+                  }
+                ],
+                "text": "≤ 5,062.69419 USDC"
+              }
+            },
+            "from": {
+              "address": "4QuFMumwnBEacLwdP1KSHzro1FVXAqtq5PriMA5zADg5",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-wallet",
+                "parts": [
+                  {
+                    "text": "Your wallet"
+                  }
+                ],
+                "text": "Your wallet"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your wallet",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-wallet",
+                        "parts": [
+                          {
+                            "text": "Your wallet"
+                          }
+                        ],
+                        "text": "Your wallet"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "4QuFMumwnBEacLwdP1KSHzro1FVXAqtq5PriMA5zADg5",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "4QuF…ADg5"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your wallet (4QuF…ADg5)"
+              }
+            },
+            "to": {
+              "address": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "is_self": false,
+              "label": {
+                "id": "accounts-name",
+                "parts": [
+                  {
+                    "text": "Kamino Lend",
+                    "value": {
+                      "type": "text",
+                      "value": "Kamino Lend"
+                    }
+                  }
+                ],
+                "text": "Kamino Lend"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Kamino Lend",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-name",
+                        "parts": [
+                          {
+                            "text": "Kamino Lend",
+                            "value": {
+                              "type": "text",
+                              "value": "Kamino Lend"
+                            }
+                          }
+                        ],
+                        "text": "Kamino Lend"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+                      "is_self": false,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "KLen…gmjD"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Kamino Lend (KLen…gmjD)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/repay_obligation_liquidity_v2-effects-else-other",
+            "parts": [
+              {
+                "text": "The program lets anyone repay any obligation, and SignLens cannot see whose it is; check the obligation is yours"
+              }
+            ],
+            "text": "The program lets anyone repay any obligation, and SignLens cannot see whose it is; check the obligation is yours"
+          },
+          "type": "other",
+          "value": {
+            "description": {
+              "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/repay_obligation_liquidity_v2-effects-else-other",
+              "parts": [
+                {
+                  "text": "The program lets anyone repay any obligation, and SignLens cannot see whose it is; check the obligation is yours"
+                }
+              ],
+              "text": "The program lets anyone repay any obligation, and SignLens cannot see whose it is; check the obligation is yours"
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/refresh_reserve-effects-other",
+            "parts": [
+              {
+                "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+              }
+            ],
+            "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+          },
+          "type": "other",
+          "value": {
+            "description": {
+              "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/refresh_reserve-effects-other",
+              "parts": [
+                {
+                  "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+                }
+              ],
+              "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/refresh_reserve-effects-other",
+            "parts": [
+              {
+                "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+              }
+            ],
+            "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+          },
+          "type": "other",
+          "value": {
+            "description": {
+              "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/refresh_reserve-effects-other",
+              "parts": [
+                {
+                  "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+                }
+              ],
+              "text": "Update the reserve's oracle prices and accrued interest; no tokens move"
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/refresh_obligation-effects-other",
+            "parts": [
+              {
+                "text": "Recompute the obligation's collateral and debt values; no tokens move"
+              }
+            ],
+            "text": "Recompute the obligation's collateral and debt values; no tokens move"
+          },
+          "type": "other",
+          "value": {
+            "description": {
+              "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/refresh_obligation-effects-other",
+              "parts": [
+                {
+                  "text": "Recompute the obligation's collateral and debt values; no tokens move"
+                }
+              ],
+              "text": "Recompute the obligation's collateral and debt values; no tokens move"
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-fee-own",
+            "parts": [
+              {
+                "text": "You pay a fee of "
+              },
+              {
+                "text": "0.000113484 SOL",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 9,
+                      "description": null,
+                      "id": "native",
+                      "symbol": "SOL",
+                      "trust": "fact"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "113484",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "0.000113484 "
+                        },
+                        {
+                          "text": "SOL",
+                          "value": {
+                            "type": "text",
+                            "value": "SOL"
+                          }
+                        }
+                      ],
+                      "text": "0.000113484 SOL"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "You pay a fee of 0.000113484 SOL"
+          },
+          "type": "fee",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 9,
+                "description": null,
+                "id": "native",
+                "symbol": "SOL",
+                "trust": "fact"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "113484",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "0.000113484 "
+                  },
+                  {
+                    "text": "SOL",
+                    "value": {
+                      "type": "text",
+                      "value": "SOL"
+                    }
+                  }
+                ],
+                "text": "0.000113484 SOL"
+              }
+            },
+            "payer": {
+              "address": "4QuFMumwnBEacLwdP1KSHzro1FVXAqtq5PriMA5zADg5",
+              "is_self": true,
+              "label": {
+                "id": "accounts-your-wallet",
+                "parts": [
+                  {
+                    "text": "Your wallet"
+                  }
+                ],
+                "text": "Your wallet"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your wallet",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "accounts-your-wallet",
+                        "parts": [
+                          {
+                            "text": "Your wallet"
+                          }
+                        ],
+                        "text": "Your wallet"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "4QuFMumwnBEacLwdP1KSHzro1FVXAqtq5PriMA5zADg5",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "4QuF…ADg5"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your wallet (4QuF…ADg5)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-recent-blockhash",
+            "parts": [
+              {
+                "text": "Valid for about a minute (recent blockhash)"
+              }
+            ],
+            "text": "Valid for about a minute (recent blockhash)"
+          },
+          "type": "lifetime",
+          "value": {
+            "type": "recent_blockhash"
+          }
+        }
+      ],
+      "findings": [],
+      "locale": {
+        "asked": [],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": {
+        "digest": "56490468cacceccd793765fa3aaed403dec32c92cedf49e5cf7cdc2f6bbb54af",
+        "format": "solana v0"
+      },
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/glossary-repay",
+                "parts": [
+                  {
+                    "text": "What is paid back on the loan."
+                  }
+                ],
+                "text": "What is paid back on the loan."
+              },
+              "label": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/repay_obligation_liquidity_v2-fields-else-derived_up_to",
+                "parts": [
+                  {
+                    "text": "Repay"
+                  }
+                ],
+                "text": "Repay"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                    "symbol": "USDC",
+                    "trust": "verified"
+                  },
+                  "bound": "at_most",
+                  "note": null,
+                  "note_words": null,
+                  "units": "5062694190",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "≤ 5,062.69419 "
+                      },
+                      {
+                        "text": "USDC",
+                        "value": {
+                          "type": "text",
+                          "value": "USDC"
+                        }
+                      }
+                    ],
+                    "text": "≤ 5,062.69419 USDC"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/glossary-obligation",
+                "parts": [
+                  {
+                    "text": "Your account with Kamino Lend: what you have deposited and what you owe."
+                  }
+                ],
+                "text": "Your account with Kamino Lend: what you have deposited and what you owe."
+              },
+              "label": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/repay_obligation_liquidity_v2-fields-else-accounts_repay_accounts_obligation",
+                "parts": [
+                  {
+                    "text": "Obligation"
+                  }
+                ],
+                "text": "Obligation"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "GqjoCUtgCpUccz8g16aEkzEWsEukyJTkJoaAUy7XCHFq",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/glossary-from_account",
+                "parts": [
+                  {
+                    "text": "The token account the tokens leave. It should be one of yours."
+                  }
+                ],
+                "text": "The token account the tokens leave. It should be one of yours."
+              },
+              "label": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/repay_obligation_liquidity_v2-fields-else-accounts_repay_accounts_user_source_liquidity",
+                "parts": [
+                  {
+                    "text": "From account"
+                  }
+                ],
+                "text": "From account"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "AydZxCXZnRkAmTKZqhBind8pas6ddmcyXh9FEFeiTeTQ",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-token",
+                    "parts": [
+                      {
+                        "text": "Your "
+                      },
+                      {
+                        "text": "USDC",
+                        "value": {
+                          "type": "text",
+                          "value": "USDC"
+                        }
+                      },
+                      {
+                        "text": " account"
+                      }
+                    ],
+                    "text": "Your USDC account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your USDC account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-token",
+                            "parts": [
+                              {
+                                "text": "Your "
+                              },
+                              {
+                                "text": "USDC",
+                                "value": {
+                                  "type": "text",
+                                  "value": "USDC"
+                                }
+                              },
+                              {
+                                "text": " account"
+                              }
+                            ],
+                            "text": "Your USDC account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "AydZxCXZnRkAmTKZqhBind8pas6ddmcyXh9FEFeiTeTQ",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "AydZ…TeTQ"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your USDC account (AydZ…TeTQ)"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 3
+            }
+          },
+          "subtitle": {
+            "id": "descriptor-subtitle",
+            "parts": [
+              {
+                "text": "Kamino Lend",
+                "value": {
+                  "type": "text",
+                  "value": "Kamino Lend"
+                }
+              },
+              {
+                "text": " (descriptor reviewed "
+              },
+              {
+                "text": "2026-11-20",
+                "value": {
+                  "type": "text",
+                  "value": "2026-11-20"
+                }
+              },
+              {
+                "text": ", upgradeable by "
+              },
+              {
+                "short": {
+                  "address": "GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                },
+                "text": "GzFg…kzkW"
+              },
+              {
+                "text": ")"
+              }
+            ],
+            "text": "Kamino Lend (descriptor reviewed 2026-11-20, upgradeable by GzFg…kzkW)"
+          },
+          "title": {
+            "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/repay_obligation_liquidity_v2-intent",
+            "parts": [
+              {
+                "text": "Repay"
+              }
+            ],
+            "text": "Repay"
+          }
+        },
+        {
+          "collapsed": true,
+          "fields": [
+            {
+              "help": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/glossary-reserve",
+                "parts": [
+                  {
+                    "text": "The pool for one token in the market. Deposits go in, loans come out."
+                  }
+                ],
+                "text": "The pool for one token in the market. Deposits go in, loans come out."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Refresh reserve: Reserve"
+                  }
+                ],
+                "text": "Refresh reserve: Reserve"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "nusghtnbEsKDW9xKfj2sUwHRrkkot9k8khtsVncQHsH",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/glossary-reserve",
+                "parts": [
+                  {
+                    "text": "The pool for one token in the market. Deposits go in, loans come out."
+                  }
+                ],
+                "text": "The pool for one token in the market. Deposits go in, loans come out."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Refresh reserve: Reserve"
+                  }
+                ],
+                "text": "Refresh reserve: Reserve"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "9dAj2Aq3e8K1GKP1a61smvSkMQs8haehzeLjHyvf1D3T",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/glossary-obligation",
+                "parts": [
+                  {
+                    "text": "Your account with Kamino Lend: what you have deposited and what you owe."
+                  }
+                ],
+                "text": "Your account with Kamino Lend: what you have deposited and what you owe."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Refresh obligation: Obligation"
+                  }
+                ],
+                "text": "Refresh obligation: Obligation"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "GqjoCUtgCpUccz8g16aEkzEWsEukyJTkJoaAUy7XCHFq",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-additional-accounts.help",
+                "parts": [
+                  {
+                    "text": "Additional accounts this instruction uses that its reviewed descriptor does not name. It is normal for instructions to need several."
+                  }
+                ],
+                "text": "Additional accounts this instruction uses that its reviewed descriptor does not name. It is normal for instructions to need several."
+              },
+              "label": {
+                "id": "explain-housekeeping-label",
+                "parts": [
+                  {
+                    "text": "Refresh obligation: Additional accounts"
+                  }
+                ],
+                "text": "Refresh obligation: Additional accounts"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "descriptor-additional-accounts",
+                  "parts": [
+                    {
+                      "text": "2",
+                      "value": {
+                        "type": "integer",
+                        "value": "2"
+                      }
+                    },
+                    {
+                      "text": ", not named by this descriptor"
+                    }
+                  ],
+                  "text": "2, not named by this descriptor"
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-compute-unit-limit.help",
+                "parts": [
+                  {
+                    "text": "How much work the transaction may do. It affects the fee, not what the transaction does."
+                  }
+                ],
+                "text": "How much work the transaction may do. It affects the fee, not what the transaction does."
+              },
+              "label": {
+                "id": "label-compute-unit-limit",
+                "parts": [
+                  {
+                    "text": "Compute unit limit"
+                  }
+                ],
+                "text": "Compute unit limit"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "integer",
+                "value": "250000"
+              }
+            },
+            {
+              "help": {
+                "id": "label-compute-unit-price.help",
+                "parts": [
+                  {
+                    "text": "The tip per unit of work, in millionths of a lamport. With the limit, it sets the priority fee."
+                  }
+                ],
+                "text": "The tip per unit of work, in millionths of a lamport. With the limit, it sets the priority fee."
+              },
+              "label": {
+                "id": "label-compute-unit-price",
+                "parts": [
+                  {
+                    "text": "Compute unit price"
+                  }
+                ],
+                "text": "Compute unit price"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "compute-budget-price",
+                  "parts": [
+                    {
+                      "text": "433,934 micro-lamports per compute unit"
+                    }
+                  ],
+                  "text": "433,934 micro-lamports per compute unit"
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "housekeeping"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-also",
+            "parts": [
+              {
+                "text": "Also"
+              }
+            ],
+            "text": "Also"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "label-fee-payer.help",
+                "parts": [
+                  {
+                    "text": "The account that pays the fee: the first signer."
+                  }
+                ],
+                "text": "The account that pays the fee: the first signer."
+              },
+              "label": {
+                "id": "label-fee-payer",
+                "parts": [
+                  {
+                    "text": "Fee payer"
+                  }
+                ],
+                "text": "Fee payer"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "4QuFMumwnBEacLwdP1KSHzro1FVXAqtq5PriMA5zADg5",
+                  "is_self": true,
+                  "label": {
+                    "id": "accounts-your-wallet",
+                    "parts": [
+                      {
+                        "text": "Your wallet"
+                      }
+                    ],
+                    "text": "Your wallet"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your wallet",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "accounts-your-wallet",
+                            "parts": [
+                              {
+                                "text": "Your wallet"
+                              }
+                            ],
+                            "text": "Your wallet"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "4QuFMumwnBEacLwdP1KSHzro1FVXAqtq5PriMA5zADg5",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "4QuF…ADg5"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your wallet (4QuF…ADg5)"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "signers"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-signers",
+            "parts": [
+              {
+                "text": "Signers"
+              }
+            ],
+            "text": "Signers"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "label-total.help",
+                "parts": [
+                  {
+                    "text": "What the network charges for this transaction. The fee payer pays it whether the transaction succeeds or fails."
+                  }
+                ],
+                "text": "What the network charges for this transaction. The fee payer pays it whether the transaction succeeds or fails."
+              },
+              "label": {
+                "id": "label-total",
+                "parts": [
+                  {
+                    "text": "Total"
+                  }
+                ],
+                "text": "Total"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "SOL",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "113484",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.000113484 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "0.000113484 SOL"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-base.help",
+                "parts": [
+                  {
+                    "text": "The flat part of the fee: the network charges it per signature."
+                  }
+                ],
+                "text": "The flat part of the fee: the network charges it per signature."
+              },
+              "label": {
+                "id": "label-base",
+                "parts": [
+                  {
+                    "text": "Base"
+                  }
+                ],
+                "text": "Base"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "SOL",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "5000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.000005 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "0.000005 SOL"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-priority.help",
+                "parts": [
+                  {
+                    "text": "A tip the site added so validators take the transaction sooner. It is optional, and it is yours to pay."
+                  }
+                ],
+                "text": "A tip the site added so validators take the transaction sooner. It is optional, and it is yours to pay."
+              },
+              "label": {
+                "id": "label-priority",
+                "parts": [
+                  {
+                    "text": "Priority"
+                  }
+                ],
+                "text": "Priority"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 9,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "SOL",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "108484",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.000108484 "
+                      },
+                      {
+                        "text": "SOL",
+                        "value": {
+                          "type": "text",
+                          "value": "SOL"
+                        }
+                      }
+                    ],
+                    "text": "0.000108484 SOL"
+                  }
+                }
+              }
+            },
+            {
+              "help": {
+                "id": "label-priority-basis.help",
+                "parts": [
+                  {
+                    "text": "How the tip was computed: the price per unit of work, times the work the transaction asked to be allowed."
+                  }
+                ],
+                "text": "How the tip was computed: the price per unit of work, times the work the transaction asked to be allowed."
+              },
+              "label": {
+                "id": "label-priority-basis",
+                "parts": [
+                  {
+                    "text": "Priority basis"
+                  }
+                ],
+                "text": "Priority basis"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "explain-priority-basis",
+                  "parts": [
+                    {
+                      "text": "433,934 micro-lamports per compute unit × 250,000 compute units requested"
+                    }
+                  ],
+                  "text": "433,934 micro-lamports per compute unit × 250,000 compute units requested"
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "fees"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-fee",
+            "parts": [
+              {
+                "text": "Fee"
+              }
+            ],
+            "text": "Fee"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": {
+                "id": "label-expires.help",
+                "parts": [
+                  {
+                    "text": "How long the signature can be used. About a minute is normal; a durable nonce keeps it usable until the nonce is advanced."
+                  }
+                ],
+                "text": "How long the signature can be used. About a minute is normal; a durable nonce keeps it usable until the nonce is advanced."
+              },
+              "label": {
+                "id": "label-expires",
+                "parts": [
+                  {
+                    "text": "Expires"
+                  }
+                ],
+                "text": "Expires"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "explain-expires-soon",
+                  "parts": [
+                    {
+                      "text": "in about a minute (recent blockhash)"
+                    }
+                  ],
+                  "text": "in about a minute (recent blockhash)"
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "lifetime"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "explain-validity",
+            "parts": [
+              {
+                "text": "Validity"
+              }
+            ],
+            "text": "Validity"
+          }
+        }
+      ],
+      "summary": {
+        "id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD/repay_obligation_liquidity_v2-summary-else",
+        "parts": [
+          {
+            "text": "Repay "
+          },
+          {
+            "text": "≤ 5,062.69419 USDC",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 6,
+                  "description": null,
+                  "id": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                  "symbol": "USDC",
+                  "trust": "verified"
+                },
+                "bound": "at_most",
+                "note": null,
+                "note_words": null,
+                "units": "5062694190",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "≤ 5,062.69419 "
+                    },
+                    {
+                      "text": "USDC",
+                      "value": {
+                        "type": "text",
+                        "value": "USDC"
+                      }
+                    }
+                  ],
+                  "text": "≤ 5,062.69419 USDC"
+                }
+              }
+            }
+          },
+          {
+            "text": " of a Kamino Lend obligation's debt"
+          }
+        ],
+        "text": "Repay ≤ 5,062.69419 USDC of a Kamino Lend obligation's debt"
+      },
+      "verdict": "ok"
+    },
+    "policy": {
+      "hash": "766865ae5416b769eb6ab6fcf0f3bfcc086687765d29b3180dabea6f2acac37e",
+      "schema": "signlens-policy/1"
+    },
+    "program_accounts": [],
+    "reasons": [],
+    "schema": "signlens-check/1",
+    "unjudged": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

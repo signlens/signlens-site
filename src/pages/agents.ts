@@ -15,6 +15,10 @@ const ALLOWED = 'agent-check-allowed';
 /** A deposit into Kamino Lend under a policy with a token cap: allowed. */
 const LENDING = 'agent-check-lending';
 
+/** A repayment on Kamino Lend, asked about without the obligation's account and with it. */
+const REPAY = 'agent-check-repay';
+const REPAY_ACCOUNT = 'agent-check-repay-account';
+
 /** The programs the fuller policy lists, by name. */
 const LISTED_PROGRAMS: [string, string][] = [
     ['System', '11111111111111111111111111111111'],
@@ -48,6 +52,16 @@ function curl(slug: string): string {
     const lines = Object.entries(rest).map(([name, value]) => `"${name}": ${JSON.stringify(value)}`);
     const indented = JSON.stringify(policy, null, 2).replace(/\n/g, '\n       ');
     return `curl ${API}${path} \\\n  -H 'Content-Type: application/json' \\\n  -d '{${lines.join(',\n       ')},\n       "policy": ${indented}}'`;
+}
+
+/** The accounts a request sent, each with its data cut to its first characters. */
+function accountsOf(slug: string): string {
+    const accounts = asked(slug).body.accounts as { address: string; owner: string; slot: number; data: string }[];
+    return `"accounts": ${JSON.stringify(
+        accounts.map(({ address, owner, slot, data }) => ({ address, owner, slot, data: `${data.slice(0, 44)}…` })),
+        null,
+        2,
+    )}`;
 }
 
 /** A request's policy, as it was sent. */
@@ -224,6 +238,9 @@ export function forAgentsPage(): Page {
 export function policyCheckPage(): Page {
     const allowed = check(ALLOWED);
     const lending = check(LENDING);
+    const repay = check(REPAY);
+    const repayAccount = check(REPAY_ACCOUNT);
+    const obligation = repay.reasons[0]?.address ?? '';
     const body = html`<h1>The SignLens policy check</h1>
 <p class="lead">The policy check answers one question for the owner of a wallet an AI agent holds: does this Solana transaction, as SignLens explains it, stay inside the policy I wrote? Send the transaction and the policy to <code>POST ${API}/v2/check</code>; the answer is <code>allow</code> or <code>deny</code>, with reasons as stable codes and the explanation they rest on. <a href="/for-agents">What it is for</a>.</p>
 <h2 id="request">The request</h2>
@@ -306,6 +323,16 @@ export function policyCheckPage(): Page {
 <li><b>The position's data names its owner</b>, as a Kamino Lend obligation's does (the program accepts a repayment of anyone's obligation), or the position belongs to whoever holds a token, as a Jupiter Lend position does. You read the accounts and send them in <code>accounts</code>. Without them the answer is <code>beneficiary.unproven</code>, with the position in <code>address</code> and the addresses to read in <code>hint</code>.</li>
 </ul>
 <p>On <code>beneficiary.unproven</code> with a <code>hint</code>, read each address with <code>getAccountInfo</code>, or all of them with <code>getMultipleAccounts</code>, and ask again with <code>accounts</code>. The check uses an account's data when the account is owned by the program, is of the position's type and decodes to its last byte. Read it from an RPC you trust, at the time of the check.</p>
+<h4 id="without-account">Asked without the position's account</h4>
+<p>A repayment of at most 5,062.69419 USDC of a Kamino Lend obligation's debt, which its wallet signed on mainnet, under a policy that lists Kamino Lend and caps USDC at 6,000 a transaction:</p>
+<pre tabindex="0" aria-label="The request for the repayment">${curl(REPAY)}</pre>
+<pre tabindex="0" aria-label="The answer without the position's account">${answerOf(REPAY)}</pre>
+<p>The decision is <code>${repay.decision}</code>. The repayment is inside the cap and Kamino Lend is listed; what is not shown is whose obligation it repays. The <code>hint</code> names the obligation, <code>${obligation}</code>.</p>
+<h4 id="with-account">Asked with it</h4>
+<p>The same request with the obligation's account, as an RPC returned it (the <code>data</code> is cut short here):</p>
+<pre tabindex="0" aria-label="The accounts field">${accountsOf(REPAY_ACCOUNT)}</pre>
+<pre tabindex="0" aria-label="The answer with the position's account">${answerOf(REPAY_ACCOUNT)}</pre>
+<p>The decision is <code>${repayAccount.decision}</code>: the obligation's data names the policy's wallet as its owner.</p>
 <p>A position's owner that is neither a wallet nor a recipient of the policy is <code>beneficiary.not_allowed</code>, with the position in <code>address</code> and whose it is in <code>owner</code>. To let an agent pay into someone's position on purpose, list that owner in <code>recipients</code>.</p>
 <p>A position that the same transaction creates has no data yet, so a payment into it is <code>beneficiary.unproven</code> whatever is sent: a new Meteora DLMM position funded in the transaction that opens it. Open the position in one transaction and fund it in the next. Where nothing in the transaction or in an account establishes the owner, the answer is <code>beneficiary.unproven</code> with no <code>hint</code>.</p>
 <p>Taking out of a position, and an instruction that pays nothing in, are not judged by this rule.</p>

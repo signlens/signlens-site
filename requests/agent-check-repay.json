@@ -1,0 +1,42 @@
+{
+  "path": "/v2/check",
+  "body": {
+    "transaction": "AXD/AxyceK/FEIce1uOlg3n05KnbPg2iLM+O30KwWq+rgkxmHkHYAfuz+Ty7X0etb3hWTuvcUc3djNl1lYwRhg6AAQAECTKyfvVknOX8V06VICLXwDVgRY15TozSjrNmsk2snbZCJjyphhA/kLAPHkitKQRQq0OrGZRE73Y/mB/iKusMjWtlIgOiK/yEM5DJY7l9vqk9IkWiMMuOalyTAoSwXOeBtZQ7DixluYJYsxvoagM05DBfNc8/IZVfw2PRjSltLNnv61uSqfpJ3Mde+VpBMw23yLGXf9U3H05n2YIiunAXK3QDBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAANiwEBdj0+UfEm5hVt6F3oxhMFm4RGjQ2j/ooqIlHMcBBLKssRJYzONoLEGLqHL/PfkRAnEvFa8Str5ps0NbAAgGp9UXGHvRZjXa1ARV/cLAwSTGjyFWdaXbustfCAAAAIJjly4cBXK1zNY42WGA22DdkHHbz8MnVbfMkehLU8kPBgcGCw8HBwcMCALaiutPyRlmBwYJDwcHBwwIAtqK60/JGWYHBA8ECwkIIYST5JfASFkHDQAEDwkOCgMQCAECDQYQdK7VTLQ10pAulcItAQAAAAUABQKQ0AMABQAJAw6fBgAAAAAAAcyysDGdmuXSHmAeDsmE0v5r5yB1945DNBqJUJlWfCCgAw0PBgUMAw4CBA==",
+    "loaded_writable": [
+      "9dAj2Aq3e8K1GKP1a61smvSkMQs8haehzeLjHyvf1D3T",
+      "FnhbNQoVtPyUUn9nSR9RYAe8hQ4QHzawF1SitGtb48ja",
+      "nusghtnbEsKDW9xKfj2sUwHRrkkot9k8khtsVncQHsH"
+    ],
+    "loaded_readonly": [
+      "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+      "9fmLuia6aytDiPCycg7CCwBN9sX7tw8AJocutaEjtPfx",
+      "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "HMNm3ZrAvG4zKVv5zpMDA6DKduc612156RUsdAAZf4TC",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "policy": {
+      "schema": "signlens-policy/1",
+      "chain": "solana",
+      "wallets": [
+        "4QuFMumwnBEacLwdP1KSHzro1FVXAqtq5PriMA5zADg5"
+      ],
+      "programs": [
+        "11111111111111111111111111111111",
+        "ComputeBudget111111111111111111111111111111",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr"
+      ],
+      "spend": {
+        "native": "10000000",
+        "tokens": [
+          {
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "max": "6000000000"
+          }
+        ]
+      }
+    }
+  }
+}

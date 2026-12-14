@@ -40,7 +40,7 @@ npm test         # builds, then checks every link, page head, the sitemap, the M
 | `src/build.ts` (`llms`) | `llms.txt`, for an assistant asked about SignLens: what it is, then a part for each reader with the facts they get asked about and their pages' Markdown; `llms-full.txt` is that followed by every page's Markdown |
 | `transactions/` | the transactions the site shows: mainnet ones with their signature, constructed ones marked so |
 | `recordings/` | what a SignLens API answered for each, written by `npm run record` |
-| `requests/`, `answers/` | the other requests the site shows (an Ethereum request, two policy checks), each as the path and body sent, and what a SignLens API answered, written by `npm run record` too and read through `src/asked.ts` |
+| `requests/`, `answers/` | the other requests the site shows (an Ethereum request, the policy checks), each as the path and body sent, and what a SignLens API answered, written by `npm run record` too and read through `src/asked.ts` |
 | `reference/finding-codes.json` | the engine's list of finding codes, copied by `npm run finding-codes` with the engine commit it was taken at, read through `src/codes.ts` and shown on `/finding-codes` |
 | `static/` | the stylesheet, the icons and the images, copied as they are |
 | `design/og.html` | the social preview, rendered into `static/images/og.png` |
@@ -76,10 +76,15 @@ record -- <slug>` writes the answer to `answers/<slug>.json`.
 The policy checks (`agent-check-denied`, `agent-check-allowed`,
 `agent-check-lending`) were recorded on 2026-12-12 from an API built at the engine commit production
 runs, `cb3cf8f9`, and then from production itself, which answered the
-same. To record them from production again:
+same. The two about a repayment (`agent-check-repay`, and
+`agent-check-repay-account`, which sends the obligation's account as an
+RPC returned it) were recorded from production on 2026-12-14, at engine
+`76bd4923`. To record them from production again, a few at a time, since
+the public API answers ten requests a minute:
 
 ```sh
 SIGNLENS_API_URL=https://api.signlens.dev npm run record -- agent-check-denied agent-check-allowed agent-check-lending ethereum-permit
+SIGNLENS_API_URL=https://api.signlens.dev npm run record -- agent-check-repay agent-check-repay-account
 ```
 
 The build refuses a recording whose digest is not its transaction's, and
