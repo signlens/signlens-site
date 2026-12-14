@@ -79,7 +79,8 @@ runs, `cb3cf8f9`, and then from production itself, which answered the
 same. The two about a repayment (`agent-check-repay`, and
 `agent-check-repay-account`, which sends the obligation's account as an
 RPC returned it) were recorded from production on 2026-12-14, at engine
-`76bd4923`. To record them from production again, a few at a time, since
+`76bd4923`. Everything else was recorded again on 2026-12-14 from
+an API built at `76bd4923`, and no answer changed. To record them from production again, a few at a time, since
 the public API answers ten requests a minute:
 
 ```sh
