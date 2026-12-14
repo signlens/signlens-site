@@ -251,7 +251,7 @@ const FIELDS: [string, string][] = [
     ['token_hints', 'Symbols and decimals for tokens the verified list lacks, shown as "claimed, unverified".'],
     [
         'accounts',
-        'Accounts an earlier answer asked for in <code>wanted_accounts</code>, such as a multisig proposal, as your RPC returned them.',
+        'Accounts an earlier answer asked for in <code>wanted_accounts</code>, such as a multisig proposal, as your RPC returned them: each as its <code>address</code>, the <code>owner</code> program, the <code>data</code> in base64 and the <code>slot</code> of the RPC reply; at most 16, of 16 KiB each. All four fields are required.',
     ],
 ];
 
@@ -347,7 +347,7 @@ export function apiPage(): Page {
 <details class="full"><summary>The whole answer to this request</summary><pre tabindex="0" aria-label="The whole answer">${wholeAnswer()}</pre></details>
 <h2 id="limits">Limits</h2>
 <ul>
-<li>Ten explanations a minute for each client IP address, Solana and Ethereum together. Past that the answer is <code>429</code> with <code>Retry-After</code>. For more, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
+<li>Ten explanations a minute for each client IP address, Solana and Ethereum together. Past that the answer is <code>429</code> with <code>Retry-After</code>. On a <code>429</code> or a <code>503</code>, wait the seconds <code>Retry-After</code> names, then send the same request again: a <code>429</code> names the wait until the limit admits the next request, a <code>503</code> names one second. Until an answer comes the client has no explanation. For more, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
 <li>The API answers no cross-origin request from a web page's script: call it from your server, your app, or an extension's background.</li>
 <li>A <code>POST</code> must say <code>Content-Type: application/json</code>, or it is refused with <code>415</code>.</li>
 <li>This is a beta. A client must treat anything but a <code>200</code> as "no explanation", never as a pass.</li>

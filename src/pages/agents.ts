@@ -322,7 +322,13 @@ export function policyCheckPage(): Page {
 <li><b>The position's address derives from its owner's.</b> The check derives it from the addresses in the transaction.</li>
 <li><b>The position's data names its owner</b>, as a Kamino Lend obligation's does (the program accepts a repayment of anyone's obligation), or the position belongs to whoever holds a token, as a Jupiter Lend position does. You read the accounts and send them in <code>accounts</code>. Without them the answer is <code>beneficiary.unproven</code>, with the position in <code>address</code> and the addresses to read in <code>hint</code>.</li>
 </ul>
-<p>On <code>beneficiary.unproven</code> with a <code>hint</code>, read each address with <code>getAccountInfo</code>, or all of them with <code>getMultipleAccounts</code>, and ask again with <code>accounts</code>. The check uses an account's data when the account is owned by the program, is of the position's type and decodes to its last byte. Read it from an RPC you trust, at the time of the check.</p>
+<p>On <code>beneficiary.unproven</code> with a <code>hint</code>, read each address with <code>getAccountInfo</code>, or all of them with <code>getMultipleAccounts</code>, and ask again with <code>accounts</code>. Read it from an RPC you trust, at the time of the check.</p>
+<p id="account-data">What the check requires of each entry of <code>accounts</code>:</p>
+<ul>
+<li><code>address</code>, <code>owner</code>, <code>data</code> and <code>slot</code> are all present. <code>owner</code> is the program that owns the account and <code>slot</code> is the slot your RPC answered at (<code>context.slot</code> of the reply), as a number.</li>
+<li>The <code>owner</code> is the program whose position it is, the data is of the position's account type, and it decodes to its last byte. Data that fails one of these is not used: the explanation carries the finding <code>ACCOUNT_DATA_REFUSED</code> and the answer stays <code>beneficiary.unproven</code>.</li>
+</ul>
+<p>The check reads nothing from the chain itself: it judges the data you send, and <code>slot</code> says which state of the account that was. "At the time of the check" means the read is part of the same step as the check: read the account, ask, and sign on <code>allow</code>, one after the other, and read it again for every new check.</p>
 <h4 id="without-account">Asked without the position's account</h4>
 <p>A repayment of at most 5,062.69419 USDC of a Kamino Lend obligation's debt, which its wallet signed on mainnet, under a policy that lists Kamino Lend and caps USDC at 6,000 a transaction:</p>
 <pre tabindex="0" aria-label="The request for the repayment">${curl(REPAY)}</pre>
@@ -340,7 +346,7 @@ export function policyCheckPage(): Page {
 <p>Act on the <code>code</code>. The codes, the policy's fields and the answer's shape are a contract: a change that is not an addition comes as <code>signlens-policy/2</code> or <code>signlens-check/2</code>.</p>
 <h2 id="limits">Limits</h2>
 <ul>
-<li>Ten requests a minute for each client IP address, counted together with explanations. Past that the answer is <code>429</code> with <code>Retry-After</code>. For production use, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
+<li>Ten requests a minute for each client IP address, counted together with explanations. Past that the answer is <code>429</code> with <code>Retry-After</code>. On a <code>429</code> or a <code>503</code>, wait the seconds <code>Retry-After</code> names, then send the same request again: a <code>429</code> names the wait until the limit admits the next request, a <code>503</code> names one second. The agent does not sign while it waits; it signs when a later answer is a <code>200</code> with <code>"decision": "allow"</code>. For production use, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
 <li>A request is at most 64 KiB.</li>
 <li>An error is <code>{"schema": "signlens-api-error/1", "error": {"code": "…", "message": "…"}}</code>, with status <code>400</code> for a request or a policy the check refuses. Treat anything but a <code>200</code> with <code>"decision": "allow"</code> as a deny, a request that times out or cannot reach the API included: the agent does not sign.</li>
 </ul>
