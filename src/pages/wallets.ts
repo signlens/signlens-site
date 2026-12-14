@@ -35,6 +35,115 @@ function wholeAnswer(): string {
     return JSON.stringify(load(EXAMPLE).recording.explanation, null, 2);
 }
 
+/** The answer document's top-level fields: the name, and what it holds. From the engine's explanation schema. */
+const DOCUMENT: [string, string][] = [
+    ['schema', '<code>"signlens-explanation/2"</code>.'],
+    ['chain', '<code>"solana"</code>, <code>"eip155:1"</code> for Ethereum or <code>"eip155:8453"</code> for Base.'],
+    [
+        'locale',
+        'An object: <code>asked</code>, the language tags the request asked for, in its order; <code>used</code>, the one the document is worded in; <code>direction</code>, <code>"ltr"</code> or <code>"rtl"</code>; <code>review</code>, <code>null</code> for English, else an object whose <code>kind</code> is <code>"reviewed"</code> (with <code>by</code> and <code>on</code>, a date), <code>"unreviewed"</code> or <code>"generated"</code>; <code>fallbacks</code>, how many messages are in English because the language has no translation of them.',
+    ],
+    ['summary', 'A message.'],
+    [
+        'actions',
+        'A list, in order, of <code>{instruction, summary}</code>: the index of the instruction, from 0, and a message. Empty when the transaction only sets up and cleans up.',
+    ],
+    ['verdict', '<code>"ok"</code>, <code>"warn"</code> or <code>"block"</code>.'],
+    [
+        'findings',
+        'A list, most severe first, of <code>{severity, code, message, instruction}</code>. <code>severity</code> is <code>"info"</code>, <code>"warning"</code>, <code>"high"</code> or <code>"critical"</code>; <code>code</code> is one of <a href="/finding-codes">the finding codes</a>; <code>instruction</code> is the index of the instruction, from 0, or <code>null</code>.',
+    ],
+    [
+        'sections',
+        'A list of <code>{kind, title, subtitle, fields, collapsed}</code>: <code>title</code> is a message, <code>subtitle</code> a message or <code>null</code>, <code>collapsed</code> a boolean. Each of <code>fields</code> is <code>{label, value, trust, help}</code>: <code>label</code> a message, <code>value</code> a value, <code>help</code> a message or <code>null</code>.',
+    ],
+    ['effects', 'A list of <code>{type, value, message}</code>: the effect, and the message that words it.'],
+    [
+        'raw',
+        '<code>{format, digest}</code>, or <code>null</code>: the format of what was explained, and the SHA-256 of its message or <code>null</code>.',
+    ],
+    [
+        'wanted_accounts',
+        'A list of <code>{address, reason}</code>, left out when empty: an account whose contents would explain more, and a message saying why. Read each from your RPC and ask again with them in <code>accounts</code>.',
+    ],
+    ['text', 'The whole explanation as plain text. Present only when the request sets <code>render</code>.'],
+];
+
+/** The kinds of part a message is made of. */
+const PARTS: [string, string][] = [
+    ['{text}', 'Words, among them a number the engine wrote with its digits grouped.'],
+    ['{text, emphasis: true}', 'Words to draw as emphasis, where English writes capitals.'],
+    ['{value, text}', 'A value, and how the engine writes it.'],
+    ['{short, text}', 'An address object, and the address shortened, as <code>4aB8…aB3c</code>.'],
+];
+
+/** The types a value takes: the type, and what its `value` is. */
+const VALUES: [string, string][] = [
+    ['text', "A string from the chain or the caller, such as a memo or a token's name."],
+    ['words', 'A message: words of the engine or of a description, such as the label of an option.'],
+    [
+        'amount',
+        '<code>{units, asset, bound, note, words, note_words}</code>. <code>units</code> is a decimal string in the token\'s smallest unit; <code>asset</code> is <code>{id, symbol, decimals, trust, description}</code>, its <code>id</code> <code>"native"</code>, the token\'s address or <code>null</code>; <code>bound</code> is <code>"exact"</code>, <code>"at_least"</code>, <code>"at_most"</code>, <code>"unlimited"</code> or <code>"unknown"</code>; <code>words</code> is the amount as a message, <code>note</code> and <code>note_words</code> a message or <code>null</code>.',
+    ],
+    [
+        'address',
+        "<code>{address, label, label_trust, is_self, stand_in, words}</code>. <code>address</code> is the address, or <code>null</code> when <code>stand_in</code>, a message, says what stands in its place; <code>label</code> and <code>words</code> are a message or <code>null</code>; <code>is_self</code> is true for one of the user's own.",
+    ],
+    ['integer', 'A decimal string.'],
+    ['basis_points', 'A number.'],
+    ['duration', 'A number of seconds.'],
+    ['timestamp', 'A number, Unix seconds.'],
+    ['bytes', 'A string of lowercase hex.'],
+    ['bool', 'A boolean.'],
+    ['list', 'A list of values.'],
+];
+
+/** The kinds of effect: the type, and the fields of its `value`. */
+const EFFECTS: [string, string][] = [
+    ['transfer', '<code>from</code>, <code>to</code>, <code>amount</code>'],
+    ['burn', '<code>account</code>, <code>amount</code>'],
+    [
+        'authority_change',
+        '<code>subject</code>, <code>authority</code> (a message), <code>new_authority</code> (an address or <code>null</code>)',
+    ],
+    ['delegate', '<code>subject</code>, <code>delegate</code>, <code>amount</code>'],
+    ['revoke', '<code>subject</code>'],
+    [
+        'create',
+        '<code>account</code>, <code>owner</code>, <code>deposit</code> (an amount or <code>null</code>), <code>if_missing</code> and <code>not_returned</code> (booleans)',
+    ],
+    ['close', '<code>account</code>, <code>destination</code>'],
+    ['fee', '<code>payer</code>, <code>amount</code>'],
+    ['lifetime', '<code>{"type": "recent_blockhash"}</code>, or <code>{"type": "durable_nonce", "value": {nonce_account}}</code>'],
+    ['proposed', '<code>by</code>, <code>effect</code>: an effect a multisig proposal carries for later, as <code>{type, value}</code>'],
+    ['other', '<code>description</code> (a message)'],
+];
+
+/** The kinds of section: the type, and what it holds. */
+const SECTIONS: [string, string][] = [
+    ['summary', 'The overview, in a paragraph.'],
+    ['instruction', 'One instruction or call, in the order they run; its <code>value</code> is <code>{index}</code>, from 0.'],
+    [
+        'nested',
+        'An instruction carried inside another to run later, a step of a multisig proposal; its <code>value</code> is <code>{parent, index}</code>, from 0.',
+    ],
+    ['message', 'A message or a structure signed off-chain: a text, a sign-in, typed data.'],
+    ['housekeeping', 'Instructions that only set up and clean up, grouped.'],
+    ['signers', 'Who signs and who pays.'],
+    ['fees', 'The fees.'],
+    ['lifetime', 'How long the signature stays valid.'],
+    ['claims', 'What the requesting app states.'],
+    ['raw', 'What was explained, and its digest.'],
+];
+
+/** A table of two columns, the first a code. */
+function pairs(first: string, second: string, rows: [string, string][]): Html {
+    return html`<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">${first}</th><th scope="col" role="columnheader">${second}</th></tr></thead>
+<tbody role="rowgroup">${rows.map(([name, what]) => html`<tr role="row"><td role="cell" data-label="${first}"><code>${name}</code></td><td role="cell" data-label="${second}">${html([what] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
+</table></div>`;
+}
+
 /** Every error the explain and check endpoints answer: the status, the code, and when. */
 const ERRORS: [string, string, string][] = [
     ['400', 'json', 'The body is not JSON, lacks a required field, or has a field the API does not know.'],
@@ -344,6 +453,19 @@ export function apiPage(): Page {
 <dt><code>raw.digest</code></dt><dd>The SHA-256 of the message that was explained, to check that the answer is about the bytes you sent.</dd>
 </dl>
 <p>Each message has its <code>text</code> and its <code>parts</code>, in which an amount, a token or an address is a value of its own, so that a wallet can draw it its own way.</p>
+<h3 id="types">The document's types</h3>
+<p>Everything a renderer has to handle in <code>signlens-explanation/2</code>. A <b>message</b> is <code>{id, parts, text}</code>: <code>id</code> names it, or is <code>null</code>; <code>text</code> is the parts joined. A <b>value</b>, an effect, a section's <code>kind</code> and a lifetime are <code>{"type": "…", "value": …}</code>, with no <code>value</code> where the type carries none. An <b>address</b> and an <b>amount</b> are the objects of the value table, wherever a field holds one. A <code>trust</code> or a <code>label_trust</code> is <code>"fact"</code>, <code>"verified"</code> or <code>"claimed"</code>. A field that has nothing is <code>null</code>.</p>
+<h4 id="types-document">The document</h4>
+${pairs('Field', 'What it holds', DOCUMENT)}
+<h4 id="types-parts">A message's parts</h4>
+${pairs('Part', 'What it is', PARTS)}
+<h4 id="types-values">Values</h4>
+${pairs('Type', 'Its value', VALUES)}
+<h4 id="types-effects">Effects</h4>
+${pairs('Type', 'Its value', EFFECTS)}
+<h4 id="types-sections">Sections</h4>
+${pairs('Type', 'What it holds', SECTIONS)}
+<p>The name <code>signlens-explanation/2</code> changes only when the shape changes incompatibly. A new <code>type</code>, a new optional field and a new finding code come under the same name: keep a default for a <code>type</code> you do not know, which an effect's <code>message</code> and a part's <code>text</code> give you, and draw a finding you do not know by its <code>severity</code>. Code that decides something keys on a finding's <code>code</code> or a message's <code>id</code>, never on the words, which change with the language.</p>
 <details class="full"><summary>The whole answer to this request</summary><pre tabindex="0" aria-label="The whole answer">${wholeAnswer()}</pre></details>
 <h2 id="limits">Limits</h2>
 <ul>
