@@ -25,7 +25,7 @@ const LISTED_PROGRAMS: [string, string][] = [
     ['Kamino Lend', 'KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD'],
 ];
 
-const UPDATED = '2026-12-13';
+const UPDATED = '2026-12-14';
 
 interface Check {
     schema: string;
@@ -121,6 +121,11 @@ const RULES: [string, string, string][] = [
         'recipient.not_allowed, destination.unresolved, recipient.unresolved',
     ],
     [
+        'beneficiary',
+        'An instruction pays from the agent\'s accounts into a program and credits a position there, a loan, a liquidity position or a stake, and the position is not shown to belong to one of the policy\'s wallets or recipients. <a href="#position">How the owner is shown</a>.',
+        'beneficiary.unproven, beneficiary.not_allowed',
+    ],
+    [
         'spend',
         "What leaves the agent's accounts in one asset is over its cap, the asset has no cap, or the amount has no upper bound.",
         'spend.over_cap, spend.not_capped, spend.asset_unknown, spend.unbounded',
@@ -169,7 +174,7 @@ export function forAgentsPage(): Page {
 <p>An agent signs with nobody reading the wallet's window. Its owner says beforehand what it may do, in a small JSON document that travels with each request:</p>
 <ul>
 <li><b>Which programs</b> its transactions may call. A program SignLens has no reviewed description of is denied whatever the policy lists.</li>
-<li><b>Who may receive</b>: the agent's own wallets, and the recipients the owner names. A token account is judged by the wallet that owns it, worked out from the addresses and not taken on the transaction's word.</li>
+<li><b>Who may receive</b>: the agent's own wallets, and the recipients the owner names. A token account is judged by the wallet that owns it, worked out from the addresses and not taken on the transaction's word. A deposit, a repayment or added liquidity must credit a position of the agent's own or of a recipient: a payment into a position whose owner is not shown is denied.</li>
 <li><b>How much</b> of SOL and of each token one transaction may spend, in the token's own units. An amount with no upper bound is denied.</li>
 <li><b>What it may never do</b> unless the owner turns it on: approve a spender, change an account's owner or authority, sign a transaction that a durable nonce keeps valid.</li>
 <li><b>How much slippage</b> a swap may state, and how much it may tip Jito.</li>
@@ -228,7 +233,8 @@ export function policyCheckPage(): Page {
 <dt><code>transaction</code></dt><dd>The transaction the agent would sign, in base64, signed or not.</dd>
 <dt><code>policy</code></dt><dd>The owner's policy, below.</dd>
 <dt><code>loaded_writable</code>, <code>loaded_readonly</code></dt><dd>The addresses the transaction's lookup tables load, in the message's order, as you read them from your RPC. A transaction that loads addresses is denied without them.</dd>
-<dt><code>token_accounts</code>, <code>simulation</code>, <code>accounts</code>, <code>locale</code></dt><dd>As for <a href="/api#explain">an explanation</a>.</dd>
+<dt><code>accounts</code></dt><dd>The data of accounts as your RPC returned them, each as its <code>address</code>, the <code>owner</code> program, the <code>slot</code> of the reply and the <code>data</code> in base64; at most 16, of 16 KiB each. It is how you show whose position a payment credits: a repayment or a deposit into a position whose data names its owner is allowed when you send that position's account. <a href="#position">A position that is credited</a>.</dd>
+<dt><code>token_accounts</code>, <code>simulation</code>, <code>locale</code></dt><dd>As for <a href="/api#explain">an explanation</a>.</dd>
 </dl>
 <p>The agent's wallets and the recipients are the policy's, so <code>own_keys</code> and <code>contacts</code> are not sent.</p>
 <p>A request for a transaction that uses lookup tables, with the addresses they load. It is the one behind <a href="#token-caps">the policy with a token cap</a> below:</p>
@@ -262,7 +268,7 @@ export function policyCheckPage(): Page {
 <pre tabindex="0" aria-label="The answer to the transfer">${answerOf(DENIED)}</pre>
 <dl class="facts">
 <dt><code>decision</code></dt><dd><code>allow</code> or <code>deny</code>: <code>allow</code> when <code>reasons</code> is empty. Act on this field, not on the explanation's <code>verdict</code>, which is what a person would be shown: a verdict of <code>block</code> always denies, a <code>high</code> or <code>critical</code> finding denies unless a switch of the policy permits it, and a verdict of <code>ok</code> is denied when the transaction breaks a rule.</dd>
-<dt><code>reasons</code></dt><dd>Why it was denied; empty when it is allowed. Each has a <code>code</code>, the <code>rule</code> it comes from, and what caused it, by reference into the explanation: the <code>effect</code>, the <code>finding</code> or the <code>instruction</code>, and where they apply the <code>program</code>, the <code>address</code> and the wallet that is its <code>owner</code>, the <code>asset</code> that moved (<code>native</code> or a mint), the <code>amount</code> and the <code>cap</code> in base units (for <code>tip.over_max</code> the tips' total and the maximum), on <code>spend.over_cap</code> and <code>spend.not_capped</code> for SOL how much of the amount left as <code>wrapped</code> SOL when some of it did (when all of it did, <code>asset</code> is the wrapped-SOL mint; a reason about one effect never carries <code>wrapped</code>), and the slippage in <code>bps</code>.</dd>
+<dt><code>reasons</code></dt><dd>Why it was denied; empty when it is allowed. Each has a <code>code</code>, the <code>rule</code> it comes from, and what caused it, by reference into the explanation: the <code>effect</code>, the <code>finding</code> or the <code>instruction</code>, and where they apply the <code>program</code>, the <code>address</code> and the wallet that is its <code>owner</code>, the <code>asset</code> that moved (<code>native</code> or a mint), the <code>amount</code> and the <code>cap</code> in base units (for <code>tip.over_max</code> the tips' total and the maximum), on <code>spend.over_cap</code> and <code>spend.not_capped</code> for SOL how much of the amount left as <code>wrapped</code> SOL when some of it did (when all of it did, <code>asset</code> is the wrapped-SOL mint; a reason about one effect never carries <code>wrapped</code>), the slippage in <code>bps</code>, and on <code>beneficiary.unproven</code> a <code>hint</code>: the addresses of the accounts whose data, sent in the request's <code>accounts</code>, would show whose the position is.</dd>
 <dt><code>unjudged</code></dt><dd>The effects no rule judged, by their place in the explanation's <code>effects</code>: what a reviewed program does that the engine describes in words and that moves nothing it states as a transfer. They are allowed with the program that makes them, and listed so that an allow is never silent about them.</dd>
 <dt><code>program_accounts</code></dt><dd>The transfers allowed because they pay into a listed program's own account, each as the <code>effect</code>, the <code>program</code> whose account it is, and the account's <code>address</code>. <a href="#program-accounts">When an account counts as a program's own</a>.</dd>
 <dt><code>policy</code></dt><dd>The policy's <code>schema</code> and its <code>hash</code>: the SHA-256 of the policy in one canonical form, so that two documents that say the same have the same hash.</dd>
@@ -291,6 +297,18 @@ export function policyCheckPage(): Page {
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Program</th><th scope="col" role="columnheader">Account</th></tr></thead>
 <tbody role="rowgroup">${PROVEN.map(([program, account]) => html`<tr role="row"><td role="cell" data-label="Program">${program}</td><td role="cell" data-label="Account">${account}</td></tr>`)}</tbody>
 </table></div>
+<h3 id="position">A position that is credited</h3>
+<p>A deposit, a repayment or added liquidity is paid to the program, and the program credits a position: a loan, a liquidity position, a stake. Where the tokens go is the <code>recipients</code> rule's question. Whose position gains is the <code>beneficiary</code> rule's, and the answer has to be one of the policy's wallets or recipients: an agent talked into repaying a stranger's loan, inside its caps and through a listed program, is denied.</p>
+<p>The rule judges an instruction that takes from one of the agent's accounts and whose reviewed description says which account holds the position credited. The description also says how the position's owner is known:</p>
+<ul>
+<li><b>The program requires the owner to sign</b>, as a Kamino Lend deposit does. The owner is the account that signs, and nothing is asked of you.</li>
+<li><b>The position's address derives from its owner's.</b> The check derives it from the addresses in the transaction.</li>
+<li><b>The position's data names its owner</b>, as a Kamino Lend obligation's does (the program accepts a repayment of anyone's obligation), or the position belongs to whoever holds a token, as a Jupiter Lend position does. You read the accounts and send them in <code>accounts</code>. Without them the answer is <code>beneficiary.unproven</code>, with the position in <code>address</code> and the addresses to read in <code>hint</code>.</li>
+</ul>
+<p>On <code>beneficiary.unproven</code> with a <code>hint</code>, read each address with <code>getAccountInfo</code>, or all of them with <code>getMultipleAccounts</code>, and ask again with <code>accounts</code>. The check uses an account's data when the account is owned by the program, is of the position's type and decodes to its last byte. Read it from an RPC you trust, at the time of the check.</p>
+<p>A position's owner that is neither a wallet nor a recipient of the policy is <code>beneficiary.not_allowed</code>, with the position in <code>address</code> and whose it is in <code>owner</code>. To let an agent pay into someone's position on purpose, list that owner in <code>recipients</code>.</p>
+<p>A position that the same transaction creates has no data yet, so a payment into it is <code>beneficiary.unproven</code> whatever is sent: a new Meteora DLMM position funded in the transaction that opens it. Open the position in one transaction and fund it in the next. Where nothing in the transaction or in an account establishes the owner, the answer is <code>beneficiary.unproven</code> with no <code>hint</code>.</p>
+<p>Taking out of a position, and an instruction that pays nothing in, are not judged by this rule.</p>
 <p>An effect that no rule judges, because a reviewed program describes it in words and it moves nothing stated as a transfer, is allowed when its program is allowed, and is listed in <code>unjudged</code>. What moves between two of the agent's own accounts is not spending.</p>
 <p>Act on the <code>code</code>. The codes, the policy's fields and the answer's shape are a contract: a change that is not an addition comes as <code>signlens-policy/2</code> or <code>signlens-check/2</code>.</p>
 <h2 id="limits">Limits</h2>
