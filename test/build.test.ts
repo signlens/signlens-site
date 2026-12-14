@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { build } from '../src/build.ts';
+import { findingCodes, readFindingCodes } from '../src/codes.ts';
 import { card, readRecording } from '../src/explanation.ts';
 import { html, raw } from '../src/html.ts';
 import { markdown } from '../src/markdown.ts';
@@ -246,4 +247,24 @@ test("every page says whose part of the site it is in, and that part's menu hold
         const marked = [...text.matchAll(/<div class="sections"[^>]*>(.*?)<\/div>/gs)][0]?.[1] ?? '';
         assert.equal(marked.match(/aria-current=/g)?.length, 1, page.path);
     }
+});
+
+test("the finding codes are the engine's list as copied, and a copy of another form is refused", () => {
+    const copy = JSON.parse(readFileSync(new URL('../reference/finding-codes.json', import.meta.url), 'utf8'));
+    const { codes, engine } = findingCodes();
+    assert.equal(codes.length, copy.document.codes.length);
+    const page = readFileSync(dist('finding-codes.html'), 'utf8');
+    for (const { code } of codes) assert.ok(page.includes(`<code>${code}</code>`), code);
+    assert.ok(page.includes(`<code>${engine}</code>`));
+    assert.deepEqual(JSON.parse(readFileSync(dist('finding-codes.json'), 'utf8')), copy.document);
+    assert.throws(() => readFindingCodes({ ...copy, document: { ...copy.document, schema: 'signlens-finding-codes/2' } }), /schema/);
+    assert.throws(() => readFindingCodes({ ...copy, engine: undefined }), /engine commit/);
+    assert.throws(
+        () => readFindingCodes({ ...copy, document: { ...copy.document, codes: [...copy.document.codes, copy.document.codes[0]] } }),
+        /twice/,
+    );
+    assert.throws(
+        () => readFindingCodes({ ...copy, document: { ...copy.document, codes: [{ ...copy.document.codes[0], severities: ['grave'] }] } }),
+        /severity/,
+    );
 });

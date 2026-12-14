@@ -33,7 +33,7 @@ export function howItWorksPage(): Page {
 <li><b class="badge verdict-block">Blocked</b>: something critical, or an instruction SignLens cannot explain, such as one of an <a href="/warnings/unknown-program">unknown program</a>. SignLens refuses it unless you choose "Continue anyway" and confirm.</li>
 <li><b class="badge verdict-block">Error</b>: no explanation, because the API was away or refused. Nothing is known about the transaction, so it is treated as blocked, never as a pass. "Try again" asks once more while the request waits.</li>
 </ul>
-<p id="severity">The verdict follows the most severe finding. Each finding is marked Info, Warning, High or Critical. With nothing above Info the verdict is OK; a Warning or a High finding makes it Warning; a Critical finding makes it Blocked. An <a href="/warnings/unlimited-token-approval">unlimited approval</a> is a High finding, so its verdict is Warning; an <a href="/warnings/token-account-owner-change">owner change</a> is Critical, so it is Blocked.</p>
+<p id="severity">The verdict follows the most severe finding. Each finding is marked Info, Warning, High or Critical. With nothing above Info the verdict is OK; a Warning or a High finding makes it Warning; a Critical finding makes it Blocked. An <a href="/warnings/unlimited-token-approval">unlimited approval</a> is a High finding, so its verdict is Warning; an <a href="/warnings/token-account-owner-change">owner change</a> is Critical, so it is Blocked. <a href="/finding-codes">Every finding's code and severity</a>.</p>
 <h2>Where the words come from</h2>
 <p>Each program SignLens explains has a reviewed description of its instructions, built from the program's published interface and checked against real mainnet transactions. The badge marks a token or an account SignLens knows by its address, from a verified token list or by deriving it, not by the name it gives itself. The engine words every sentence, in English, or in Simplified Chinese, reviewed by a native speaker, when your browser asks for it. A simulation is a claim by the Solana node that ran it: SignLens holds it against the decoded instructions, and more leaving than they state is a finding.</p>
 <h2>What runs where</h2>
@@ -78,7 +78,7 @@ ${shown('raydium-clmm-open-position')}
         title: 'How SignLens works: clear signing for any Solana wallet',
         description:
             'Dapps connect SignLens like a wallet, but it holds no keys: it explains each request in its own window, then passes it unchanged to your real wallet.',
-        updated: '2026-12-13',
+        updated: '2026-12-14',
         body,
     };
 }

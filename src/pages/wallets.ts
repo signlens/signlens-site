@@ -2,15 +2,16 @@
 // API to try it with, and why display rules alone do not replace it.
 
 import { asked } from '../asked.ts';
+import { type Chain, type FindingCode, findingCodes } from '../codes.ts';
 import { COVERAGE } from '../coverage.ts';
-import { html } from '../html.ts';
+import { type Html, html } from '../html.ts';
 import type { Page } from '../page.ts';
 import { load } from '../shown.ts';
 import { API, CONTACT_EMAIL, REPOSITORY } from '../site.ts';
 import { comparisonTable } from './coverage.ts';
 
 /** When the section's pages were last rewritten. */
-const UPDATED = '2026-12-13';
+const UPDATED = '2026-12-14';
 
 /** The transaction the examples ask about: an owner change, which a balance preview shows nothing of. */
 const EXAMPLE = 'token-account-handed-over';
@@ -336,7 +337,7 @@ export function apiPage(): Page {
 <dl class="facts">
 <dt><code>verdict</code></dt><dd><code>ok</code>, <code>warn</code> or <code>block</code>, from the most severe finding: <code>ok</code> with nothing above <code>info</code>, <code>warn</code> with a <code>warning</code> or a <code>high</code> finding, <code>block</code> with a <code>critical</code> one or with an instruction the engine cannot explain, such as one of a program it has no description of.</dd>
 <dt><code>summary</code></dt><dd>One line saying what the transaction does.</dd>
-<dt><code>findings</code></dt><dd>What the user should read before signing, each with a stable <code>code</code> and a <code>severity</code>: <code>critical</code>, <code>high</code>, <code>warning</code> or <code>info</code>.</dd>
+<dt><code>findings</code></dt><dd>What the user should read before signing, each with a stable <code>code</code> and a <code>severity</code>: <code>critical</code>, <code>high</code>, <code>warning</code> or <code>info</code>. <a href="/finding-codes">Every code, with its severities and what it means</a>.</dd>
 <dt><code>effects</code></dt><dd>What the transaction does, as sentences and as values: what is sent, received, approved, created, closed or handed over.</dd>
 <dt><code>actions</code>, <code>sections</code></dt><dd>Each instruction decoded, with its program and fields, then the signers, the fee and how long the signature stays valid.</dd>
 <dt><code>locale</code></dt><dd>The language the document is worded in, and how many messages fell back to English.</dd>
@@ -367,6 +368,45 @@ export function apiPage(): Page {
         description:
             'POST a Solana transaction or an Ethereum request, get its explanation as JSON: verdict, summary, findings, effects. Free to try, no key. Fields and limits.',
         updated: UPDATED,
+        section: 'wallets',
+        body,
+    };
+}
+
+/** The chains of the list, in the order and under the names the page gives them. */
+const CODE_CHAINS: [Chain, string, string][] = [
+    ['solana', 'solana', 'Solana'],
+    ['evm', 'ethereum', 'Ethereum and Base'],
+];
+
+function codeRows(codes: FindingCode[]): Html[] {
+    return codes.map(
+        ({ code, severities, meaning }) =>
+            html`<tr role="row"><td role="cell" data-label="Code"><code>${code}</code></td><td role="cell" data-label="Severity">${severities.join(', ')}</td><td role="cell" data-label="Meaning">${meaning}</td></tr>`,
+    );
+}
+
+export function findingCodesPage(): Page {
+    const { codes, copied, engine } = findingCodes();
+    const of = (chain: Chain): FindingCode[] => codes.filter((entry) => entry.chains.includes(chain));
+    const body = html`<h1>SignLens finding codes</h1>
+<p class="lead">Every finding in <a href="/api#answer">an explanation</a> has a stable <code>code</code>. These are the ${String(codes.length)} codes the SignLens engine raises: ${String(of('solana').length)} on Solana and ${String(of('evm').length)} on Ethereum and Base, each with the severities it can take and what it means. A wallet draws a finding from its <code>code</code> and its <code>severity</code>, and shows its <code>message</code>, which the engine words for the transaction at hand.</p>
+<p>The list is the engine's own, at build <code>${engine}</code>, copied on ${copied}; <code>GET ${API}/v1/health</code> names the build that is serving. The same list as JSON, <code>signlens-finding-codes/1</code>: <a href="/finding-codes.json">finding-codes.json</a>.</p>
+<h2 id="severity">Severity and the verdict</h2>
+<p>A finding is <code>info</code>, <code>warning</code>, <code>high</code> or <code>critical</code>, and the verdict follows the most severe one: <code>ok</code> with nothing above <code>info</code>, <code>warn</code> with a <code>warning</code> or a <code>high</code> finding, <code>block</code> with a <code>critical</code> one. A code that lists more than one severity takes the one the transaction calls for. <a href="/policy-check">The policy check</a> denies on a <code>high</code> or <code>critical</code> finding unless a switch of the policy permits it.</p>
+${CODE_CHAINS.map(
+    ([chain, id, name]) => html`<h2 id="${id}">${name}</h2>
+<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Code</th><th scope="col" role="columnheader">Severity</th><th scope="col" role="columnheader">Meaning</th></tr></thead>
+<tbody role="rowgroup">${codeRows(of(chain))}</tbody>
+</table></div>`,
+)}
+<p>The codes are a contract: a code keeps its meaning, and new ones are added as the engine learns new programs and new findings. Draw a code you do not know by its <code>severity</code>.</p>`;
+    return {
+        path: '/finding-codes',
+        title: 'SignLens finding codes: every code, severity and meaning',
+        description: `The ${String(codes.length)} finding codes of a SignLens explanation, on Solana and on Ethereum and Base: each code, the severities it takes and what it means.`,
+        updated: copied,
         section: 'wallets',
         body,
     };

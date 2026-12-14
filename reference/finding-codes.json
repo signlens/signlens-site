@@ -1,0 +1,2699 @@
+{
+  "copied": "2026-12-14",
+  "engine": "76bd4923",
+  "document": {
+    "schema": "signlens-finding-codes/1",
+    "codes": [
+      {
+        "code": "ACCOUNT_DATA_REFUSED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "Account data the host supplied is not the account the explanation asked for, and is not used."
+      },
+      {
+        "code": "ACCOUNT_UNCHECKED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A call names an account where the sender's own usually is, and the host did not say which accounts are the user's."
+      },
+      {
+        "code": "ALLOWANCE_OTHER_SPENDER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A batch also gives an allowance through Permit2 to an account that is not the contract it is sent to."
+      },
+      {
+        "code": "AMOUNT_UNLIMITED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "An amount the app's own description names has no limit."
+      },
+      {
+        "code": "APPROVAL",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A spender is approved to take a bounded amount of a token."
+      },
+      {
+        "code": "APPROVAL_FOR_ALL",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "An operator is approved to take every item of a collection, now and later."
+      },
+      {
+        "code": "APPROVAL_ITEM",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "An operator is approved to take one item, such as a liquidity position."
+      },
+      {
+        "code": "APPROVAL_UNLIMITED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A spender is approved to take all of a token, now and whenever more arrives."
+      },
+      {
+        "code": "APP_DESCRIPTION_NOT_CHECKED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The call is shown from the app's own published description, which SignLens has not checked."
+      },
+      {
+        "code": "ASSIGN_ACCOUNT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A derived or third-party account is handed to a program."
+      },
+      {
+        "code": "ASSIGN_OWN_ACCOUNT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The signer's own account is handed to a program."
+      },
+      {
+        "code": "AUTHORITY_REMOVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "An authority is removed for good."
+      },
+      {
+        "code": "BINANCE_AMOUNT_MISMATCH",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The wrapped router is told to spend another exact amount than the one the Binance router hands it."
+      },
+      {
+        "code": "BINANCE_CAP_BELOW_FLOOR",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The expected output is below the least the wrapped router pays out, so part of every outcome goes to the surplus account."
+      },
+      {
+        "code": "BINANCE_COMMISSION",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info",
+          "warning"
+        ],
+        "meaning": "Binance's router takes a commission."
+      },
+      {
+        "code": "BINANCE_FEE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info",
+          "warning"
+        ],
+        "meaning": "Binance's fee router takes a fee."
+      },
+      {
+        "code": "BINANCE_LAYOUT_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The data or the accounts do not have the layout this decoder read; the instruction is blocked."
+      },
+      {
+        "code": "BINANCE_PROGRAM_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "A program the router calls (the router a swap wraps, or the token or Associated Token program of a batch) is loaded from a lookup table the signer cannot read, so what it does cannot be shown; the instruction is blocked."
+      },
+      {
+        "code": "BINANCE_SURPLUS_KEPT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "What the swap pays out above the expected output goes to another account than the user's."
+      },
+      {
+        "code": "BORROWER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A loan belongs to a wallet the user does not sign for."
+      },
+      {
+        "code": "BORROW_ON_ANOTHERS_CREDIT",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A loan is taken as the debt of another account."
+      },
+      {
+        "code": "BYTES_AFTER_ARGUMENTS",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The call carries bytes after its arguments, which the contract does not read."
+      },
+      {
+        "code": "CALLS_OTHER_CHAIN",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A batch of calls is for another chain than the one the wallet is on."
+      },
+      {
+        "code": "CALL_VALUE_NOT_DESCRIBED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The chain's own token is sent with a call whose description is for a call that sends none."
+      },
+      {
+        "code": "CALL_WITHOUT_ACCOUNTS",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A call naming no accounts to a program with no decoder."
+      },
+      {
+        "code": "CASHBACK_NOT_YOURS",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The cashback claimed belongs to, or goes to, another wallet than the user's."
+      },
+      {
+        "code": "CASHBACK_TO_UNVERIFIED_ACCOUNT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "Cashback goes to a token account that cannot be confirmed to be the user's."
+      },
+      {
+        "code": "CHECK_UNAVAILABLE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning",
+          "high",
+          "critical"
+        ],
+        "meaning": "A check's predicate could not be evaluated."
+      },
+      {
+        "code": "CLAIMANT_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A claim is made by, or its record created for, a wallet the user does not control."
+      },
+      {
+        "code": "CLOSE_TO_OTHER",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "An account is closed and its rent goes to an address that is not the signer's."
+      },
+      {
+        "code": "COMPUTE_BUDGET_IGNORED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A Compute Budget instruction inside a v1 transaction."
+      },
+      {
+        "code": "CONTRACT_CODE_NOT_KNOWN",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The host did not say which code an upgradeable contract runs now, so the call is not explained."
+      },
+      {
+        "code": "CONTRACT_UPGRADEABLE",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The contract's code can be replaced, and no version of it was reviewed."
+      },
+      {
+        "code": "CONTRACT_UPGRADED_SINCE_REVIEW",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "An upgradeable contract's code was replaced after its description was reviewed."
+      },
+      {
+        "code": "CREATOR_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "An opt-in is made and paid for by a wallet the user does not control."
+      },
+      {
+        "code": "DECIMALS_MISMATCH",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The decimals in the instruction differ from the snapshot's."
+      },
+      {
+        "code": "DEPOSIT_CREDITED_TO_OTHER",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning",
+          "high"
+        ],
+        "meaning": "What a deposit gives in return is credited to an account that is not the user's."
+      },
+      {
+        "code": "DEPOSIT_FOR_ANOTHER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A deposit is credited to another account than the sender's."
+      },
+      {
+        "code": "DEPOSIT_PAYER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info",
+          "high"
+        ],
+        "meaning": "What is deposited, lent or spent comes from an account or a signer that is not the user's."
+      },
+      {
+        "code": "DERIVED_UNAVAILABLE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A derived value could not be computed."
+      },
+      {
+        "code": "DESTINATION_NOT_VERIFIED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A destination token account cannot be confirmed to be the user's."
+      },
+      {
+        "code": "DFLOW_INPUT_UNNAMED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The bytes do not name the token sent."
+      },
+      {
+        "code": "DFLOW_OUTPUT_UNNAMED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The bytes do not name the token received."
+      },
+      {
+        "code": "DFLOW_ROUTE_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The accounts that fix the layout or name the tokens are loaded from lookup tables, or the layout is not the one the decoder knows."
+      },
+      {
+        "code": "DRIFT_ADMIN_CHANGE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The admin of the Drift protocol is handed to an account that is not the user's."
+      },
+      {
+        "code": "DUPLICATE_COMPUTE_BUDGET",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The same Compute Budget setting appears twice."
+      },
+      {
+        "code": "DURABLE_NONCE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The transaction is bound to a durable nonce."
+      },
+      {
+        "code": "EFFECT_UNAVAILABLE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A declared effect could not be rendered."
+      },
+      {
+        "code": "EMPTY_MESSAGE",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The message to sign is empty."
+      },
+      {
+        "code": "ESCROW_FOR_OTHER",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The user pays to create an escrow or staking account that another wallet will control."
+      },
+      {
+        "code": "ESCROW_OWNER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "An escrow or staking account belongs to a wallet the user does not control."
+      },
+      {
+        "code": "FARM_OWNER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A farm position belongs to an account the user does not control."
+      },
+      {
+        "code": "FEES_GO_TO_CREATOR",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "Collected fees go to the pool's creator, who is not the user."
+      },
+      {
+        "code": "FEES_NOT_YOURS",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "Collected fees go to a creator that is not the user."
+      },
+      {
+        "code": "FEES_TO_UNVERIFIED_ACCOUNT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "Creator fees go to a token account that cannot be confirmed to be the user's."
+      },
+      {
+        "code": "FEE_CLAIMER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The trading fees of a launch configuration go to an account that is not the user's."
+      },
+      {
+        "code": "FEE_COLLECTOR_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The pool's creator, who signs and receives the fees, is not the user."
+      },
+      {
+        "code": "FEE_PAID_BY_OTHER",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "Someone other than the signer pays the fee."
+      },
+      {
+        "code": "FEE_PORTION",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A share of the output is paid to another account as the fee of the app that built the transaction."
+      },
+      {
+        "code": "FLASHX_FEE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The FLASHX router takes its fee."
+      },
+      {
+        "code": "FLASHX_ROUTE_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The data or the accounts do not have the layout this decoder read; the instruction is blocked."
+      },
+      {
+        "code": "FLASH_LOAN_TO_OTHER",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "Flash-borrowed tokens go to an account that is not the user's, while the repayment is taken from the user."
+      },
+      {
+        "code": "GMGN_FEE_NOT_READ",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The coin is priced in a token other than SOL, for which how the router takes its fee was not seen."
+      },
+      {
+        "code": "GMGN_SWAP_ROUTE_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The data or the accounts do not have the layout this decoder read; the swap is blocked."
+      },
+      {
+        "code": "GMGN_SWAP_SPONSORED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A sponsor pays the fee and fronts rent, which the router has the user repay in USDC at a price the transaction sets."
+      },
+      {
+        "code": "GMGN_SWAP_VENUE_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A venue's program is loaded from a lookup table the signer cannot read, so which program the router calls cannot be verified."
+      },
+      {
+        "code": "HIGH_JITO_TIP",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The Jito tips in the transaction are unusually large."
+      },
+      {
+        "code": "HIGH_PRIORITY_FEE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The priority fee is unusually large."
+      },
+      {
+        "code": "HIGH_SLIPPAGE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A swap's slippage tolerance is above 10%."
+      },
+      {
+        "code": "HOST_FEE_ACCOUNT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "Part of the swap fee goes to a host fee account named by whoever built the transaction."
+      },
+      {
+        "code": "IGNORED_TRAILING_BYTES",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info",
+          "warning"
+        ],
+        "meaning": "The instruction data runs past its arguments, into bytes the program ignores."
+      },
+      {
+        "code": "INSTRUCTION_NOT_DECODED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "A known instruction this version does not explain yet."
+      },
+      {
+        "code": "ITEM_OR_TOKEN_AMOUNT",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The contract is not known to be an NFT collection: if it is a token, the number shown is an amount in raw units."
+      },
+      {
+        "code": "KOBAYASHI_INPUT_UNNAMED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The account the swap spends from is not one of the signer's token accounts for a verified token, so the token sent is not named."
+      },
+      {
+        "code": "KOBAYASHI_ROUTE_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The data or the accounts do not have the layout this decoder read; the swap is blocked."
+      },
+      {
+        "code": "KOBAYASHI_VENUE_UNKNOWN",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A hop calls a program that is not a venue this decoder knows, and the router passes it the signer's accounts and signature."
+      },
+      {
+        "code": "KOBAYASHI_VENUE_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A hop's program is loaded from a lookup table the signer cannot read, so which program it is cannot be verified."
+      },
+      {
+        "code": "LAUNCH_CREATOR_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info",
+          "high"
+        ],
+        "meaning": "A token is launched with a creator that is not the user."
+      },
+      {
+        "code": "LAUNCH_PAYER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A launch is signed for and paid by a key that is not the user's."
+      },
+      {
+        "code": "LEDGER_OWNER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A ledger belongs to a wallet the user does not control."
+      },
+      {
+        "code": "LEFT_IN_CONTRACT",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "Some of a token would stay in the contract, where anyone's next transaction can take it."
+      },
+      {
+        "code": "LEFT_IN_ROUTER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "Some of a token would stay in the router, where anyone's next transaction can take it."
+      },
+      {
+        "code": "LENDING_OWNER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A lending position or obligation is operated by, or spends from, an account the user does not control."
+      },
+      {
+        "code": "LIFI_PROXY_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The proxy call names no program, calls a program loaded from a lookup table the signer cannot read, or calls the proxy again; what it does cannot be shown, and it is blocked."
+      },
+      {
+        "code": "LIQUIDITY_OWNER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "Liquidity is moved by a key that is not the user's."
+      },
+      {
+        "code": "LIQUID_MESH_COMMISSION",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info",
+          "warning"
+        ],
+        "meaning": "The Liquid Mesh router takes a commission."
+      },
+      {
+        "code": "LIQUID_MESH_ROUTE_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The data or the accounts do not have the layout this decoder read; the swap is blocked."
+      },
+      {
+        "code": "LIQUID_MESH_VENUE_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A venue's program is loaded from a lookup table the signer cannot read, so which program the router calls cannot be verified."
+      },
+      {
+        "code": "LOCK_CREATOR_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A lock belongs to a creator the user does not control."
+      },
+      {
+        "code": "LOCK_RECIPIENT_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info",
+          "high"
+        ],
+        "meaning": "A lock's recipient is a wallet the user does not control."
+      },
+      {
+        "code": "LOCK_SENDER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The tokens locked leave an account the user does not control."
+      },
+      {
+        "code": "LOCK_SIGNER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A change to a lock, or its cancellation, is signed by a wallet the user does not control."
+      },
+      {
+        "code": "LOOKALIKE_ADDRESS",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A counterparty's address imitates an address the signer knows (same first and last characters, different key)."
+      },
+      {
+        "code": "LOOKUP_TABLE_CHANGED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A lookup table is modified."
+      },
+      {
+        "code": "LOOKUP_TABLE_FROZEN",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A lookup table is frozen for good."
+      },
+      {
+        "code": "LOOKUP_TABLE_MUTATED_IN_USE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The transaction modifies a lookup table it also uses."
+      },
+      {
+        "code": "MAKER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "An order belongs to, or is placed by, a maker the user does not control."
+      },
+      {
+        "code": "MALFORMED_INSTRUCTION",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "Instruction data that does not parse."
+      },
+      {
+        "code": "MALFORMED_PROPOSAL",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "A proposal account that does not derive from its multisig and transaction index."
+      },
+      {
+        "code": "MANAGER_ALLOWANCE",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A batch also gives the position manager an allowance over the token through Permit2."
+      },
+      {
+        "code": "MEMO_NOT_UTF8",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "Memo bytes are not valid UTF-8."
+      },
+      {
+        "code": "MINIMUM_IF_LIQUIDITY",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The least amounts hold only if the position still has liquidity."
+      },
+      {
+        "code": "MINIMUM_IN_RAW_UNITS",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The least amounts are in raw units, because the call does not name the position's tokens."
+      },
+      {
+        "code": "MINT_FOR_ANOTHER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "NFTs are minted to another account than the payer's."
+      },
+      {
+        "code": "MISSING_ACCOUNTS",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "An instruction that lacks the accounts its program requires."
+      },
+      {
+        "code": "MORPHO_AUTHORIZATION_CHECKED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The account authorized on Morpho is its bundler, which acts only for the account that sends it a transaction."
+      },
+      {
+        "code": "MORPHO_AUTHORIZATION_OWN",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The account authorized on Morpho is another of the user's own."
+      },
+      {
+        "code": "MORPHO_AUTHORIZATION_UNKNOWN",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "An unknown account is authorized to manage the user's Morpho positions."
+      },
+      {
+        "code": "MORPHO_MARKET_UNCHECKED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The Morpho market is not one checked here; anyone can create a market."
+      },
+      {
+        "code": "MORPHO_NO_DEADLINE",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A Morpho authorization's signature does not expire."
+      },
+      {
+        "code": "MORPHO_OTHER_AUTHORIZER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A Morpho authorization names another account than the one asked to sign."
+      },
+      {
+        "code": "MORPHO_SUBMITS_AUTHORIZATION",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The transaction also submits the user's signed authorization of Morpho's bundler."
+      },
+      {
+        "code": "MSOL_ACCOUNT_NOT_YOURS",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The mSOL moves to or from an account that cannot be confirmed to be the user's."
+      },
+      {
+        "code": "MULTISIG_CONFIG_AUTHORITY",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A multisig created with a config authority, which may change it without the members' approval."
+      },
+      {
+        "code": "MULTISIG_CONFIG_CHANGE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A proposal to change a multisig's configuration."
+      },
+      {
+        "code": "NAMES_ANOTHER_ACCOUNT",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A value of a call shown from the app's description is an account that is not the user's."
+      },
+      {
+        "code": "NEW_CREATOR_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A pool's creator role and its share of the fees go to an account that is not the user's."
+      },
+      {
+        "code": "NONCE_AUTHORITY_CHANGE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "Control of a nonce account changes."
+      },
+      {
+        "code": "NOTHING_IN_RETURN",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The order taken offers nothing in return for what is given."
+      },
+      {
+        "code": "NO_DEPOSIT_LIMIT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A rebalance sets no limit on how much of a token it may take."
+      },
+      {
+        "code": "NO_INSTRUCTIONS",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The transaction has no instructions."
+      },
+      {
+        "code": "NO_MAXIMUM",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "Nothing limits what a swap may take of the token sent."
+      },
+      {
+        "code": "NO_MINIMUM",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning",
+          "high"
+        ],
+        "meaning": "Nothing sets a least amount that must come out."
+      },
+      {
+        "code": "NO_MINIMUM_OUTPUT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A swap's least output is one base unit or nothing."
+      },
+      {
+        "code": "OBLIGATION_OWNER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A lending obligation belongs to an account the user does not control."
+      },
+      {
+        "code": "OPAQUE_DATA",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The request signs bytes that are not text, with nothing that says what they stand for."
+      },
+      {
+        "code": "OPAQUE_HASH",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The request signs 32 bytes, which can be the hash of anything."
+      },
+      {
+        "code": "OPTIONAL_ACCOUNT_AMBIGUOUS",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The optional accounts cannot be attributed to slots."
+      },
+      {
+        "code": "ORDERS_MAY_BE_LEFT_OUT",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "Of several orders only some are taken, the first that still can be."
+      },
+      {
+        "code": "ORDER_ANY_OF_YOURS",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The order offers any item of a collection, so the taker chooses which."
+      },
+      {
+        "code": "ORDER_MAKER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "An order belongs to an account the user does not control."
+      },
+      {
+        "code": "ORDER_NOTHING_IN_RETURN",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The order signed gives away what is offered and pays what it asks for to someone else."
+      },
+      {
+        "code": "ORDER_NO_END",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The order does not end by itself."
+      },
+      {
+        "code": "ORDER_OTHER_OFFERER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The order names another account than the one asked to sign as the one offering."
+      },
+      {
+        "code": "ORDER_OWNER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "An order belongs to, or is placed by, a key that is not the user's."
+      },
+      {
+        "code": "ORDER_PARTLY_FILLED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The order can be taken in parts, so less may be given and received than shown."
+      },
+      {
+        "code": "ORDER_SIGNATURE",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The signature is the order itself: anyone can take what is offered by paying what it asks."
+      },
+      {
+        "code": "OUTPUT_BEFORE_TOKEN_FEES",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The least amount is what the router pays out, not what arrives, for a token that may charge on transfer."
+      },
+      {
+        "code": "OUTPUT_LEFT_IN_ROUTER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The output is left in the router itself, where anyone's next transaction can take it."
+      },
+      {
+        "code": "OUTPUT_TO_ANOTHER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The output is paid to another account than the sender's."
+      },
+      {
+        "code": "OUTPUT_TO_OTHER_ACCOUNT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A swap's output goes to a separate destination account that cannot be confirmed to be the user's."
+      },
+      {
+        "code": "OUTPUT_TO_OWN_ACCOUNT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A swap's output goes to another of the user's own token accounts than the usual one."
+      },
+      {
+        "code": "PARTIAL_FILL",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The pool may take less than the amount shown and deliver correspondingly less."
+      },
+      {
+        "code": "PAYER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "An account is created and paid for by a wallet the user does not control."
+      },
+      {
+        "code": "PERMANENT_DELEGATE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A mint is created with a permanent delegate."
+      },
+      {
+        "code": "PERMIT2_ALLOWANCE",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The signature is a Permit2 allowance: the spender can take the tokens shown until it ends."
+      },
+      {
+        "code": "PERMIT2_TRANSFER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The signature lets the spender take up to each amount shown once, through Permit2."
+      },
+      {
+        "code": "PERMIT2_WITNESS_NOT_EXPLAINED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A Permit2 signature carries conditions that are not explained."
+      },
+      {
+        "code": "PERMIT_NO_DEADLINE",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A permit's allowance does not end by itself."
+      },
+      {
+        "code": "PERMIT_OTHER_OWNER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A permit names another owner than the account asked to sign."
+      },
+      {
+        "code": "PERMIT_SIGNATURE",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The signature is a token approval that anyone holding it can submit."
+      },
+      {
+        "code": "PERMIT_UNLIMITED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A signed allowance has no limit."
+      },
+      {
+        "code": "POOL_CREATED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The call also creates the pool, at a starting price it sets, if there is none yet."
+      },
+      {
+        "code": "POOL_CREATOR_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A pool is created, or its creator role handed over, by an account the user does not control."
+      },
+      {
+        "code": "POOL_HOOK",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A pool of the trade runs code of its own on every swap."
+      },
+      {
+        "code": "POSITION_FOR_ANOTHER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A position is issued to another account, which can take out what is added."
+      },
+      {
+        "code": "POSITION_FOR_OTHER",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The user pays to create a position that another wallet will own."
+      },
+      {
+        "code": "POSITION_OF_ANOTHER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "Liquidity is added to a position held by another account."
+      },
+      {
+        "code": "POSITION_OWNER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A position belongs to, or is created for, an owner that is not the user."
+      },
+      {
+        "code": "POSITION_SIGNER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A position is operated by a signer that is not the user."
+      },
+      {
+        "code": "POSITION_TO_OTHER",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A position NFT is minted to an address that is not the user's."
+      },
+      {
+        "code": "PRICE_LIMIT_SET",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A price limit is set, so the swap may stop early and move less than shown."
+      },
+      {
+        "code": "PROGRAM_AUTHORITY_CHANGE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "An upgrade or buffer authority changes hands."
+      },
+      {
+        "code": "PROGRAM_AUTHORITY_GIVEN_AWAY",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The signer hands its upgrade or buffer authority to another key."
+      },
+      {
+        "code": "PROGRAM_AUTHORITY_REMOVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high",
+          "critical"
+        ],
+        "meaning": "An upgrade authority is removed for good; the program can never change again."
+      },
+      {
+        "code": "PROGRAM_CLOSED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning",
+          "critical"
+        ],
+        "meaning": "A program is closed and deleted."
+      },
+      {
+        "code": "PROGRAM_DATA_MISMATCH",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The data account given is not the program's."
+      },
+      {
+        "code": "PROGRAM_DEPLOY",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A new program is deployed from a buffer."
+      },
+      {
+        "code": "PROGRAM_MIGRATE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A program is migrated to another loader."
+      },
+      {
+        "code": "PROGRAM_UPGRADE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "A program's code is replaced with a buffer's contents."
+      },
+      {
+        "code": "PROPOSAL_CONTENT_FROM_RPC",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A vote on, or execution of, a proposal whose content is shown from its transaction account as the host's RPC returned it."
+      },
+      {
+        "code": "PROPOSAL_CONTENT_NOT_SHOWN",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A vote on, or execution of, a proposal whose content is on chain rather than in the signed bytes."
+      },
+      {
+        "code": "PROPOSAL_PROGRAM_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "A proposal step calls a program loaded from a lookup table."
+      },
+      {
+        "code": "RAW_HASH",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The request signs a bare hash with nothing that says what it stands for."
+      },
+      {
+        "code": "RAYDIUM_ROUTE_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The data or the accounts do not have the layout this decoder read, a hop goes through a pool it has not read, or the accounts naming the tokens are loaded from lookup tables; blocked."
+      },
+      {
+        "code": "REALLOCATION_PENALTY",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "Part of what comes out pays for moving the vault's funds into the market."
+      },
+      {
+        "code": "RECIPIENT_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "What comes out goes to an account or a key that is not the user's."
+      },
+      {
+        "code": "RECIPIENT_OTHER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "What an order gives goes to another account than the user's."
+      },
+      {
+        "code": "RECIPIENT_TOKEN_CONTRACT",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The recipient is the token's own contract."
+      },
+      {
+        "code": "RECIPIENT_UNCHECKED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "What an order gives goes to an account that could not be compared with the user's."
+      },
+      {
+        "code": "RECIPIENT_ZERO",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The recipient is the zero address."
+      },
+      {
+        "code": "REFERRAL_ACCOUNT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "Part of the fee goes to a referral account named by whoever built the transaction."
+      },
+      {
+        "code": "RENT_RECIPIENT_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "An order's rent goes to an account that is not the user's."
+      },
+      {
+        "code": "RENT_TO_OTHER",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "An account's rent goes to an account that is not the user's."
+      },
+      {
+        "code": "REPAY_FOR_ANOTHER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The debt repaid is another account's."
+      },
+      {
+        "code": "ROUTER_ALLOWANCE",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A batch also gives the router an allowance over the token through Permit2."
+      },
+      {
+        "code": "ROUTER_BALANCE_SWAPPED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "An amount of zero makes the router swap what it holds itself."
+      },
+      {
+        "code": "ROUTE_PAST_THE_POOLS_READ",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The route may run through more pools than the ones read."
+      },
+      {
+        "code": "SAFE_CALL_NOT_EXPLAINED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "What a Safe transaction's call does is not explained."
+      },
+      {
+        "code": "SAFE_DELEGATE_CALL",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "A Safe transaction is a delegate call, which runs other code with the Safe's storage and funds."
+      },
+      {
+        "code": "SAFE_GAS_REFUND",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "Whoever submits the Safe transaction is repaid for gas out of the Safe."
+      },
+      {
+        "code": "SAFE_OWNER_APPROVAL",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The signature is one owner's approval of a Safe transaction."
+      },
+      {
+        "code": "SETTLER_FEE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info",
+          "warning"
+        ],
+        "meaning": "Part of what is sent or received goes to another account than the destination."
+      },
+      {
+        "code": "SETTLER_INPUT_UNNAMED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The account the swap spends from is not one of the signer's token accounts and no step names its mint, so the token sent is not named."
+      },
+      {
+        "code": "SETTLER_OUTPUT_UNNAMED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The destination is not one of the signer's token accounts and no step names its mint, so the token received is not named."
+      },
+      {
+        "code": "SETTLER_ROUTE_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The data or the accounts do not have the layout this decoder read; the swap is blocked."
+      },
+      {
+        "code": "SETTLER_VENUE_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A venue's program is loaded from a lookup table the signer cannot read, so which program Settler calls cannot be verified."
+      },
+      {
+        "code": "SHARE_FEE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The trade pays a share fee to an account named by whoever built the transaction."
+      },
+      {
+        "code": "SHARE_TO_OTHER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A share of the output far larger than an app's fee is paid to another account."
+      },
+      {
+        "code": "SHARING_ADMIN_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "Fee shares are set by a wallet the user does not control."
+      },
+      {
+        "code": "SIGN_IN_CAPABILITIES",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A sign-in message also grants the site permissions to act for the user."
+      },
+      {
+        "code": "SIGN_IN_MALFORMED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The text begins like a sign-in message but does not follow the format."
+      },
+      {
+        "code": "SIGN_IN_OTHER_ACCOUNT",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A sign-in message names another account than the one asked to sign."
+      },
+      {
+        "code": "SIGN_IN_OTHER_CHAIN",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A sign-in message is for another chain than the one the wallet is on."
+      },
+      {
+        "code": "SIGN_IN_OTHER_SITE",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "A sign-in message is for another site than the one asking."
+      },
+      {
+        "code": "SIGN_IN_SITE_UNCHECKED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The host did not say which site is asking, so the site a sign-in names was not checked."
+      },
+      {
+        "code": "SIMULATION_AGREES",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The simulated balance changes stay within the decoded effects."
+      },
+      {
+        "code": "SIMULATION_DISAGREES",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning",
+          "high"
+        ],
+        "meaning": "The simulated balance changes of the signer's accounts contradict the decoded effects."
+      },
+      {
+        "code": "SIMULATION_FAILED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The host's simulation failed, so the transaction would not execute as shown."
+      },
+      {
+        "code": "STAKE_AUTHORITY_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A stake spends from a token account the user does not control."
+      },
+      {
+        "code": "STAKE_DEACTIVATE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "Stake is deactivated."
+      },
+      {
+        "code": "STAKE_FOR_OTHER",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "Tokens are staked into a staking account that is not the user's."
+      },
+      {
+        "code": "STAKE_LOCKUP_SET",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning",
+          "high"
+        ],
+        "meaning": "A lockup is placed on a stake account."
+      },
+      {
+        "code": "STAKE_STAKER_CHANGE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning",
+          "high"
+        ],
+        "meaning": "The stake authority of a stake account changes hands."
+      },
+      {
+        "code": "STAKE_WITHDRAWER_CHANGE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high",
+          "critical"
+        ],
+        "meaning": "The withdraw authority of a stake account changes hands."
+      },
+      {
+        "code": "STAKE_WITHDRAW_TO_OTHER",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "Staked SOL is withdrawn to an address that is not the signer's."
+      },
+      {
+        "code": "STEP_NOT_EXPLAINED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "One of the calls a contract runs in the transaction has no reviewed description."
+      },
+      {
+        "code": "SUMMARY_UNAVAILABLE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The summary template could not be rendered in full."
+      },
+      {
+        "code": "SUPPLY_FOR_ANOTHER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A deposit is credited to another account, which alone can withdraw it."
+      },
+      {
+        "code": "SWAP_AUTHORITY_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The swap spends from accounts the signer does not control."
+      },
+      {
+        "code": "SWAP_OWNER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A swap spends from a token account the user does not control."
+      },
+      {
+        "code": "SWAP_PAYER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A swap spends from token accounts the user does not control."
+      },
+      {
+        "code": "TEXT_HIDDEN_CHARACTERS",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The text holds invisible or direction-changing characters."
+      },
+      {
+        "code": "TEXT_SIGNATURE",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The request signs a text, which moves nothing by itself."
+      },
+      {
+        "code": "TITAN_AMOUNT_FROM_LEDGER",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The swap's mode takes its amount from a token ledger the transaction recorded, so the amount is not in the bytes."
+      },
+      {
+        "code": "TITAN_ROUTE_NOT_SHOWN",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The route runs through a venue this decoder has not read, so the legs are not listed; the tokens and amounts are still from the fixed part of the layout."
+      },
+      {
+        "code": "TITAN_ROUTE_UNRESOLVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The data or the accounts do not have the layout this decoder read, or the accounts naming the tokens are loaded from lookup tables; the swap is blocked."
+      },
+      {
+        "code": "TOKEN_ACCOUNT_GIVEN_AWAY",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The signer gives away ownership of a token account."
+      },
+      {
+        "code": "TOKEN_ACCOUNT_NOT_VERIFIED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A token account cannot be confirmed to be the user's."
+      },
+      {
+        "code": "TOKEN_ACCOUNT_NOT_YOURS",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A check that wants one of the signer's token accounts found a token account the transaction proves is another wallet's."
+      },
+      {
+        "code": "TOKEN_AUTHORITY_CHANGE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A token or mint authority changes hands."
+      },
+      {
+        "code": "TOKEN_BURN",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "Tokens are destroyed."
+      },
+      {
+        "code": "TOKEN_DELEGATE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A delegate may spend a bounded amount."
+      },
+      {
+        "code": "TOKEN_LEDGER_NOT_SET_HERE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The amount comes from a token ledger that the transaction did not set."
+      },
+      {
+        "code": "TOKEN_PROGRAM_FROM_LOOKUP_TABLE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The token program account comes from a lookup table."
+      },
+      {
+        "code": "TOKEN_UNVERIFIED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The contract is not a token known here: the amount is in raw units, or the number of an item."
+      },
+      {
+        "code": "TRACKING_GIVEN_SIGNER",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A tracking instruction is handed a signer its public source never uses."
+      },
+      {
+        "code": "TRADER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A position or a trade belongs to a trader the user does not sign for."
+      },
+      {
+        "code": "TRANSACTION_NOT_EXPLAINED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The call is not one that is explained yet."
+      },
+      {
+        "code": "TRANSACTION_OTHER_CHAIN",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The transaction names another chain than the one the wallet is said to be on."
+      },
+      {
+        "code": "TRANSFER_FROM",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "An item or token is taken out of an account, which works only if that account approved it."
+      },
+      {
+        "code": "TRANSFER_HOOK",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A Token-2022 transfer runs the mint's transfer hook program."
+      },
+      {
+        "code": "TYPED_DATA_ANY_CHAIN",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The typed data names no chain, so the signature can be used on every chain."
+      },
+      {
+        "code": "TYPED_DATA_NO_CONTRACT",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The typed data names no contract that checks the signature."
+      },
+      {
+        "code": "TYPED_DATA_OLD_FORMAT",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The request uses an older format of typed data that is not explained."
+      },
+      {
+        "code": "TYPED_DATA_OTHER_CHAIN",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The typed data is for another chain than the one the wallet is on."
+      },
+      {
+        "code": "UNEXPECTED_ACCOUNT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info",
+          "warning"
+        ],
+        "meaning": "An account a verified label expected turned out to be another one."
+      },
+      {
+        "code": "UNEXPECTED_TOKEN_PROGRAM",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The token program passed to the ATA program is not one of the two SPL token programs."
+      },
+      {
+        "code": "UNKNOWN_INSTRUCTION",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "The program is in the pack but this discriminator is not."
+      },
+      {
+        "code": "UNKNOWN_PROGRAM",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "A program with no decoder."
+      },
+      {
+        "code": "UNKNOWN_RECIPIENT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The signer keeps an address book and a recipient is not in it (nor one of its own keys, nor a known program or token account)."
+      },
+      {
+        "code": "UNKNOWN_SWAP_MODE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The swap mode is not one the program accepts, so the transaction will fail."
+      },
+      {
+        "code": "UNKNOWN_TYPED_DATA",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "What a signature over this typed data permits is not known."
+      },
+      {
+        "code": "UNKNOWN_VARIANT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "critical"
+        ],
+        "meaning": "An enum tag the reviewed descriptor does not know."
+      },
+      {
+        "code": "UNLIMITED_DELEGATE",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A delegate may spend an unlimited amount."
+      },
+      {
+        "code": "UNRESOLVED_ACCOUNT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A decoded account whose address is not in the signed bytes."
+      },
+      {
+        "code": "UNSEEN_TRIGGER_TARGET",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "An auto-close target is one no call seen has used."
+      },
+      {
+        "code": "UNWRAP_NOT_YOURS",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info",
+          "high"
+        ],
+        "meaning": "Wrapped SOL is unwrapped to an address that is not the user's, or tokens are burned from an account that is not the user's."
+      },
+      {
+        "code": "VALUE_SENT",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The call sends some of the chain's own token along."
+      },
+      {
+        "code": "VALUE_SENT_BACK",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The transaction sends more than the order takes; the rest is sent back."
+      },
+      {
+        "code": "VAULT_ADMIN_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "A vault's allocation is changed by a key that is not the user's."
+      },
+      {
+        "code": "VAULT_USER_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A vault operation moves tokens and shares of an account the user does not control."
+      },
+      {
+        "code": "VOLUME_RECORD_NOT_YOURS",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The record closed belongs to another signer of the transaction."
+      },
+      {
+        "code": "VOTE_DELEGATE_NOT_YOU",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A vote is cast by a delegate the user does not control."
+      },
+      {
+        "code": "VOTE_RECORD_NOT_DERIVED",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The vote record is not the one the program derives for the voter and proposal."
+      },
+      {
+        "code": "WITHDRAW_TO_ANOTHER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "What is withdrawn is sent to another account than the sender's."
+      },
+      {
+        "code": "WRAP_TO_OTHER",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "SOL is wrapped into a token account that cannot be confirmed to be the user's."
+      }
+    ]
+  }
+}

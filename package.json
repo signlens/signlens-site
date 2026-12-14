@@ -18,6 +18,7 @@
     "format": "biome check --write .",
     "test": "node --test --test-randomize \"test/**/*.test.ts\"",
     "favicon": "node scripts/favicon.ts",
+    "finding-codes": "node scripts/finding-codes.ts",
     "record": "node scripts/record.ts",
     "serve": "node scripts/serve.ts"
   },

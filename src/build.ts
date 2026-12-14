@@ -7,6 +7,7 @@
 import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { asked, usedRequests } from './asked.ts';
+import { findingCodesDocument } from './codes.ts';
 import { COVERAGE } from './coverage.ts';
 import { markdown } from './markdown.ts';
 import { fileFor, markdownFor, type Page, render, type Section } from './page.ts';
@@ -17,7 +18,7 @@ import { examplePages } from './pages/examples.ts';
 import { homePage } from './pages/home.ts';
 import { incidentPages } from './pages/incidents.ts';
 import { installPage, notFoundPage, privacyPage, securityPage } from './pages/info.ts';
-import { apiPage, enginePage, forWalletsPage, srfc39Page } from './pages/wallets.ts';
+import { apiPage, enginePage, findingCodesPage, forWalletsPage, srfc39Page } from './pages/wallets.ts';
 import { warningPages } from './pages/warnings.ts';
 import { load, used } from './shown.ts';
 import { API, CONTACT_EMAIL, CONTENT_SIGNAL, ORIGIN, REPOSITORY, SECURITY_EMAIL } from './site.ts';
@@ -37,6 +38,7 @@ export function pages(): Page[] {
         forWalletsPage(),
         srfc39Page(),
         apiPage(),
+        findingCodesPage(),
         enginePage(),
         forAgentsPage(),
         policyCheckPage(),
@@ -152,6 +154,7 @@ SignLens is a clear-signing engine a wallet integrates: the wallet sends what th
 - A program's own description is its author's word. SignLens's descriptions are reviewed, dated and tested against mainnet transactions; an unknown program is blocked, not guessed at.
 - Display rules name an instruction. They do not find an owner change, an unlimited approval, a signature that never expires, a swap paid to someone else or a lookalike address. SignLens does.
 - From the user's address the engine works out which token accounts are the user's and names them so, which is how it warns when a swap pays its output to someone else's account.
+- Every finding has a stable code and a severity (info, warning, high, critical); the verdict follows the most severe. All the codes, with what each means: ${ORIGIN}/finding-codes.md, and as JSON at ${ORIGIN}/finding-codes.json
 - A hardware wallet uses SignLens in the app that talks to the device, through the API or with the engine built in. It does not run on a device's own chip.
 - The public API is for trying the engine: no key, and ten explanations a minute for each client IP address. For production, a wallet uses a dedicated API or the engine inside the wallet, by agreement.
 - The engine inside a wallet is one library with no network access: WebAssembly for a browser extension or a desktop app, a native library for iOS and Android. It gives the same document as the API.
@@ -220,6 +223,7 @@ export function build(): Page[] {
         'llms-full.txt',
         llmsFull(all, summary, (page) => twins.get(page.path) ?? ''),
     );
+    write('finding-codes.json', findingCodesDocument());
     write('.well-known/security.txt', securityTxt());
     write('_headers', HEADERS);
     return all;

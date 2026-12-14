@@ -41,6 +41,7 @@ npm test         # builds, then checks every link, page head, the sitemap, the M
 | `transactions/` | the transactions the site shows: mainnet ones with their signature, constructed ones marked so |
 | `recordings/` | what a SignLens API answered for each, written by `npm run record` |
 | `requests/`, `answers/` | the other requests the site shows (an Ethereum request, two policy checks), each as the path and body sent, and what a SignLens API answered, written by `npm run record` too and read through `src/asked.ts` |
+| `reference/finding-codes.json` | the engine's list of finding codes, copied by `npm run finding-codes` with the engine commit it was taken at, read through `src/codes.ts` and shown on `/finding-codes` |
 | `static/` | the stylesheet, the icons and the images, copied as they are |
 | `design/og.html` | the social preview, rendered into `static/images/og.png` |
 | `wrangler.jsonc` | the Workers configuration: `dist/` as static assets, 404s from `404.html`, no `workers.dev` copy |
@@ -84,6 +85,22 @@ SIGNLENS_API_URL=https://api.signlens.dev npm run record -- agent-check-denied a
 The build refuses a recording whose digest is not its transaction's, and
 a transaction no page shows. It refuses a request no page shows as well. Re-recording everything after an engine
 change (`npm run record`) shows what changed on the site as a diff.
+
+## The finding codes are the engine's list
+
+The page of finding codes shows the list the engine generates from its
+registry (`docs/finding-codes.json` there, `signlens-finding-codes/1`),
+copied and never edited. After a deploy of the engine, take the copy
+again from a clean checkout at the commit production runs:
+
+```sh
+npm run finding-codes -- /path/to/the/engine
+```
+
+It writes `reference/finding-codes.json` with the day and the engine
+commit. The build refuses a copy whose schema is another, that names no
+commit, or that holds a code, chain or severity it cannot show, and it
+serves the engine's document as `/finding-codes.json`.
 
 ## Deploying
 
