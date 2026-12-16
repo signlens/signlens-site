@@ -24,7 +24,7 @@ export function requestDiagram(): Html {
 ${arrow('the request')}
 <div class="box lens">${named('SignLens', 'Says what it does, in plain words', true)}<p class="chips"><span class="chip verdict-ok">OK</span> <span class="chip verdict-warn">Warning</span> <span class="chip verdict-block">Blocked</span></p><div class="buttons" aria-hidden="true"><span>Reject</span><span class="go">Continue</span></div></div>
 ${arrow('the same request, unchanged')}
-<div class="box">${named('Your wallet', 'Holds your keys, and signs')}<p>It asks you as it always did: Phantom, Backpack, Solflare and others.</p></div>
+<div class="box">${named('Your wallet', 'Holds your keys, and signs')}<p>It asks you as it always did: Phantom, Backpack, Solflare, MetaMask and others.</p></div>
 </div><figcaption>You read the explanation before your wallet is asked. Reject, and the request never reaches your wallet.</figcaption></figure>`;
 }
 
@@ -37,9 +37,9 @@ export function walletDiagram({ tx, recording }: { tx: TransactionFile; recordin
     const bytes = `${tx.base64.slice(0, 12)}…${tx.base64.slice(88, 176)}…`;
     return html`<figure class="diagram"><div class="lane screen">
 <div class="box">${named('What the dapp sends', 'Bytes')}<p class="data">${bytes}</p></div>
-${arrow()}
+${arrow("with your user's address")}
 <div class="box lens">${named('The SignLens engine', 'A document', true)}<p class="data"><b>verdict</b>: ${verdict}</p><p class="data"><b>summary</b>: ${summary.text}</p><p class="data"><b>findings</b>: ${finding.code}, ${finding.severity}</p><p class="data"><b>effects</b>, <b>sections</b> and the rest</p><p>From an API, or inside your wallet with no network access.</p></div>
-${arrow('your design')}
+${arrow('JSON, your design')}
 <div class="box device verdict-${verdict}">${named("Your wallet's screen", VERDICT_WORD[verdict])}<p><b>${summary.text}</b></p><p>${finding.message.text}</p><div class="buttons" aria-hidden="true"><span>Reject</span></div></div>
 </div><figcaption>A balance preview shows no change for this transaction. The engine's words arrive as data, and your wallet draws them.</figcaption></figure>`;
 }

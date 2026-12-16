@@ -89,6 +89,10 @@ code {
     overflow-wrap: anywhere;
 }
 
+.diagram code {
+    overflow-wrap: break-word;
+}
+
 /* A field's name in a table of fields stays whole. */
 td[data-label='Field'] code {
     overflow-wrap: normal;
@@ -461,7 +465,7 @@ ul.trust li::before {
     font-size: 0.82rem;
     font-weight: 600;
     line-height: 1.25;
-    text-align: center;
+    text-align: left;
     color: var(--muted);
 }
 
@@ -489,6 +493,14 @@ ul.trust li::before {
     font-size: 0.76rem;
     line-height: 1.45;
     overflow-wrap: anywhere;
+}
+
+.diagram .data + .data {
+    margin-top: 0.15rem;
+}
+
+.diagram .data + p:not(.data) {
+    margin-top: 0.55rem;
 }
 
 /* A phone's or a window's outline. */
@@ -520,7 +532,18 @@ ul.trust li::before {
 .both {
     display: flex;
     justify-content: center;
-    gap: 1.5rem;
+    gap: 1rem;
+}
+
+.both .arrow {
+    flex: 1;
+    flex-direction: column;
+    gap: 0.35rem;
+    text-align: center;
+}
+
+.both .arrow i {
+    height: 1.75rem;
 }
 
 .arrow.back i::after {
@@ -585,6 +608,7 @@ ul.trust li::before {
     width: 100%;
     height: 1rem;
     margin-top: 0.3rem;
+    border-radius: 0.25rem;
     fill: var(--muted);
 }
 
@@ -594,6 +618,12 @@ ul.trust li::before {
 
 .share .all {
     fill: var(--line);
+}
+
+@media (max-width: 40rem) {
+    .diagram {
+        padding: 1rem;
+    }
 }
 
 @media (min-width: 68rem) {
@@ -612,11 +642,11 @@ ul.trust li::before {
     }
 
     .lane.screen {
-        grid-template-columns: 1fr 4.5rem 1.35fr 5.5rem 1.05fr;
+        grid-template-columns: 0.95fr 6rem 1.35fr 6rem 1.05fr;
     }
 
     .lane.service {
-        grid-template-columns: 0.95fr 6rem 1.5fr 7rem 1fr;
+        grid-template-columns: 0.9fr 5.5rem 1.5fr 8rem 1fr;
     }
 
     .both {
@@ -624,12 +654,15 @@ ul.trust li::before {
         gap: 1.4rem;
     }
 
-    .arrow {
+    .arrow,
+    .both .arrow {
         flex-direction: column;
         gap: 0.3rem;
+        text-align: center;
     }
 
-    .arrow i {
+    .arrow i,
+    .both .arrow i {
         width: 100%;
         height: 2px;
     }
