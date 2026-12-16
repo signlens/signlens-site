@@ -2,7 +2,9 @@
 // a column on a narrow one, styled in static/style.css. Their words are text
 // like the rest of the page. What is only drawn (the arrows, the buttons of
 // a window) is hidden from a screen reader and left out of the Markdown.
+import { type Recording, VERDICT_WORD } from './explanation.ts';
 import { type Html, html } from './html.ts';
+import type { TransactionFile } from './transaction.ts';
 
 /** An arrow from one box to the next, with the words beside it. */
 function arrow(words = '', back = false): Html {
@@ -23,4 +25,20 @@ ${arrow('the request')}
 ${arrow('the same request, unchanged')}
 <div class="box">${named('Your wallet', 'Holds your keys, and signs')}<p>It asks you as it always did: Phantom, Backpack, Solflare and others.</p></div>
 </div><figcaption>You read the explanation before your wallet is asked. Reject, and the request never reaches your wallet.</figcaption></figure>`;
+}
+
+/** What a wallet gets for a transaction: its bytes in, the document out, and the wallet's own screen. */
+export function walletDiagram({ tx, recording }: { tx: TransactionFile; recording: Recording }): Html {
+    const { verdict, summary, findings } = recording.explanation;
+    const finding = findings[0];
+    if (!finding) throw new Error('the wallet diagram shows a finding, and its recording has none');
+    // Past the empty signature it starts with, whose every letter is the same.
+    const bytes = `${tx.base64.slice(0, 12)}…${tx.base64.slice(88, 176)}…`;
+    return html`<figure class="diagram"><div class="lane screen">
+<div class="box">${named('What the dapp sends', 'Bytes')}<p class="data">${bytes}</p></div>
+${arrow()}
+<div class="box lens">${named('The SignLens engine', 'A document', true)}<p class="data"><b>verdict</b>: ${verdict}</p><p class="data"><b>summary</b>: ${summary.text}</p><p class="data"><b>findings</b>: ${finding.code}, ${finding.severity}</p><p class="data"><b>effects</b>, <b>sections</b> and the rest</p><p>From an API, or inside your wallet with no network access.</p></div>
+${arrow('your design')}
+<div class="box device verdict-${verdict}">${named("Your wallet's screen", VERDICT_WORD[verdict])}<p><b>${summary.text}</b></p><p>${finding.message.text}</p><div class="buttons" aria-hidden="true"><span>Reject</span></div></div>
+</div><figcaption>A balance preview shows no change for this transaction. The engine's words arrive as data, and your wallet draws them.</figcaption></figure>`;
 }

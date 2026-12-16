@@ -4,6 +4,7 @@
 import { asked } from '../asked.ts';
 import { type Chain, type FindingCode, findingCodes } from '../codes.ts';
 import { COVERAGE } from '../coverage.ts';
+import { walletDiagram } from '../diagrams.ts';
 import { type Html, html } from '../html.ts';
 import type { Page } from '../page.ts';
 import { load } from '../shown.ts';
@@ -230,10 +231,11 @@ function measured(): string {
 
 export function forWalletsPage(): Page {
     const body = html`<h1>SignLens for wallets</h1>
-<p class="lead">SignLens is a clear-signing engine for wallets. Give it what a dapp asks your user to sign, on Solana and, early, on Ethereum and Base, and it answers with what your wallet can show before the user signs: a verdict, a one-line summary, the findings, and each effect in words, as JSON. Try it through the public API, with no key and no sign-up. In production a wallet uses a dedicated API or builds the engine into the wallet, where it runs with no network access.</p>
+<p class="lead">SignLens is a clear-signing engine for wallets. Give it what a dapp asks your user to sign, on Solana and, early, on Ethereum and Base, and it answers with what your wallet can show before the user signs: a verdict, a one-line summary, the findings, and each effect in words, as JSON.</p>
+${walletDiagram(load(EXAMPLE))}
 <p>${measured()} (<a href="/coverage">the measurement</a>).</p>
 <h2 id="try">Try it</h2>
-<p>This transaction changes the owner of the signer's USDC account. Nothing leaves the wallet, so a balance preview shows no change. Ask the API about it:</p>
+<p>This transaction changes the owner of the signer's USDC account. Nothing leaves the wallet, so a balance preview shows no change. Ask the public API about it, with no key and no sign-up:</p>
 <pre tabindex="0" aria-label="The request">${curl()}</pre>
 <p>The answer, cut down here to its first fields:</p>
 <pre tabindex="0" aria-label="The answer">${answer()}</pre>
@@ -273,7 +275,7 @@ ${comparisonTable()}
         title: 'SignLens for wallets: a clear-signing engine and API',
         description:
             'A clear-signing engine for wallets, on Solana and, early, Ethereum and Base: verdict, findings and effects as JSON, from an API or inside the wallet.',
-        updated: UPDATED,
+        updated: '2026-12-16',
         section: 'wallets',
         body,
     };
