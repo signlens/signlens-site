@@ -4,7 +4,7 @@
 
 import { asked } from '../asked.ts';
 import { COVERAGE } from '../coverage.ts';
-import { agentDiagram } from '../diagrams.ts';
+import { agentDiagram, positionDiagram } from '../diagrams.ts';
 import { type Html, html } from '../html.ts';
 import type { Page } from '../page.ts';
 import { API, CONTACT_EMAIL } from '../site.ts';
@@ -37,7 +37,7 @@ const LISTED_PROGRAMS: [string, string][] = [
     ['Kamino Lend', 'KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD'],
 ];
 
-const UPDATED = '2026-12-14';
+const UPDATED = '2026-12-16';
 
 interface Check {
     schema: string;
@@ -251,6 +251,11 @@ export function policyCheckPage(): Page {
     const repay = check(REPAY);
     const repayAccount = check(REPAY_ACCOUNT);
     const obligation = repay.reasons[0]?.address ?? '';
+    const { code: unproven, hint } = repay.reasons[0] ?? {};
+    const hinted = Array.isArray(hint) ? hint[0] : undefined;
+    if (typeof unproven !== 'string' || typeof hinted !== 'string') {
+        throw new Error('policy check: the repayment example is no longer denied with a hint');
+    }
     const liquidity = check(LIQUIDITY);
     const liquidityAccount = check(LIQUIDITY_ACCOUNT);
     const position = liquidity.reasons[0]?.address ?? '';
@@ -340,6 +345,7 @@ export function policyCheckPage(): Page {
 <li><b>The position's address derives from its owner's.</b> The check derives it from the addresses in the transaction.</li>
 <li><b>The position's data names its owner</b>, as a Kamino Lend obligation's does (the program accepts a repayment of anyone's obligation) and a Meteora DLMM position's does, or the position belongs to whoever holds a token, as a Jupiter Lend position does. You read the accounts and send them in <code>accounts</code>. Without them the answer is <code>beneficiary.unproven</code>, with the position in <code>address</code> and the addresses to read in <code>hint</code>.</li>
 </ul>
+${positionDiagram(hinted, unproven)}
 <p>On <code>beneficiary.unproven</code> with a <code>hint</code>, read each address with <code>getAccountInfo</code>, or all of them with <code>getMultipleAccounts</code>, and ask again with <code>accounts</code>. Read it from an RPC you trust, at the time of the check.</p>
 <p id="account-data">What the check requires of each entry of <code>accounts</code>:</p>
 <ul>

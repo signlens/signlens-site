@@ -641,6 +641,10 @@ ul.trust li::before {
         grid-template-columns: 1fr 6.5rem 1.35fr 6.5rem 1fr;
     }
 
+    .lane.checks {
+        grid-template-columns: 1.25fr 7.5rem 1fr 6.5rem 1.25fr;
+    }
+
     .lane.screen {
         grid-template-columns: 0.95fr 6rem 1.35fr 6rem 1.05fr;
     }

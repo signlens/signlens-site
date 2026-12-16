@@ -3,7 +3,7 @@
 // like the rest of the page. What is only drawn (the arrows, the buttons of
 // a window) is hidden from a screen reader and left out of the Markdown.
 import { COVERAGE } from './coverage.ts';
-import { type Recording, VERDICT_WORD } from './explanation.ts';
+import { type Recording, short, VERDICT_WORD } from './explanation.ts';
 import { type Html, html } from './html.ts';
 import type { TransactionFile } from './transaction.ts';
 
@@ -53,6 +53,17 @@ ${arrow('a transaction')}
 <div class="both">${arrow('transaction and policy')}${arrow('allow or deny, with reasons', true)}</div>
 <div class="box lens">${named('SignLens', 'Reads every instruction', true)}<p>Who receives what, how much, and whose account it is, judged against the policy.</p></div>
 </div><figcaption>The service signs on an allow and on nothing else: not on an error, and not on a timeout.</figcaption></figure>`;
+}
+
+/** How the policy check proves a position's owner when the bytes alone do not name one. */
+export function positionDiagram(hint: string, code: string): Html {
+    return html`<figure class="diagram"><div class="lane checks">
+<div class="box lens">${named('First check', 'SignLens answers', true)}<p>The bytes do not say whose position is credited.</p><p class="outcome verdict-block"><b>deny</b>: <code>${code}</code>, <code>hint</code> <code>${short(hint)}</code></p></div>
+${arrow('getAccountInfo')}
+<div class="box">${named('Your trusted RPC', 'Reads the hinted account')}<p>Returns <code>owner</code>, <code>data</code> and <code>slot</code> at the time of the check.</p></div>
+${arrow('ask again with accounts')}
+<div class="box lens">${named('Second check', 'SignLens decodes it', true)}<p class="outcome verdict-ok"><b>allow</b>: the owner is yours or a recipient, and the other rules pass</p><p class="outcome verdict-block"><b>deny</b>: another owner, <code>beneficiary.not_allowed</code></p></div>
+</div><figcaption>Read the hinted accounts from an RPC you trust right before the check, then send them in <code>accounts</code>.</figcaption></figure>`;
 }
 
 /** The three coverage figures as bars from zero to all of the sample. The widths are the figures themselves. */
