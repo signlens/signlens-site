@@ -396,6 +396,167 @@ ul.trust li::before {
     color: var(--muted);
 }
 
+/* A diagram: boxes and the arrows between them, a column that becomes a row where the screen is wide enough. */
+.diagram {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--raised);
+}
+
+.diagram p {
+    margin: 0.3rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.4;
+}
+
+.diagram .label {
+    margin: 0;
+    font-size: 0.75rem;
+}
+
+.diagram .what {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.diagram figcaption {
+    margin-top: 1.1rem;
+    max-width: var(--measure);
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+.lane {
+    display: grid;
+    gap: 0.6rem;
+    align-items: center;
+    max-width: 32rem;
+    margin: 0 auto;
+}
+
+.box {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--ground);
+}
+
+.box.lens {
+    border: 2px solid var(--accent);
+}
+
+.label.ours {
+    color: var(--accent);
+}
+
+.arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    color: var(--muted);
+}
+
+.arrow i {
+    position: relative;
+    flex: none;
+    width: 2px;
+    height: 2rem;
+    background: var(--accent);
+}
+
+.arrow i::after {
+    content: '';
+    position: absolute;
+    left: -4px;
+    bottom: -1px;
+    border: 5px solid transparent;
+    border-top: 8px solid var(--accent);
+    border-bottom: 0;
+}
+
+.diagram .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.6rem;
+}
+
+.chip {
+    padding: 0 0.6rem;
+    border: 1.5px solid var(--verdict);
+    border-radius: 1rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--verdict);
+}
+
+.buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.buttons span {
+    flex: 1;
+    padding: 0.3rem 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: 0.45rem;
+}
+
+.buttons .go {
+    border-color: var(--fill);
+    background: var(--fill);
+    color: var(--on-fill);
+}
+
+@media (min-width: 68rem) {
+    /* On a page of one narrow column the diagram is as wide as the menu above it. */
+    main:not(.wide) > .diagram:not(.chart) {
+        width: 62rem;
+        margin-left: calc(50% - 31rem);
+    }
+
+    .lane {
+        max-width: none;
+    }
+
+    .lane.three {
+        grid-template-columns: 1fr 6.5rem 1.35fr 6.5rem 1fr;
+    }
+
+    .arrow {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    .arrow i {
+        width: 100%;
+        height: 2px;
+    }
+
+    .arrow i::after {
+        top: -4px;
+        bottom: auto;
+        left: auto;
+        right: -1px;
+        border: 5px solid transparent;
+        border-left: 8px solid var(--accent);
+        border-right: 0;
+    }
+}
+
 /* The steps, each under its number. */
 ol.steps {
     list-style: none;
@@ -435,56 +596,6 @@ ol.steps p {
 
 ol.steps p + p {
     margin-top: 0.75rem;
-}
-
-/* A request's way, from the dapp through SignLens to the wallet: a row of three, a column on a phone. */
-ol.flow {
-    list-style: none;
-    padding: 0;
-    margin: 2rem 0;
-    display: grid;
-    gap: 2.5rem;
-    font-size: 0.95rem;
-}
-
-ol.flow li {
-    position: relative;
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
-    padding: 0.85rem 1rem;
-}
-
-ol.flow li b {
-    display: block;
-    font-size: 1.05rem;
-}
-
-ol.flow li.here {
-    border: 2px solid var(--accent);
-    background: var(--raised);
-}
-
-ol.flow li + li::before {
-    content: '↓';
-    position: absolute;
-    top: -2.15rem;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 1.25rem;
-    color: var(--muted);
-}
-
-@media (min-width: 40rem) {
-    ol.flow {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    ol.flow li + li::before {
-        content: '→';
-        top: 50%;
-        left: -1.85rem;
-        transform: translateY(-50%);
-    }
 }
 
 .how figure {

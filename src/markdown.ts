@@ -71,6 +71,11 @@ function hasClass(element: Element, name: string): boolean {
     return (element.attributes.class ?? '').split(' ').includes(name);
 }
 
+/** Whether an element is drawn and says nothing, as the arrows and buttons of a diagram are. */
+function drawnOnly(node: Node): boolean {
+    return typeof node !== 'string' && node.attributes['aria-hidden'] === 'true';
+}
+
 function textOf(node: Node): string {
     return typeof node === 'string' ? node : node.children.map(textOf).join('');
 }
@@ -111,6 +116,7 @@ class Converter {
 
     inline(node: Node, bold: boolean): string {
         if (typeof node === 'string') return escapeMarkdown(node);
+        if (drawnOnly(node)) return '';
         const inner = () => node.children.map((child) => this.inline(child, bold || node.tag === 'b' || node.tag === 'strong')).join('');
         switch (node.tag) {
             case 'a': {
@@ -159,6 +165,7 @@ class Converter {
             run = [];
         };
         for (const node of nodes) {
+            if (drawnOnly(node)) continue;
             if (typeof node !== 'string' && BLOCK.has(node.tag)) {
                 flush();
                 out.push(...this.block(node));
@@ -196,12 +203,27 @@ class Converter {
             case 'blockquote':
                 return [quote(this.blocks(element.children).join('\n\n'))];
             case 'div':
+                // A diagram: each box a line, and between them what goes from one to the next.
+                if (hasClass(element, 'lane')) return [this.lane(element)];
                 // A card's head: its verdict, then its summary, on one line.
                 if (hasClass(element, 'head')) return [element.children.map((child) => this.line([child])).join(' ')];
                 return this.blocks(element.children);
             default:
                 return this.blocks(element.children);
         }
+    }
+
+    lane(element: Element): string {
+        const lines: string[] = [];
+        for (const step of element.children) {
+            if (typeof step === 'string') continue;
+            const blocks = this.blocks(step.children);
+            if (blocks.length === 0) continue;
+            // A box's lines are set apart by their layout: here each ends as a sentence does.
+            const sentences = blocks.map((block) => (/[\w)]$/.test(block) ? `${block}.` : block));
+            lines.push(hasClass(step, 'arrow') ? `- → ${blocks.join(' ')}` : `- ${sentences.join(' ')}`);
+        }
+        return lines.join('\n');
     }
 
     list(element: Element): string {

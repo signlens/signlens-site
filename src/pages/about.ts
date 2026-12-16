@@ -2,6 +2,7 @@
 // questions people ask.
 
 import { COVERAGE } from '../coverage.ts';
+import { requestDiagram } from '../diagrams.ts';
 import { VERIFIED_BADGE } from '../explanation.ts';
 import { type Html, html } from '../html.ts';
 import { article, type Page, published } from '../page.ts';
@@ -12,11 +13,7 @@ export function howItWorksPage(): Page {
     const body = html`<h1>How SignLens works</h1>
 <p class="lead">SignLens sits between a dapp and your wallet. Dapps see it as one more wallet to connect, through <a href="https://github.com/anza-xyz/wallet-standard">the standard</a> they use to find wallets in the browser, but it holds no keys: a dapp sends it what it wants signed, SignLens explains it in its own window, and once you say so the request goes unchanged to the wallet you actually sign with.</p>
 <p>That is <a href="/clear-signing">clear signing</a>, for whichever Solana wallet you use: you read what a transaction does, in words, before your wallet signs it, rather than a hash or a site's description of it.</p>
-<ol class="flow">
-<li><b>The dapp</b> asks for a signature</li>
-<li class="here"><b>SignLens</b> explains it, and you continue or reject</li>
-<li><b>Your wallet</b> asks you, and signs</li>
-</ol>
+${requestDiagram()}
 <h2>What happens when a dapp asks you to sign</h2>
 <ol class="steps">
 <li><h3>You connect "SignLens" in the dapp</h3><p>SignLens connects, in turn, to your own wallet in the same page: Phantom, Backpack, Solflare or another Solana wallet.</p></li>
@@ -78,7 +75,7 @@ ${shown('raydium-clmm-open-position')}
         title: 'How SignLens works: clear signing for any Solana wallet',
         description:
             'Dapps connect SignLens like a wallet, but it holds no keys: it explains each request in its own window, then passes it unchanged to your real wallet.',
-        updated: '2026-12-14',
+        updated: '2026-12-16',
         body,
     };
 }

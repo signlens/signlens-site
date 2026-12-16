@@ -1,6 +1,7 @@
 // The home page: what SignLens is, in the first sentence, then the proof.
 
 import { COVERAGE } from '../coverage.ts';
+import { requestDiagram } from '../diagrams.ts';
 import { findingLine, summaryHtml, VERIFIED_BADGE, verdictCard } from '../explanation.ts';
 import { html } from '../html.ts';
 import { installButtons, type Page } from '../page.ts';
@@ -91,17 +92,20 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 <li><h3><a href="/for-agents">Building an agent</a></h3><p>Before your agent signs, send the transaction and the policy its wallet's owner wrote. The same engine answers allow or deny, with the reasons.</p><p><a href="/for-agents">${NAME} for agents</a>, and <a href="/policy-check">the policy check</a>.</p></li>
 </ul>
 </section>
-<section class="band how">
-<div>
+<section class="band">
 <h2>How it works</h2>
+${requestDiagram()}
+<div class="how">
+<div>
 <ol class="steps">
-<li><h3>Add it to your browser</h3><p>From the Chrome Web Store or Firefox Add-ons. A setup page opens: add your wallet addresses there, so that explanations can say "you".</p></li>
-<li><h3>Connect through SignLens</h3><p>When a dapp asks you to connect a wallet, choose <b>SignLens</b>, not your wallet itself. It connects, in turn, to your own wallet in the same page.</p></li>
-<li><h3>Read, then continue</h3><p>Every request opens the SignLens window first. Continue, and it is passed on, unchanged, to your wallet, where you approve or reject as usual.</p></li>
+<li><h3>Add it to your browser</h3><p>Then add your wallet addresses on the setup page, so that explanations can say "you".</p></li>
+<li><h3>Connect through SignLens</h3><p>In a dapp's wallet list, choose <b>SignLens</b>; it connects to your own wallet.</p></li>
+<li><h3>Read, then continue</h3><p>Every request opens the SignLens window first; your wallet asks you after it, as usual.</p></li>
 </ol>
 <p><a href="/install">Installing it, step by step</a>, and <a href="/how-it-works">how it reads a transaction</a>.</p>
 </div>
 <figure><picture><source media="(prefers-color-scheme: dark)" srcset="/images/deposit-dark.webp"><img src="/images/deposit-light.webp" width="440" height="575" loading="lazy" alt="The SignLens window on a deposit: OK, Deposit 4,635.28675 USDC, with the verified badge, into Kamino Lend as collateral; what it does, from your wallet to Kamino Lend, the fee and how long it is valid; and Reject and Continue to Phantom"></picture></figure>
+</div>
 </section>
 <section class="band">
 <h2>It warns about what a balance preview cannot show</h2>
@@ -166,7 +170,7 @@ ${installButtons()}
         title: 'SignLens: Solana transaction explainer, and early for Ethereum',
         description:
             'A free browser extension that explains, in plain words, each Solana transaction a dapp asks you to sign, and, early, Ethereum and Base requests.',
-        updated: '2026-12-10',
+        updated: '2026-12-16',
         wide: true,
         body,
         jsonLd: {

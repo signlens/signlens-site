@@ -34,6 +34,7 @@ npm test         # builds, then checks every link, page head, the sitemap, the M
 | `src/page.ts` | a page, and the shell every page is rendered in |
 | `src/pages/` | the pages, each in one of the site's sections, which sets its menu: for people with a browser wallet (home, examples, warnings, incidents, how it works, clear signing, the comparison, the FAQ, install, privacy, security), for wallet teams (the overview, sRFC 39, coverage, the API, the engine), and for teams building an agent (the overview, the policy check); and the 404 |
 | `src/explanation.ts` | an explanation (`signlens-explanation/2`) as the SignLens window shows it, in HTML: the engine's words, with the amounts and addresses they name laid out as the extension's `src/ui/render.ts` lays them out |
+| `src/diagrams.ts` | the diagrams, in HTML styled by the stylesheet: their example words come from the recordings |
 | `src/transaction.ts` | a transaction file: its header lines and its bytes |
 | `src/html.ts` | HTML from template literals, escaping what is interpolated |
 | `src/markdown.ts` | a page's main column as Markdown, for agents: written beside its HTML as `faq.md`, `examples/index.html.md` |

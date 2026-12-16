@@ -218,6 +218,14 @@ test("llms.txt links each page's Markdown", () => {
     for (const link of links) assert.ok(link.endsWith('.md') && existsSync(dist(link)), link);
 });
 
+test('a diagram is a list in Markdown, without what is only drawn', () => {
+    const out = markdown(
+        { path: '/t', title: 'T', description: 'D' },
+        '<main id="main"><figure class="diagram"><div class="lane"><div class="box"><p class="label">You</p><p class="what">Ask</p><div aria-hidden="true"><span>Reject</span></div></div><div class="arrow"><i aria-hidden="true"></i><span>it goes</span></div><div class="box"><p>End.</p></div></div><figcaption>So.</figcaption></figure></main>',
+    );
+    assert.ok(out.endsWith('\n\n- **You** Ask.\n- → it goes\n- End.\n\nSo.\n'), out);
+});
+
 test('llms.txt has a part for each reader, and llms-full.txt holds every page', () => {
     const llms = readFileSync(dist('llms.txt'), 'utf8');
     const parts = llms.split(/^## /m).slice(1);
