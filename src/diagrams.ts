@@ -42,3 +42,14 @@ ${arrow('your design')}
 <div class="box device verdict-${verdict}">${named("Your wallet's screen", VERDICT_WORD[verdict])}<p><b>${summary.text}</b></p><p>${finding.message.text}</p><div class="buttons" aria-hidden="true"><span>Reject</span></div></div>
 </div><figcaption>A balance preview shows no change for this transaction. The engine's words arrive as data, and your wallet draws them.</figcaption></figure>`;
 }
+
+/** Where the policy check sits: in a service that signs, which the model cannot change. `asks` is what the model proposed, `reason` the code it was denied with. */
+export function agentDiagram(asks: string, reason: string): Html {
+    return html`<figure class="diagram"><div class="lane service">
+<div class="box">${named('Your agent', 'The model proposes')}<p>${asks}</p></div>
+${arrow('a transaction')}
+<div class="box zone">${named('Your signing service', 'The model cannot change it')}<p>It holds the owner's policy: which programs, who may receive, how much.</p><p class="outcome verdict-ok"><b>allow</b>: it signs</p><p class="outcome verdict-block"><b>deny</b>: it does not sign. Here the address only looks like the one the owner allowed: <code>${reason}</code></p></div>
+<div class="both">${arrow('transaction and policy')}${arrow('allow or deny, with reasons', true)}</div>
+<div class="box lens">${named('SignLens', 'Reads every instruction', true)}<p>Who receives what, how much, and whose account it is, judged against the policy.</p></div>
+</div><figcaption>The service signs on an allow and on nothing else: not on an error, and not on a timeout.</figcaption></figure>`;
+}

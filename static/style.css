@@ -501,6 +501,35 @@ ul.trust li::before {
     color: var(--verdict);
 }
 
+/* What is kept apart from the rest. */
+.box.zone {
+    border: 2px dashed var(--muted);
+}
+
+.diagram .outcome {
+    margin-top: 0.6rem;
+    padding-left: 0.6rem;
+    border-left: 4px solid var(--verdict);
+}
+
+.outcome b {
+    color: var(--verdict);
+}
+
+/* There and back. */
+.both {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.arrow.back i::after {
+    top: -1px;
+    bottom: auto;
+    border-top: 0;
+    border-bottom: 8px solid var(--accent);
+}
+
 .diagram .chips {
     display: flex;
     flex-wrap: wrap;
@@ -558,6 +587,15 @@ ul.trust li::before {
         grid-template-columns: 1fr 4.5rem 1.35fr 5.5rem 1.05fr;
     }
 
+    .lane.service {
+        grid-template-columns: 0.95fr 6rem 1.5fr 7rem 1fr;
+    }
+
+    .both {
+        flex-direction: column;
+        gap: 1.4rem;
+    }
+
     .arrow {
         flex-direction: column;
         gap: 0.3rem;
@@ -576,6 +614,15 @@ ul.trust li::before {
         border: 5px solid transparent;
         border-left: 8px solid var(--accent);
         border-right: 0;
+    }
+
+    .arrow.back i::after {
+        top: -4px;
+        left: -1px;
+        right: auto;
+        border: 5px solid transparent;
+        border-right: 8px solid var(--accent);
+        border-left: 0;
     }
 }
 

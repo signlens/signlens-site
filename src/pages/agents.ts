@@ -4,6 +4,7 @@
 
 import { asked } from '../asked.ts';
 import { COVERAGE } from '../coverage.ts';
+import { agentDiagram } from '../diagrams.ts';
 import { type Html, html } from '../html.ts';
 import type { Page } from '../page.ts';
 import { API, CONTACT_EMAIL } from '../site.ts';
@@ -189,8 +190,11 @@ function codes(list: string): Html[] {
 
 export function forAgentsPage(): Page {
     const denied = check(DENIED);
+    const imitates = denied.reasons.find((reason) => reason.rule === 'recipients')?.code;
+    if (typeof imitates !== 'string') throw new Error('agents: the example is no longer denied for its recipient');
     const body = html`<h1>SignLens for agents</h1>
 <p class="lead">SignLens checks a Solana transaction that an AI agent is about to sign against a policy the wallet's owner wrote, and answers allow or deny, with the reasons. It reads the transaction as it reads one for a person: every instruction decoded, who receives what, and which accounts are the agent's own. Your agent's code acts on the answer: it signs on allow and stops on deny. The check is one request to an API, open to try with no key. The policy travels with each request: the API keeps neither it nor the transaction, and holds no key of the wallet's.</p>
+${agentDiagram(denied.explanation.summary?.text ?? '', imitates)}
 <h2 id="policy">What the owner says in a policy</h2>
 <p>An agent signs with nobody reading the wallet's window. Its owner says beforehand what it may do, in a small JSON document that travels with each request:</p>
 <ul>
@@ -227,8 +231,7 @@ export function forAgentsPage(): Page {
 </ol>
 <p><a href="/policy-check">The reference</a> has the request's fields, the policy, the answer, every rule and its reason codes.</p>
 <h2 id="where">Where the call sits</h2>
-<p>The call goes in the code that signs, just before it signs. When a wallet provider holds the agent's key, that is the code that asks the provider for a signature: it sends the transaction to the check first, and asks for the signature only on an allow.</p>
-<p>Keep that code, and the policy it sends, in a service of your own that the model cannot change: the model proposes a transaction, the service checks it and signs it. The owner writes the policy there, and the <code>policy.hash</code> in each answer says which policy was judged.</p>
+<p>Just before the signature: in the code that signs, or, when a wallet provider holds the agent's key, in the code that asks the provider for one. Keep that code, and the policy the owner writes, in a service of your own that the model cannot change. The <code>policy.hash</code> in each answer says which policy was judged.</p>
 <h2 id="contact">Talk to us</h2>
 <p>Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> about a program your agent needs or how the check fits your wallet. For production, an agent team gets a dedicated API, with limits and availability by agreement.</p>`;
     return {
@@ -236,7 +239,7 @@ export function forAgentsPage(): Page {
         title: 'SignLens for agents: a policy check before an agent signs',
         description:
             "Send a Solana transaction and the wallet owner's policy; get allow or deny, with reasons, from the engine that explains transactions. Open to try, no key.",
-        updated: UPDATED,
+        updated: '2026-12-16',
         section: 'agents',
         body,
     };

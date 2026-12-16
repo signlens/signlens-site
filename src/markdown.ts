@@ -215,13 +215,19 @@ class Converter {
 
     lane(element: Element): string {
         const lines: string[] = [];
-        for (const step of element.children) {
+        // Two arrows side by side, there and back, are two lines.
+        const steps = element.children.flatMap((child) =>
+            typeof child !== 'string' && hasClass(child, 'both') ? child.children : [child],
+        );
+        for (const step of steps) {
             if (typeof step === 'string') continue;
             const blocks = this.blocks(step.children);
             if (blocks.length === 0) continue;
             // A box's lines are set apart by their layout: here each ends as a sentence does.
             const sentences = blocks.map((block) => (/[\w)]$/.test(block) ? `${block}.` : block));
-            lines.push(hasClass(step, 'arrow') ? `- → ${blocks.join(' ')}` : `- ${sentences.join(' ')}`);
+            lines.push(
+                hasClass(step, 'arrow') ? `- ${hasClass(step, 'back') ? '←' : '→'} ${blocks.join(' ')}` : `- ${sentences.join(' ')}`,
+            );
         }
         return lines.join('\n');
     }
