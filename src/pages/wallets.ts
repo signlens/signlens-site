@@ -4,7 +4,7 @@
 import { asked } from '../asked.ts';
 import { type Chain, type FindingCode, findingCodes } from '../codes.ts';
 import { COVERAGE } from '../coverage.ts';
-import { walletDiagram } from '../diagrams.ts';
+import { coverageChart, walletDiagram } from '../diagrams.ts';
 import { type Html, html } from '../html.ts';
 import type { Page } from '../page.ts';
 import { load } from '../shown.ts';
@@ -233,7 +233,7 @@ export function forWalletsPage(): Page {
     const body = html`<h1>SignLens for wallets</h1>
 <p class="lead">SignLens is a clear-signing engine for wallets. Give it what a dapp asks your user to sign, on Solana and, early, on Ethereum and Base, and it answers with what your wallet can show before the user signs: a verdict, a one-line summary, the findings, and each effect in words, as JSON.</p>
 ${walletDiagram(load(EXAMPLE))}
-<p>${measured()} (<a href="/coverage">the measurement</a>).</p>
+${coverageChart()}
 <h2 id="try">Try it</h2>
 <p>This transaction changes the owner of the signer's USDC account. Nothing leaves the wallet, so a balance preview shows no change. Ask the public API about it, with no key and no sign-up:</p>
 <pre tabindex="0" aria-label="The request">${curl()}</pre>

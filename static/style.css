@@ -568,6 +568,34 @@ ul.trust li::before {
     color: var(--on-fill);
 }
 
+/* Bars from zero to the whole, each under its name and its figure. */
+.chart ul {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+}
+
+.chart li {
+    margin-top: 0.85rem;
+}
+
+.share {
+    display: block;
+    width: 100%;
+    height: 1rem;
+    margin-top: 0.3rem;
+    fill: var(--muted);
+}
+
+.share.ours {
+    fill: var(--accent);
+}
+
+.share .all {
+    fill: var(--line);
+}
+
 @media (min-width: 68rem) {
     /* On a page of one narrow column the diagram is as wide as the menu above it. */
     main:not(.wide) > .diagram:not(.chart) {
