@@ -3,6 +3,7 @@
 // catalog and against the display rules published on chain.
 
 import { COVERAGE as C } from '../coverage.ts';
+import { coverageChart } from '../diagrams.ts';
 import type { Html } from '../html.ts';
 import { html } from '../html.ts';
 import type { Page } from '../page.ts';
@@ -27,6 +28,7 @@ ${row('Where it runs', "In the wallet's app or extension: an API, or a library w
 export function coveragePage(): Page {
     const body = html`<h1>Coverage: what share of Solana transactions SignLens explains</h1>
 <p class="lead">On ${C.date}, SignLens fully explained ${C.explained} of ${C.sample} transactions that ordinary users signed on Solana mainnet: ${C.share}. Held against the same transactions, the programs Ledger's clear signing describes cover at most ${C.ledger.share}, and the display rules published on chain under sRFC 39 at most ${C.srfc39.share}. The sample's signatures are on this page, so that anyone can check the figure.</p>
+${coverageChart(false)}
 ${comparisonTable()}
 <p class="fine">The sources and the limits of each figure are below. Ledger's and sRFC 39's are upper bounds.</p>
 <h2 id="result">The result</h2>

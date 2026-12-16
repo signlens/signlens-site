@@ -67,14 +67,15 @@ ${arrow('ask again with accounts')}
 }
 
 /** The three coverage figures as bars from zero to all of the sample. The widths are the figures themselves. */
-export function coverageChart(): Html {
+export function coverageChart(linkToMeasurement = true): Html {
     const { date, sample, share, ledger, srfc39 } = COVERAGE;
     const bar = (what: string, width: string, words: string, ours = false): Html =>
         html`<li><span>${what}</span>: <b>${words}</b><svg class="${ours ? 'share ours' : 'share'}" aria-hidden="true"><rect class="all" width="100%" height="100%"/><rect width="${width}" height="100%"/></svg></li>`;
+    const link = linkToMeasurement ? html`<a href="/coverage">The measurement</a>.` : html`<a href="#sample">How the sample was drawn</a>.`;
     return html`<figure class="diagram chart"><p class="what">Of ${sample} transactions ordinary users signed on Solana mainnet, the share each one covers</p>
 <ul>
 ${bar('SignLens, fully explained', share, share, true)}
 ${bar("Programs Ledger's clear signing lists", ledger.share, `at most ${ledger.share}`)}
 ${bar('Programs with sRFC 39 display rules on chain', srfc39.share, `at most ${srfc39.share}`)}
-</ul><figcaption>Measured on ${date}, all three on the same transactions. <a href="/coverage">The measurement</a>.</figcaption></figure>`;
+</ul><figcaption>Measured on ${date}, all three on the same transactions. ${link}</figcaption></figure>`;
 }
