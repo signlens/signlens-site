@@ -98,9 +98,9 @@ ${requestDiagram()}
 <div class="how">
 <div>
 <ol class="steps">
-<li><h3>Add it to your browser</h3><p>Then add your wallet addresses on the setup page, so that explanations can say "you".</p></li>
-<li><h3>Connect through SignLens</h3><p>In a dapp's wallet list, choose <b>SignLens</b>; it connects to your own wallet.</p></li>
-<li><h3>Read, then continue</h3><p>Every request opens the SignLens window first; your wallet asks you after it, as usual.</p></li>
+<li><h3>Add it to your browser</h3><p>From the Chrome Web Store or Firefox Add-ons. A setup page opens: add your wallet addresses there, so that explanations can say "you".</p></li>
+<li><h3>Connect through SignLens</h3><p>When a dapp asks you to connect a wallet, choose <b>SignLens</b>, not your wallet itself. It connects, in turn, to your own wallet in the same page.</p></li>
+<li><h3>Read, then continue</h3><p>Every request opens the SignLens window first. Continue, and it is passed on, unchanged, to your wallet, where you approve or reject as usual.</p></li>
 </ol>
 <p><a href="/install">Installing it, step by step</a>, and <a href="/how-it-works">how it reads a transaction</a>.</p>
 </div>
