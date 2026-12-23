@@ -12,7 +12,7 @@ import { API, CONTACT_EMAIL, REPOSITORY } from '../site.ts';
 import { comparisonTable } from './coverage.ts';
 
 /** When the section's pages were last rewritten. */
-const UPDATED = '2026-12-23';
+const UPDATED = '2026-12-24';
 
 /** The transaction the examples ask about: an owner change, which a balance preview shows nothing of. */
 const EXAMPLE = 'token-account-handed-over';
@@ -243,7 +243,7 @@ ${coverageChart()}
 <h2 id="get">What a wallet gets</h2>
 <ul>
 <li><b>Explanations of ${String(COVERAGE.programs)} Solana programs</b>, among them Jupiter, Kamino, Meteora, Raydium, Orca, Pump and the routers trading terminals use: <a href="/#works-with">the list</a>. On ${COVERAGE.date} that was ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed, against at most ${COVERAGE.ledger.share} for the programs Ledger's clear signing lists: <a href="/coverage">the measurement</a>. An unknown program is reported as unknown, never guessed at.</li>
-<li><b>Ethereum, and early Base</b>: messages and sign-ins, token permits and Permit2, orders on UniswapX and Seaport, Safe transactions, and transactions that send ETH or tokens, trade on Uniswap or 1inch, or lend and borrow on Aave v3 and Morpho. The answer is the same document as for Solana: <a href="/api#ethereum">Ethereum requests</a>.</li>
+<li><b>Ethereum, and early Base</b>: messages and sign-ins, token permits and Permit2, orders on UniswapX and Seaport, Safe transactions, and transactions that send ETH or tokens, trade on Uniswap, 1inch, 0x or Curve, lend and borrow on Aave and Morpho, stake, or move to another chain: <a href="/#ethereum">the list</a>. The answer is the same document as for Solana: <a href="/api#ethereum">Ethereum requests</a>.</li>
 <li><b>Findings a balance preview cannot give</b>: <a href="/warnings/token-account-owner-change">accounts given away</a>, <a href="/warnings/unlimited-token-approval">unlimited approvals</a>, <a href="/warnings/durable-nonce">signatures that never expire</a>, <a href="/warnings/address-poisoning">lookalike addresses</a>, <a href="/warnings/swap-output-elsewhere">a swap paid to someone else</a>, and a simulation that disagrees with what the bytes say.</li>
 <li><b>The user's own accounts, worked out and named</b>: from the wallet address you send, the engine derives the user's token accounts and calls them theirs ("Your USDC account"), by arithmetic and not on the dapp's word. That is how it can say that a swap pays its output to an account that is not the user's, or that the account being handed over is the user's own.</li>
 <li><b>Names checked by address</b>: a token is called USDC only when its address is Circle's.</li>
@@ -275,7 +275,7 @@ ${comparisonTable()}
         title: 'SignLens for wallets: a clear-signing engine and API',
         description:
             'A clear-signing engine for wallets, on Solana, Ethereum and, early, Base: verdict, findings and effects as JSON, from an API or inside the wallet.',
-        updated: '2026-12-23',
+        updated: '2026-12-24',
         section: 'wallets',
         body,
     };
@@ -387,6 +387,10 @@ const EVM_FIELDS: [string, string][] = [
         'For each upgradeable contract the request calls, the address of the code it runs now, as you read it from an RPC: an object of at most 8, proxy to implementation. A call is explained only when that is the code SignLens reviewed.',
     ],
     [
+        'facets',
+        'For a contract whose functions run in parts that can be replaced one by one (a diamond, <a href="https://eips.ethereum.org/EIPS/eip-2535">ERC-2535</a>), such as those of LI.FI and Rango: the function the request calls, by its four-byte selector, and the address of the part that runs it now, as you read it from the contract\'s storage: an object of at most 8 functions in all. As with <code>implementations</code>, a call is explained only when that is the code SignLens reviewed.',
+    ],
+    [
         'positions',
         "The Uniswap liquidity positions the request names, as you read them from an RPC, at most 8: for each position manager, each position number with its pool's two tokens.",
     ],
@@ -439,7 +443,7 @@ export function apiPage(): Page {
 <p>Only <code>method</code> and <code>params</code> are required. The answer is the same document as for Solana, with <code>"chain"</code> set to <code>eip155:1</code> for Ethereum or <code>eip155:8453</code> for Base.</p>
 <dl class="facts">
 <dt>Signatures</dt><dd><code>personal_sign</code> and <code>eth_signTypedData_v4</code>: a text, a Sign-In with Ethereum message with its site checked against <code>origin</code>, token permits, Permit2 allowances and transfers, UniswapX and Seaport orders, Safe transactions, and authorizations on Morpho.</dd>
-<dt>Transactions</dt><dd><code>eth_sendTransaction</code>: a send of ETH; a token's or an NFT's transfer or approval; wrapping ETH; swaps through Uniswap's routers and 1inch; Uniswap v3 and v4 liquidity positions; Aave v3's pool and its gateway for ETH; Morpho; taking or cancelling a Seaport order; Relay deposits.</dd>
+<dt>Transactions</dt><dd><code>eth_sendTransaction</code>: a send of ETH; a token's or an NFT's transfer or approval; wrapping ETH; swaps, liquidity, lending, savings, staking, bridges and NFT orders at the apps SignLens has reviewed: <a href="/#ethereum">the list</a>.</dd>
 <dt>Everything else</dt><dd>Answered <code>200</code> with a verdict of <code>block</code>, or of <code>warn</code> for a call shown in the words its app publishes for it. A method that signs or sends nothing is an error with <code>400</code>.</dd>
 </dl>
 <h2 id="answer">The answer</h2>

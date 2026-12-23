@@ -67,17 +67,29 @@ const ETHEREUM: [string, string][] = [
     ['Sends and tokens', "a send of ETH; a token's or an NFT's transfer or approval; wrapping ETH into WETH and back"],
     ['Uniswap', 'swaps through its routers, and liquidity in and out of v2, v3 and v4 pools'],
     ['Aerodrome', 'on Base: swaps through its routers, and liquidity in and out of its pools'],
-    ['Aave v3', 'its pool and its gateway for ETH'],
-    ['Morpho', "supplying, withdrawing, borrowing and repaying through its app's contract"],
+    ['Aave', 'v3: its pool and its gateway for ETH; on Ethereum also v4, savings GHO, and leaving v2'],
+    [
+        'Morpho',
+        "supplying, withdrawing, borrowing and repaying through its app's contract; on Ethereum also called directly, and vaults of Steakhouse, Smokehouse, Sentora and Trezor",
+    ],
+    ['Savings', "on Ethereum: Sky's sUSDS, stUSDS and sDAI, Ethena's sUSDe, Spark, Fluid, USDD, sDOLA, Cap, and Compound's USDC market"],
     ['Seaport', 'taking or cancelling an order'],
-    ['Other swaps', "1inch, KyberSwap, CoW Swap's orders that sell ETH, Transit and Metric; on Ethereum also 0x, Sushi, Fraxswap and SWFT"],
+    [
+        'Other swaps',
+        "1inch, KyberSwap, CoW Swap's orders that sell ETH, Transit, Metric, and ParaSwap at the pools of one exchange; on Ethereum also 0x, Curve, Sushi, OpenOcean, Fraxswap, SWFT, xyswap and zRouter",
+    ],
     [
         'Bridges and deposits',
-        "Relay, Across and Circle's USDC transfers; on Ethereum also Base's own bridge, THORChain, MAYAChain, Harbor and Aster",
+        "Relay, Across and Circle's USDC transfers; on Ethereum also the bridges of Base, Arbitrum and Robinhood Chain, USDT's own (USDT0 and Legacy Mesh), Celer, Gas.zip, THORChain, MAYAChain, Harbor and Aster",
     ],
-    ['Staking', 'on Ethereum: Lido, and MetaMask pooled staking'],
+    [
+        'Staking',
+        'on Ethereum: Lido with wstETH and its withdrawals, MetaMask pooled staking, Chorus One, Coinbase, Kiln, EigenLayer, Ethena, Convex, Zama, Spark, and deposits for a validator',
+    ],
     ['Safe', 'on Ethereum: creating one, and changing its owners, approvals and modules'],
-    ['NFT mints', "through OpenSea's SeaDrop"],
+    ['NFTs', "mints through OpenSea's SeaDrop; on Ethereum also Transient Labs' auctions, and loans on Gondi"],
+    ['Tokenized funds and privacy', "on Ethereum: Midas, Zama's confidential USDC, USDT and ZAMA, and making tokens private with Railgun"],
+    ['Votes and claims', 'on Ethereum: voting with UMA, and claims of several token distributions'],
 ];
 
 export function homePage(): Page {
@@ -182,7 +194,7 @@ ${installButtons()}
         title: 'SignLens: Solana and Ethereum transaction explainer',
         description:
             'A free browser extension that explains, in plain words, each Solana transaction and Ethereum request a dapp asks you to sign, and, early, requests on Base.',
-        updated: '2026-12-23',
+        updated: '2026-12-24',
         wide: true,
         body,
         jsonLd: {
