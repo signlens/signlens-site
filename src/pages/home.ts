@@ -1,6 +1,6 @@
 // The home page: what SignLens is, in the first sentence, then the proof.
 
-import { COVERAGE } from '../coverage.ts';
+import { COVERAGE, ETHEREUM_COVERAGE } from '../coverage.ts';
 import { requestDiagram } from '../diagrams.ts';
 import { findingLine, summaryHtml, VERIFIED_BADGE, verdictCard } from '../explanation.ts';
 import { html } from '../html.ts';
@@ -100,7 +100,7 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 <h2 id="for">Who ${NAME} is for</h2>
 <ul class="cards grid doors">
 <li><h3><a href="/install">Using a browser wallet</a></h3><p>A free extension for Chrome, Brave, Edge and Firefox. It explains each request in plain words before Phantom, Backpack, Solflare, MetaMask or another wallet asks you to sign.</p><p><a href="/install">Install it</a>, or <a href="/examples/">see what it shows</a>.</p></li>
-<li><h3><a href="/for-wallets">Building a wallet</a></h3><p>The engine behind the extension, for your own screen: a verdict, the findings and each effect as JSON, from an API or built into your wallet. On ${COVERAGE.date} it fully explained ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed on Solana.</p><p><a href="/for-wallets">${NAME} for wallets</a>, and <a href="/api">the API</a>.</p></li>
+<li><h3><a href="/for-wallets">Building a wallet</a></h3><p>The engine behind the extension, for your own screen: a verdict, the findings and each effect as JSON, from an API or built into your wallet. It fully explained ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed on Solana, and ${ETHEREUM_COVERAGE.share} of ${ETHEREUM_COVERAGE.sample} on Ethereum (<a href="/coverage">how it was measured</a>).</p><p><a href="/for-wallets">${NAME} for wallets</a>, and <a href="/api">the API</a>.</p></li>
 <li><h3><a href="/for-agents">Building an agent</a></h3><p>Before your agent signs, send the transaction and the policy its wallet's owner wrote. The same engine answers allow or deny, with the reasons.</p><p><a href="/for-agents">${NAME} for agents</a>, and <a href="/policy-check">the policy check</a>.</p></li>
 </ul>
 </section>

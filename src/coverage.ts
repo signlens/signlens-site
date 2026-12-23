@@ -38,3 +38,22 @@ export const COVERAGE = {
     /** Transactions that call only the nine programs with display rules on chain, as read that day. */
     srfc39: { covered: '2,314', share: '23.3%', read: '30 November 2026' },
 } as const;
+
+// The same for Ethereum mainnet: a sample drawn once, by rules written
+// before it was, and measured on the engine build the API served that day
+// (docs/research/coverage/evm-explained-2026-12-23-published.md in the
+// engine's repository).
+export const ETHEREUM_COVERAGE = {
+    date: '23 December 2026',
+    iso: '2026-12-23',
+    file: '/data/coverage-ethereum-2026-12-23.tsv',
+    build: '9ccf7d5d',
+    blocks: '1,500',
+    sample: '10,241',
+    explained: '9,055',
+    share: '88.4%',
+    /** Wallets that had sent fewer than 100 transactions. */
+    newWallets: { sample: '7,839', share: '93.1%' },
+    unexplained: '1,186',
+    unexplainedContracts: '621',
+} as const;

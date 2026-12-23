@@ -2,7 +2,7 @@
 // sample anyone can fetch again, and the same sample held against Ledger's
 // catalog and against the display rules published on chain.
 
-import { COVERAGE as C } from '../coverage.ts';
+import { COVERAGE as C, ETHEREUM_COVERAGE as E } from '../coverage.ts';
 import { coverageChart } from '../diagrams.ts';
 import type { Html } from '../html.ts';
 import { html } from '../html.ts';
@@ -26,8 +26,8 @@ ${row('Where it runs', "In the wallet's app or extension: an API, or a library w
 }
 
 export function coveragePage(): Page {
-    const body = html`<h1>Coverage: what share of Solana transactions SignLens explains</h1>
-<p class="lead">On ${C.date}, SignLens fully explained ${C.explained} of ${C.sample} transactions that ordinary users signed on Solana mainnet: ${C.share}. Held against the same transactions, the programs Ledger's clear signing describes cover at most ${C.ledger.share}, and the display rules published on chain under sRFC 39 at most ${C.srfc39.share}. The sample's signatures are on this page, so that anyone can check the figure.</p>
+    const body = html`<h1>Coverage: what share of transactions SignLens explains</h1>
+<p class="lead">On ${C.date}, SignLens fully explained ${C.explained} of ${C.sample} transactions that ordinary users signed on Solana mainnet: ${C.share}. Held against the same transactions, the programs Ledger's clear signing describes cover at most ${C.ledger.share}, and the display rules published on chain under sRFC 39 at most ${C.srfc39.share}. On <a href="#ethereum">Ethereum</a>, on ${E.date}, it fully explained ${E.explained} of ${E.sample}: ${E.share}. Both samples are on this page, so that anyone can check the figures.</p>
 ${coverageChart(false)}
 ${comparisonTable()}
 <p class="fine">The sources and the limits of each figure are below. Ledger's and sRFC 39's are upper bounds.</p>
@@ -68,15 +68,25 @@ ${comparisonTable()}
 <p>One more difference is in what is said, not in how much. From the user's address SignLens works out which token accounts are theirs, calls them so, and warns when a swap pays its output to an account that is not. In Ledger's public code and list we found the user's accounts used to hide plumbing steps, and no such label or warning. Ledger's shipped app is not public, so this is what its public material shows, as of ${C.date}.</p>
 <h2 id="srfc-39">Compared with sRFC 39 alone</h2>
 <p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft standard under which a program publishes how its instructions should be shown. When SignLens read the chain on ${C.srfc39.read}, such display rules were published for eight of Solana's own programs (System, Token, Token-2022, Associated Token, Stake, Address Lookup Table, Compute Budget and Memo) and one other program. ${C.srfc39.covered} of the sample's transactions (${C.srfc39.share}) call only those nine: plain transfers and the like. That is the most a wallet could show from the standard alone, and it counts every instruction of those programs whether or not a rule covers it. <a href="/for-wallets#srfc-39">Why the standard alone is not enough</a>.</p>
+<h2 id="ethereum">Ethereum</h2>
+<p>On ${E.date}, SignLens fully explained ${E.explained} of ${E.sample} transactions that ordinary wallets sent on Ethereum mainnet: ${E.share}. Of the ${E.newWallets.sample} from newer wallets, which had sent fewer than 100 transactions before, it explained ${E.newWallets.share}.</p>
+<ul>
+<li>${E.blocks} blocks chosen at random from Ethereum mainnet between 14 December 09:30 and 21 December 09:07 UTC.</li>
+<li>From each block, the successful transactions whose sender has no other transaction in it and sent fewer than 30 in the hour before, at most ten a block.</li>
+<li>Of those, the ones whose sender had sent fewer than 1,000 transactions in all, without contracts that only services call, such as price oracles.</li>
+</ul>
+<p>The rules were written down before the first transaction was fetched, and nothing was added to SignLens because of this sample. 39% of it is sends of ETH and 41% calls every token has, such as transfers and approvals; the rest is calls to apps, Uniswap's routers first among them.</p>
+<p>A transaction counts as explained here when SignLens reads all of it from descriptions it has reviewed. One it shows only in the app's own words, with a warning, does not count. The ${E.unexplained} it does not explain go to ${E.unexplainedContracts} contracts, none with more than 28 of them. Messages, such as permits and orders, are not in the figure: they leave no transaction to sample.</p>
+<p><a href="${E.file}">The ${E.sample} transactions</a>, one to a line with its block. Measured on build <code>${E.build}</code>, which <code>${API.replace('https://', '')}</code> served that day.</p>
 <h2 id="check">Check it yourself</h2>
 <p><a href="${C.file}">The ${C.sample} signatures</a>, one to a line with the block each came from. Fetch any of them from a Solana node and ask <a href="/api">the API</a> about it: the answer's findings say what, if anything, was not read.</p>
-<p>The figure was measured on ${C.date}, on the engine that <code>${API.replace('https://', '')}</code> served that day: build <code>${C.build}</code>, which described ${String(C.programs)} programs. A build is one state of the engine and its descriptions, and each gets a name when descriptions are added or corrected. <code>GET ${API}/v1/health</code> answers the build that is serving now, so a figure measured later can be told from this one; a page that names another build, as <a href="/finding-codes">the list of finding codes</a> does, names the one its own content was taken from. Programs change and new ones take over traffic within weeks, so a figure like this goes stale: earlier samples of about a thousand transactions gave 81% in October 2026 and 94% on 7 November, and this page is replaced when a new sample is measured.</p>`;
+<p>The Solana figure was measured on ${C.date}, on the engine that <code>${API.replace('https://', '')}</code> served that day: build <code>${C.build}</code>, which described ${String(C.programs)} programs. A build is one state of the engine and its descriptions, and each gets a name when descriptions are added or corrected. <code>GET ${API}/v1/health</code> answers the build that is serving now, so a figure measured later can be told from this one; a page that names another build, as <a href="/finding-codes">the list of finding codes</a> does, names the one its own content was taken from. Programs change and new ones take over traffic within weeks, so a figure like this goes stale: earlier samples of about a thousand transactions gave 81% in October 2026 and 94% on 7 November, and this page is replaced when a new sample is measured.</p>`;
     return {
         path: '/coverage',
-        title: 'Coverage: 94.1% of 9,940 Solana transactions explained',
+        title: 'Coverage: 94.1% on Solana, 88.4% on Ethereum | SignLens',
         description:
-            "SignLens fully explains 94.1% of 9,940 ordinary users' Solana transactions, 30 November 2026. Ledger's clear signing: at most 40.2%. sRFC 39 alone: 23.3%.",
-        updated: C.iso,
+            "SignLens fully explained 94.1% of 9,940 ordinary users' Solana transactions (Ledger's clear signing: at most 40.2%) and 88.4% of 10,241 on Ethereum.",
+        updated: E.iso,
         section: 'wallets',
         body,
         sources: [
