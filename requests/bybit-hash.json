@@ -1,0 +1,13 @@
+{
+  "path": "/v2/explain/evm",
+  "part_of": "0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882",
+  "body": {
+    "method": "personal_sign",
+    "params": [
+      "0xb3476d061aeb8fc1d605a873c483a2402d88a68a9cdd1a8b47655dd55ba004f8",
+      "0x1f4eb0a903619ac168b19a82f1a6e2e426522211"
+    ],
+    "chain_id": 1,
+    "account": "0x1f4eb0a903619ac168b19a82f1a6e2e426522211"
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "recorded": "2026-12-23",
+  "engine": "the SignLens engine",
+  "answer": {
+    "actions": [],
+    "chain": "eip155",
+    "effects": [],
+    "findings": [
+      {
+        "code": "SAFE_DELEGATE_CALL",
+        "instruction": null,
+        "message": {
+          "id": "evm-safe-delegate-call-finding",
+          "parts": [
+            {
+              "text": "A delegate call runs the code of "
+            },
+            {
+              "short": {
+                "address": "0x96221423681A6d52E184D440a8eFCEbB105C7242",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              },
+              "text": "0x9622…7242"
+            },
+            {
+              "text": " with the Safe's own storage and funds. It can replace the Safe's owners or take everything in it, whatever the app that asks shows, and what that code does is not explained here"
+            }
+          ],
+          "text": "A delegate call runs the code of 0x9622…7242 with the Safe's own storage and funds. It can replace the Safe's owners or take everything in it, whatever the app that asks shows, and what that code does is not explained here"
+        },
+        "severity": "critical"
+      },
+      {
+        "code": "TYPED_DATA_ANY_CHAIN",
+        "instruction": null,
+        "message": {
+          "id": "evm-typed-any-chain",
+          "parts": [
+            {
+              "text": "The data names no chain, so the signature can be used on every chain where the same contract exists"
+            }
+          ],
+          "text": "The data names no chain, so the signature can be used on every chain where the same contract exists"
+        },
+        "severity": "warning"
+      },
+      {
+        "code": "SAFE_OWNER_APPROVAL",
+        "instruction": null,
+        "message": {
+          "id": "evm-safe-approval-note",
+          "parts": [
+            {
+              "text": "Your signature is one owner's approval; the transaction can run once enough owners have signed"
+            }
+          ],
+          "text": "Your signature is one owner's approval; the transaction can run once enough owners have signed"
+        },
+        "severity": "info"
+      }
+    ],
+    "locale": {
+      "asked": [],
+      "direction": "ltr",
+      "fallbacks": 0,
+      "review": null,
+      "used": "en"
+    },
+    "raw": {
+      "digest": "b3476d061aeb8fc1d605a873c483a2402d88a68a9cdd1a8b47655dd55ba004f8",
+      "format": "eip-712"
+    },
+    "schema": "signlens-explanation/2",
+    "sections": [
+      {
+        "collapsed": false,
+        "fields": [
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-verifying-contract",
+              "parts": [
+                {
+                  "text": "Contract that checks the signature"
+                }
+              ],
+              "text": "Contract that checks the signature"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0x1Db92e2EeBC8E0c075a02BeA49a2935BcD2dFCF4",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              }
+            }
+          }
+        ],
+        "kind": {
+          "type": "message"
+        },
+        "subtitle": null,
+        "title": {
+          "id": "evm-typed-domain-title",
+          "parts": [
+            {
+              "text": "Who the signature is for"
+            }
+          ],
+          "text": "Who the signature is for"
+        }
+      },
+      {
+        "collapsed": false,
+        "fields": [
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-safe",
+              "parts": [
+                {
+                  "text": "Safe"
+                }
+              ],
+              "text": "Safe"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0x1Db92e2EeBC8E0c075a02BeA49a2935BcD2dFCF4",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-operation",
+              "parts": [
+                {
+                  "text": "Kind of call"
+                }
+              ],
+              "text": "Kind of call"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "words",
+              "value": {
+                "id": "evm-safe-delegate-call",
+                "parts": [
+                  {
+                    "text": "Delegate call"
+                  }
+                ],
+                "text": "Delegate call"
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-to",
+              "parts": [
+                {
+                  "text": "To"
+                }
+              ],
+              "text": "To"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0x96221423681A6d52E184D440a8eFCEbB105C7242",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-value",
+              "parts": [
+                {
+                  "text": "Value sent"
+                }
+              ],
+              "text": "Value sent"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": null,
+                  "description": {
+                    "id": "evm-native-token",
+                    "parts": [
+                      {
+                        "text": "the chain's own token"
+                      }
+                    ],
+                    "text": "the chain's own token"
+                  },
+                  "id": null,
+                  "symbol": null,
+                  "trust": "fact"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "0",
+                "words": {
+                  "id": "amount-unverified",
+                  "parts": [
+                    {
+                      "text": "0 raw units of the chain's own token"
+                    }
+                  ],
+                  "text": "0 raw units of the chain's own token"
+                }
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-selector",
+              "parts": [
+                {
+                  "text": "Function selector"
+                }
+              ],
+              "text": "Function selector"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "bytes",
+              "value": "a9059cbb"
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-data",
+              "parts": [
+                {
+                  "text": "Data"
+                }
+              ],
+              "text": "Data"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "bytes",
+              "value": "a9059cbb000000000000000000000000bdd077f651ebe7f7b3ce16fe5f2b025be29695160000000000000000000000000000000000000000000000000000000000000000"
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-safe-nonce",
+              "parts": [
+                {
+                  "text": "Safe transaction number"
+                }
+              ],
+              "text": "Safe transaction number"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "integer",
+              "value": "71"
+            }
+          }
+        ],
+        "kind": {
+          "type": "message"
+        },
+        "subtitle": null,
+        "title": {
+          "id": "evm-safe-title",
+          "parts": [
+            {
+              "text": "Safe transaction"
+            }
+          ],
+          "text": "Safe transaction"
+        }
+      },
+      {
+        "collapsed": true,
+        "fields": [
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-domain-hash",
+              "parts": [
+                {
+                  "text": "Domain hash"
+                }
+              ],
+              "text": "Domain hash"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "bytes",
+              "value": "b3ded2bdbff5db1a87f6d551fa256e9f2bd6517a3bb84f4c2ea863fb3a559622"
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-message-hash",
+              "parts": [
+                {
+                  "text": "Message hash"
+                }
+              ],
+              "text": "Message hash"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "bytes",
+              "value": "ea68fc75e93bf7286b1257680ca8e2033bfadd8e1cb8a23f3ca18f1031ecf1e0"
+            }
+          }
+        ],
+        "kind": {
+          "type": "raw"
+        },
+        "subtitle": null,
+        "title": {
+          "id": "evm-typed-hashes-title",
+          "parts": [
+            {
+              "text": "Hashes a hardware wallet shows"
+            }
+          ],
+          "text": "Hashes a hardware wallet shows"
+        }
+      }
+    ],
+    "summary": {
+      "id": "evm-safe-delegate-summary",
+      "parts": [
+        {
+          "text": "Approve the Safe "
+        },
+        {
+          "short": {
+            "address": "0x1Db92e2EeBC8E0c075a02BeA49a2935BcD2dFCF4",
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": null,
+            "words": null
+          },
+          "text": "0x1Db9…FCF4"
+        },
+        {
+          "text": " running the code of "
+        },
+        {
+          "short": {
+            "address": "0x96221423681A6d52E184D440a8eFCEbB105C7242",
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": null,
+            "words": null
+          },
+          "text": "0x9622…7242"
+        },
+        {
+          "text": " as its own"
+        }
+      ],
+      "text": "Approve the Safe 0x1Db9…FCF4 running the code of 0x9622…7242 as its own"
+    },
+    "verdict": "block"
+  }
+}

@@ -79,8 +79,10 @@ says where it comes from beside its path and body: `transaction` and
 `block`, the mainnet transaction it became, whose input, sender, target and
 value are the body's; or `part_of`, the transaction a signed message was taken from.
 With neither, the card says the request is a constructed one. The Ethereum
-examples were recorded from production on
-2026-12-23, at engine `9ccf7d5d`.
+examples and the two Bybit requests were recorded from production on
+2026-12-23, at engine `9ccf7d5d`. The Bybit message is rebuilt from the
+Safe's transaction on chain, and a test holds its hash against the one the
+owners signed.
 
 The policy checks (`agent-check-denied`, `agent-check-allowed`,
 `agent-check-lending`) were recorded on 2026-12-12 from an API built at the engine commit production

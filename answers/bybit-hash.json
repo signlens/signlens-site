@@ -1,0 +1,101 @@
+{
+  "recorded": "2026-12-23",
+  "engine": "the SignLens engine",
+  "answer": {
+    "actions": [],
+    "chain": "eip155:1",
+    "effects": [],
+    "findings": [
+      {
+        "code": "OPAQUE_HASH",
+        "instruction": null,
+        "message": {
+          "id": "evm-personal-hash",
+          "parts": [
+            {
+              "text": "This is a 32-byte value that cannot be read, most likely the hash of something not shown here. A signature over it can approve a transaction, an order or a transfer you never see"
+            }
+          ],
+          "text": "This is a 32-byte value that cannot be read, most likely the hash of something not shown here. A signature over it can approve a transaction, an order or a transfer you never see"
+        },
+        "severity": "critical"
+      }
+    ],
+    "locale": {
+      "asked": [],
+      "direction": "ltr",
+      "fallbacks": 0,
+      "review": null,
+      "used": "en"
+    },
+    "raw": {
+      "digest": "28eddb7e7d1dca66673b339ca554c63603dede0512d6da0300cf782f68a8a260",
+      "format": "eip-191"
+    },
+    "schema": "signlens-explanation/2",
+    "sections": [
+      {
+        "collapsed": false,
+        "fields": [
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-data",
+              "parts": [
+                {
+                  "text": "Data"
+                }
+              ],
+              "text": "Data"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "bytes",
+              "value": "b3476d061aeb8fc1d605a873c483a2402d88a68a9cdd1a8b47655dd55ba004f8"
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-length",
+              "parts": [
+                {
+                  "text": "Length in bytes"
+                }
+              ],
+              "text": "Length in bytes"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "integer",
+              "value": "32"
+            }
+          }
+        ],
+        "kind": {
+          "type": "message"
+        },
+        "subtitle": null,
+        "title": {
+          "id": "evm-personal-data-title",
+          "parts": [
+            {
+              "text": "Data to sign"
+            }
+          ],
+          "text": "Data to sign"
+        }
+      }
+    ],
+    "summary": {
+      "id": "evm-personal-data-summary",
+      "parts": [
+        {
+          "text": "Sign data that is not text"
+        }
+      ],
+      "text": "Sign data that is not text"
+    },
+    "verdict": "block"
+  }
+}

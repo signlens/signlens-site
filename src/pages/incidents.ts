@@ -2,7 +2,7 @@
 // SignLens, and what it can and cannot claim about them.
 import { type Html, html } from '../html.ts';
 import { article, type Page, published } from '../page.ts';
-import { shown } from '../shown.ts';
+import { shown, shownRequest } from '../shown.ts';
 
 interface Incident {
     slug: string;
@@ -77,6 +77,53 @@ ${shown('drift-signer-2')}
         ],
     },
     {
+        slug: 'bybit-2025',
+        published: '2026-12-23',
+        name: 'The Bybit theft, February 2025',
+        title: 'The Bybit hack: what the signers signed, read by SignLens',
+        description:
+            'On 21 February 2025 three signatures handed a Bybit wallet on Ethereum to an attacker. The hash and the message behind it, as SignLens reads them.',
+        h1: 'The Bybit theft: three signatures, read by SignLens',
+        gist: "Three owners of a Safe on Ethereum approved what their screens called a routine transfer. It let an attacker's code run as the wallet itself. About $1.5 billion left Bybit.",
+        body: html`<p class="lead">On 21 February 2025 an attacker took control of a wallet of the exchange Bybit on Ethereum and withdrew about $1.5 billion. The wallet was a Safe, a contract that acts only when enough of its owners have signed. Three owners signed. Their signatures are on chain, and so is what they approved. This is what it says.</p>
+<h2>What happened</h2>
+<dl class="facts">
+<dt>The screen</dt>
+<dd>Attackers compromised a developer's computer at Safe{Wallet} and changed the JavaScript of Safe's web interface for Bybit's signers. The interface showed a routine transfer from cold storage to a hot wallet.</dd>
+<dt>The signatures</dt>
+<dd>Each of the three signed a bare 32-byte hash. The hash stands for a Safe transaction, number 71 of that wallet, and says nothing about it by itself.</dd>
+<dt>14:13:35 UTC</dt>
+<dd>The attacker submitted the Safe transaction with the three signatures. It was a delegate call: it ran the code of a contract at <code>0x96221423681A6d52E184D440a8eFCEbB105C7242</code> as if it were the wallet's own. That code replaced the address the wallet takes its logic from with one the attacker had prepared, and the attacker then emptied the wallet.</dd>
+</dl>
+<h2>The hash, as SignLens reads it</h2>
+<p>Nobody can read a transaction out of its hash, SignLens included. It says that, and blocks the request.</p>
+${shownRequest('bybit-hash')}
+<h2>The message behind the hash, as SignLens reads it</h2>
+<p>A wallet can be asked to sign the same Safe transaction as a readable message, with its fields and not only their hash. We rebuilt that message from the transaction on chain; its hash is the one the Safe recorded when it ran, <code>0xb3476d061aeb8fc1d605a873c483a2402d88a68a9cdd1a8b47655dd55ba004f8</code>, so it is what the three approved. SignLens reads it as a delegate call that can replace the Safe's owners or take everything in it, and blocks it.</p>
+${shownRequest('bybit-message')}
+<h2>What this does and does not show</h2>
+<p>The screen showed a transfer; the message is a delegate call to an unknown contract, and says so in its own fields. That is the claim, and the only one. Whether SignLens would have stopped the theft, nobody can say: the owners approved on hardware wallets, through an interface the attackers controlled, and an extension in the browser may never have been in the path. <a href="/incidents/blind-signing">What blind signing is, in this and two other thefts</a>.</p>`,
+        sources: [
+            [
+                'NCC Group: technical analysis of the Bybit hack',
+                'https://www.nccgroup.com/research/in-depth-technical-analysis-of-the-bybit-hack/',
+            ],
+            [
+                'BlockSec: the Bybit incident',
+                'https://blocksec.com/blog/bybit-incident-a-web2-breach-enables-the-largest-crypto-hack-in-history',
+            ],
+            [
+                'Check Point Research: the Bybit incident',
+                'https://research.checkpoint.com/2025/the-bybit-incident-when-research-meets-reality',
+            ],
+            [
+                "The Block: a Safe developer's machine was compromised, on Sygnia's report",
+                'https://www.theblock.co/post/343530/lazarus-appears-to-compromise-safe-developer-machine-in-lead-up-to-1-5-billion-bybit-hack-report',
+            ],
+            ['The transaction on Etherscan', 'https://etherscan.io/tx/0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882'],
+        ],
+    },
+    {
         slug: 'owner-change-phishing-2025',
         published: '2026-10-25',
         name: 'Owner-change phishing, November 2025',
@@ -114,7 +161,7 @@ ${shown('owner-change-phishing')}
         gist: 'Three well-known hacks of 2024 and 2025 were signers approving transactions their screens misdescribed. What clear signing changes, and what it cannot.',
         body: html`<p class="lead">Blind signing is approving a transaction you cannot read: a hash on a hardware wallet, or an interface's description of what it says the bytes do. <a href="/clear-signing">Clear signing</a> is the opposite: the transaction itself, decoded into words, before you sign. Three well-known thefts of 2024 and 2025 happened on Ethereum and chains like it, which SignLens explains too, and they are the case for it.</p>
 <h2>Bybit, 21 February 2025: about $1.5 billion</h2>
-<p>Attackers compromised a developer's computer at Safe{Wallet} and changed the JavaScript of Safe's web interface for Bybit's signers only. The signers saw a routine transfer from cold storage to a hot wallet. What they signed was a delegate call to the attacker's contract, which replaced the logic of the multisig itself. Their hardware wallets showed data the signers could not read.</p>
+<p>Attackers compromised a developer's computer at Safe{Wallet} and changed the JavaScript of Safe's web interface for Bybit's signers only. The signers saw a routine transfer from cold storage to a hot wallet. What they signed was a delegate call to the attacker's contract, which replaced the logic of the multisig itself. Their hardware wallets showed data the signers could not read. <a href="/incidents/bybit-2025">What they signed, read by SignLens</a>.</p>
 <h2>Radiant Capital, 16 October 2024: about $50 million</h2>
 <p>Malware reached a developer through a message from a fake former contractor. The multisig's interface and its simulations showed legitimate transactions; the hardware wallets were given transfers of the lending pools' ownership, collected through requests to sign again after a supposed failure.</p>
 <h2>WazirX, 18 July 2024: about $230 million</h2>
@@ -147,7 +194,8 @@ function incidentPage(i: Incident): Page {
 <h1>${i.h1}</h1>
 ${published(i.published)}
 ${i.body}`;
-    const updated = '2026-11-01';
+    // The blind-signing page links to the Bybit page since that one was published.
+    const updated = ['bybit-2025', 'blind-signing'].includes(i.slug) ? '2026-12-23' : '2026-11-01';
     return {
         path: `/incidents/${i.slug}`,
         title: i.title,
@@ -161,13 +209,13 @@ ${i.body}`;
 
 function indexPage(): Page {
     const body = html`<h1>Attacks that needed a signature</h1>
-<p class="lead">Some of the costliest attacks on Solana did not break a program or steal a key: they got someone to sign. Here are their transactions, as SignLens reads them, and what that does and does not prove.</p>
+<p class="lead">Some of the costliest attacks on Solana and Ethereum did not break a program or steal a key: they got someone to sign. Here are their transactions, as SignLens reads them, and what that does and does not prove.</p>
 <ul class="cards">${INCIDENTS.map((i) => html`<li><h2><a href="/incidents/${i.slug}">${i.name}</a></h2><p>${i.gist}</p></li>`)}</ul>`;
     return {
         path: '/incidents/',
-        title: 'Solana attacks that needed a signature | SignLens',
+        title: 'Solana and Ethereum attacks that needed a signature | SignLens',
         description:
-            'The Drift takeover, owner-change phishing and blind signing: the transactions behind them, as SignLens reads them, and the limits of that.',
+            'The Bybit theft, the Drift takeover and owner-change phishing: what the victims signed, as SignLens reads it, and the limits of that.',
         updated: '2026-12-23',
         body,
     };

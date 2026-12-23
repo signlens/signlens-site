@@ -154,7 +154,7 @@ test("every Ethereum card says the engine's words, and its request is the transa
             .replace(/&lt;/g, '<')
             .replace(/&gt;/g, '>')
             .replace(/&amp;/g, '&');
-    const slugs = CATEGORIES.find((c) => c.ethereum)?.examples.map((e) => e.slug) ?? [];
+    const slugs = ['bybit-hash', 'bybit-message', ...(CATEGORIES.find((c) => c.ethereum)?.examples.map((e) => e.slug) ?? [])];
     assert.ok(slugs.length > 2);
     for (const slug of slugs) {
         const { request, recording } = loadRequest(slug);
@@ -173,6 +173,8 @@ test("every Ethereum card says the engine's words, and its request is the transa
         assert.ok(known ? out.includes(`https://etherscan.io/tx/${known}`) : out.includes('A constructed request'), slug);
         assert.ok(!out.includes('undefined') && !out.includes('[object'), slug);
     }
+    const signed = loadRequest('bybit-hash').request.body.params as string[];
+    assert.equal(`0x${loadRequest('bybit-message').recording.explanation.raw?.digest}`, signed[0], 'the hash is that of the message');
 });
 
 test('every page but the hidden ones has its Markdown, under its title, its address and its heading', () => {
