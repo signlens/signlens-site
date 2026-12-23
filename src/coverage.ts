@@ -54,6 +54,8 @@ export const ETHEREUM_COVERAGE = {
     share: '88.4%',
     /** Wallets that had sent fewer than 100 transactions. */
     newWallets: { sample: '7,839', share: '93.1%' },
+    /** Calls to an app's own functions: not a send, a token standard's call or a contract's creation. */
+    apps: { sample: '2,056', explained: '928', share: '45.1%' },
     unexplained: '1,186',
     unexplainedContracts: '621',
 } as const;

@@ -75,7 +75,7 @@ ${comparisonTable()}
 <li>From each block, the successful transactions whose sender has no other transaction in it and sent fewer than 30 in the hour before, at most ten a block.</li>
 <li>Of those, the ones whose sender had sent fewer than 1,000 transactions in all, without contracts that only services call, such as price oracles.</li>
 </ul>
-<p>The rules were written down before the first transaction was fetched, and nothing was added to SignLens because of this sample. 39% of it is sends of ETH and 41% calls every token has, such as transfers and approvals; the rest is calls to apps, Uniswap's routers first among them.</p>
+<p>The rules were written down before the first transaction was fetched, and nothing was added to SignLens because of this sample. 39% of it is sends of ETH and 41% calls every token has, such as transfers and approvals, nearly all of them explained. Of the ${E.apps.sample} calls to apps' own functions, SignLens explains ${E.apps.explained}: ${E.apps.share}.</p>
 <p>A transaction counts as explained here when SignLens reads all of it from descriptions it has reviewed. One it shows only in the app's own words, with a warning, does not count. The ${E.unexplained} it does not explain go to ${E.unexplainedContracts} contracts, none with more than 28 of them. Messages, such as permits and orders, are not in the figure: they leave no transaction to sample.</p>
 <p><a href="${E.file}">The ${E.sample} transactions</a>, one to a line with its block. Measured on build <code>${E.build}</code>, which <code>${API.replace('https://', '')}</code> served that day.</p>
 <h2 id="check">Check it yourself</h2>
