@@ -89,11 +89,13 @@ ${shown('drift-signer-2')}
 <h2>What happened</h2>
 <dl class="facts">
 <dt>The screen</dt>
-<dd>Attackers compromised a developer's computer at Safe{Wallet} and changed the JavaScript of Safe's web interface for Bybit's signers. The interface showed a routine transfer from cold storage to a hot wallet.</dd>
+<dd>Attackers compromised a developer's computer at Safe{Wallet} and changed the JavaScript of Safe's web interface so that it acted on Bybit's wallet. The interface showed a routine transfer from the cold wallet to a warm one.</dd>
 <dt>The signatures</dt>
-<dd>Each of the three signed a bare 32-byte hash. The hash stands for a Safe transaction, number 71 of that wallet, and says nothing about it by itself.</dd>
+<dd>The wallet had six owners and needed three. Each of the three signed a bare 32-byte hash. The hash stands for a Safe transaction, number 71 of that wallet, and says nothing about it by itself.</dd>
 <dt>14:13:35 UTC</dt>
-<dd>The attacker submitted the Safe transaction with the three signatures. It was a delegate call: it ran the code of a contract at <code>0x96221423681A6d52E184D440a8eFCEbB105C7242</code> as if it were the wallet's own. That code replaced the address the wallet takes its logic from with one the attacker had prepared, and the attacker then emptied the wallet.</dd>
+<dd>The attacker submitted the Safe transaction with the three signatures. It was a delegate call: it ran the code of a contract at <code>0x96221423681A6d52E184D440a8eFCEbB105C7242</code> as if it were the wallet's own. That code replaced the address the wallet takes its logic from with one the attacker had prepared, and within minutes the attacker had emptied the wallet: 401,347 ETH, and more in staked ETH.</dd>
+<dt>Who it was</dt>
+<dd>The FBI attributes the theft to North Korea.</dd>
 </dl>
 <h2>The hash, as SignLens reads it</h2>
 <p>Nobody can read a transaction out of its hash, SignLens included. It says that, and blocks the request.</p>
@@ -108,6 +110,8 @@ ${shownRequest('bybit-message')}
                 'NCC Group: technical analysis of the Bybit hack',
                 'https://www.nccgroup.com/research/in-depth-technical-analysis-of-the-bybit-hack/',
             ],
+            ["Sygnia: the investigation of Bybit's signers' machines", 'https://www.sygnia.co/blog/sygnia-investigation-bybit-hack/'],
+            ['FBI: North Korea responsible for $1.5 billion Bybit hack (26 February 2025)', 'https://www.ic3.gov/PSA/2025/PSA250226'],
             [
                 'BlockSec: the Bybit incident',
                 'https://blocksec.com/blog/bybit-incident-a-web2-breach-enables-the-largest-crypto-hack-in-history',
@@ -161,7 +165,7 @@ ${shown('owner-change-phishing')}
         gist: 'Three well-known hacks of 2024 and 2025 were signers approving transactions their screens misdescribed. What clear signing changes, and what it cannot.',
         body: html`<p class="lead">Blind signing is approving a transaction you cannot read: a hash on a hardware wallet, or an interface's description of what it says the bytes do. <a href="/clear-signing">Clear signing</a> is the opposite: the transaction itself, decoded into words, before you sign. Three well-known thefts of 2024 and 2025 happened on Ethereum and chains like it, which SignLens explains too, and they are the case for it.</p>
 <h2>Bybit, 21 February 2025: about $1.5 billion</h2>
-<p>Attackers compromised a developer's computer at Safe{Wallet} and changed the JavaScript of Safe's web interface for Bybit's signers only. The signers saw a routine transfer from cold storage to a hot wallet. What they signed was a delegate call to the attacker's contract, which replaced the logic of the multisig itself. Their hardware wallets showed data the signers could not read. <a href="/incidents/bybit-2025">What they signed, read by SignLens</a>.</p>
+<p>Attackers compromised a developer's computer at Safe{Wallet} and changed the JavaScript of Safe's web interface so that it acted on Bybit's wallet. The signers saw a routine transfer from the cold wallet to a warm one. What they signed was a delegate call to the attacker's contract, which replaced the logic of the multisig itself. Their hardware wallets showed data the signers could not read. <a href="/incidents/bybit-2025">What they signed, read by SignLens</a>.</p>
 <h2>Radiant Capital, 16 October 2024: about $50 million</h2>
 <p>Malware reached a developer through a message from a fake former contractor. The multisig's interface and its simulations showed legitimate transactions; the hardware wallets were given transfers of the lending pools' ownership, collected through requests to sign again after a supposed failure.</p>
 <h2>WazirX, 18 July 2024: about $230 million</h2>
