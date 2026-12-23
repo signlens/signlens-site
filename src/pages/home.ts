@@ -72,10 +72,10 @@ export function homePage(): Page {
     const handover = load('token-account-handed-over').recording;
     const body = html`<section class="hero">
 <div>
-<h1>Know what you're signing on Solana</h1>
-<p class="lead">${NAME} is a free Solana transaction explainer: a browser extension that says in plain words what each transaction does before your wallet signs it, and blocks the ones it cannot read. It explains requests on Ethereum too and, early, on Base.</p>
+<h1>Know what you're signing on Solana and Ethereum</h1>
+<p class="lead">${NAME} is a free browser extension that says in plain words what each Solana transaction and Ethereum request does before your wallet signs it, and blocks the ones it cannot read. Support for Base is early.</p>
 ${installButtons()}
-<ul class="trust"><li>Holds no keys</li><li><a href="${REPOSITORY}">Open-source extension</a>, built reproducibly</li><li>Works with the wallet you already use: Phantom, Backpack, Solflare and others</li></ul>
+<ul class="trust"><li>Holds no keys</li><li><a href="${REPOSITORY}">Open-source extension</a>, built reproducibly</li><li>Works with the wallet you already use: Phantom, Backpack, Solflare, MetaMask and others</li></ul>
 <p class="muted fine">The extension is a beta, version ${VERSION}, for Chrome, Brave, Edge and Firefox on a computer; <a href="/privacy">it asks SignLens's server for the explanation</a>.</p>
 </div>
 <div class="contrast">
@@ -87,7 +87,7 @@ ${verdictCard(handover, html`A constructed transaction, built to show this case:
 <section class="band">
 <h2 id="for">Who ${NAME} is for</h2>
 <ul class="cards grid doors">
-<li><h3><a href="/install">Using a browser wallet</a></h3><p>A free extension for Chrome, Brave, Edge and Firefox. It explains each request in plain words before Phantom, Backpack, Solflare or another wallet asks you to sign.</p><p><a href="/install">Install it</a>, or <a href="/examples/">see what it shows</a>.</p></li>
+<li><h3><a href="/install">Using a browser wallet</a></h3><p>A free extension for Chrome, Brave, Edge and Firefox. It explains each request in plain words before Phantom, Backpack, Solflare, MetaMask or another wallet asks you to sign.</p><p><a href="/install">Install it</a>, or <a href="/examples/">see what it shows</a>.</p></li>
 <li><h3><a href="/for-wallets">Building a wallet</a></h3><p>The engine behind the extension, for your own screen: a verdict, the findings and each effect as JSON, from an API or built into your wallet. On ${COVERAGE.date} it fully explained ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed on Solana.</p><p><a href="/for-wallets">${NAME} for wallets</a>, and <a href="/api">the API</a>.</p></li>
 <li><h3><a href="/for-agents">Building an agent</a></h3><p>Before your agent signs, send the transaction and the policy its wallet's owner wrote. The same engine answers allow or deny, with the reasons.</p><p><a href="/for-agents">${NAME} for agents</a>, and <a href="/policy-check">the policy check</a>.</p></li>
 </ul>
@@ -169,7 +169,7 @@ ${installButtons()}
         path: '/',
         title: 'SignLens: Solana and Ethereum transaction explainer',
         description:
-            'A free browser extension that explains, in plain words, each Solana transaction a dapp asks you to sign, and requests on Ethereum and, early, on Base.',
+            'A free browser extension that explains, in plain words, each Solana transaction and Ethereum request a dapp asks you to sign, and, early, requests on Base.',
         updated: '2026-12-23',
         wide: true,
         body,
@@ -189,7 +189,7 @@ ${installButtons()}
                     '@type': 'SoftwareApplication',
                     name: NAME,
                     description:
-                        'A browser extension that explains each Solana transaction a dapp asks you to sign, in plain words, before your wallet signs it, and requests on Ethereum and, early, on Base.',
+                        'A browser extension that explains each Solana transaction and Ethereum request a dapp asks you to sign, in plain words, before your wallet signs it, and, early, requests on Base.',
                     applicationCategory: 'SecurityApplication',
                     operatingSystem: 'Chrome, Firefox',
                     softwareVersion: VERSION,

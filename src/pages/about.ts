@@ -12,7 +12,7 @@ import { API, CONTACT_EMAIL, REPOSITORY, SECURITY_EMAIL } from '../site.ts';
 export function howItWorksPage(): Page {
     const body = html`<h1>How SignLens works</h1>
 <p class="lead">SignLens sits between a dapp and your wallet. Dapps see it as one more wallet to connect, through <a href="https://github.com/anza-xyz/wallet-standard">the standard</a> they use to find wallets in the browser, but it holds no keys: a dapp sends it what it wants signed, SignLens explains it in its own window, and once you say so the request goes unchanged to the wallet you actually sign with.</p>
-<p>That is <a href="/clear-signing">clear signing</a>, for whichever Solana wallet you use: you read what a transaction does, in words, before your wallet signs it, rather than a hash or a site's description of it.</p>
+<p>That is <a href="/clear-signing">clear signing</a>, for whichever Solana or Ethereum wallet you use: you read what a transaction does, in words, before your wallet signs it, rather than a hash or a site's description of it.</p>
 ${requestDiagram()}
 <h2>What happens when a dapp asks you to sign</h2>
 <ol class="steps">
@@ -72,7 +72,7 @@ ${shown('raydium-clmm-open-position')}
 </dl>`;
     return {
         path: '/how-it-works',
-        title: 'How SignLens works: clear signing for any Solana wallet',
+        title: 'How SignLens works: clear signing on Solana and Ethereum',
         description:
             'Dapps connect SignLens like a wallet, but it holds no keys: it explains each request in its own window, then passes it unchanged to your real wallet.',
         updated: '2026-12-23',
@@ -377,7 +377,7 @@ export function faqPage(): Page {
 ${FAQ.map((section) => html`<h2 id="${section.id}">${section.name}</h2>${section.questions.map(([id, q, a]) => html`<h3 id="${id}">${q}</h3><p>${a}</p>`)}`)}`;
     return {
         path: '/faq',
-        title: 'SignLens FAQ: clear signing for Solana, explained',
+        title: 'SignLens FAQ: clear signing on Solana and Ethereum',
         description:
             'Is SignLens a wallet? Which wallets does it work with? What is blind signing? What does it send to its server? Answers about SignLens.',
         updated: '2026-12-23',
