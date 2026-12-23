@@ -182,7 +182,7 @@ ${page.sources ? html`<h2>Sources</h2><ul class="sources">${page.sources.map(([l
 <a href="/for-agents">SignLens for agents</a>
 <a href="/policy-check">The policy check</a></div>
 </nav>
-<p>SignLens explains what a wallet is asked to sign, on Solana and, early, on Ethereum and Base; it holds no keys and signs nothing. It is not affiliated with any project, product or company named on this site; their names are their owners' trademarks. For AI assistants: <a href="/llms.txt">llms.txt</a>, and every page as Markdown.</p>
+<p>SignLens explains what a wallet is asked to sign, on Solana and Ethereum and, early, on Base; it holds no keys and signs nothing. It is not affiliated with any project, product or company named on this site; their names are their owners' trademarks. For AI assistants: <a href="/llms.txt">llms.txt</a>, and every page as Markdown.</p>
 </div></footer>
 </body>
 </html>

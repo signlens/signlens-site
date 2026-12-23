@@ -73,7 +73,7 @@ export function homePage(): Page {
     const body = html`<section class="hero">
 <div>
 <h1>Know what you're signing on Solana</h1>
-<p class="lead">${NAME} is a free Solana transaction explainer: a browser extension that says in plain words what each transaction does before your wallet signs it, and blocks the ones it cannot read. It explains Ethereum and Base requests too, early.</p>
+<p class="lead">${NAME} is a free Solana transaction explainer: a browser extension that says in plain words what each transaction does before your wallet signs it, and blocks the ones it cannot read. It explains requests on Ethereum too and, early, on Base.</p>
 ${installButtons()}
 <ul class="trust"><li>Holds no keys</li><li><a href="${REPOSITORY}">Open-source extension</a>, built reproducibly</li><li>Works with the wallet you already use: Phantom, Backpack, Solflare and others</li></ul>
 <p class="muted fine">The extension is a beta, version ${VERSION}, for Chrome, Brave, Edge and Firefox on a computer; <a href="/privacy">it asks SignLens's server for the explanation</a>.</p>
@@ -132,15 +132,15 @@ ${requestDiagram()}
 <p>SignLens explains the programs below, whichever site calls them: a Jupiter swap reads the same on jup.ag as in another site's swap widget.</p>
 <dl class="works">${WORKS_WITH.map(([project, what]) => html`<div><dt>${project}</dt><dd>${what}</dd></div>`)}</dl>
 <p>A program not on the list is shown as unknown, and its transaction blocked.</p>
-<h3 id="ethereum">Ethereum and Base, early</h3>
-<p>Early means SignLens explains the requests listed here, from the contracts it has reviewed, and the list is growing. In an Ethereum dapp, SignLens is in the wallet list beside MetaMask or Rabby, and explains each request before passing it, unchanged, to that wallet (<a href="/how-it-works#ethereum">how</a>).</p>
+<h3 id="ethereum">Ethereum, and early Base</h3>
+<p>SignLens explains the requests listed here, from the contracts it has reviewed, and the list is growing. In an Ethereum dapp, SignLens is in the wallet list beside MetaMask or Rabby, and explains each request before passing it, unchanged, to that wallet (<a href="/how-it-works#ethereum">how</a>).</p>
 <dl class="works">${ETHEREUM.map(([what, which]) => html`<div><dt>${what}</dt><dd>${which}</dd></div>`)}</dl>
 <p>A call SignLens has not reviewed, but whose app publishes its own description, is shown in the app's words with a warning. Everything else is shown and blocked.</p>
 <p>SignLens is not affiliated with any of these projects; their names are their owners' trademarks.</p>
 </section>
 <section class="band">
 <h2 id="for-wallets">For wallets: the same engine, behind an API or in your wallet</h2>
-<p>The extension is one way to use ${NAME}. The engine behind it is available to wallets: send it what a dapp wants signed, on Solana and, early, on Ethereum and Base, and it answers with a verdict, a summary, the findings and each effect in words, as JSON for your own screen. Try it through the public API, with no key. For production, wallets use a dedicated API or build the engine into the wallet, where it runs with no network access; both are by agreement. The extension is open source so that anyone can check what it does; the engine and its descriptions are ${NAME}'s own work.</p>
+<p>The extension is one way to use ${NAME}. The engine behind it is available to wallets: send it what a dapp wants signed, on Solana and Ethereum and, early, on Base, and it answers with a verdict, a summary, the findings and each effect in words, as JSON for your own screen. Try it through the public API, with no key. For production, wallets use a dedicated API or build the engine into the wallet, where it runs with no network access; both are by agreement. The extension is open source so that anyone can check what it does; the engine and its descriptions are ${NAME}'s own work.</p>
 ${comparisonTable()}
 <p class="fine">Measured on ${COVERAGE.date}; Ledger's and sRFC 39's figures are upper bounds. <a href="/coverage">The method and the sample</a>.</p>
 <p><a href="/for-wallets">${NAME} for wallets</a>, <a href="/srfc-39">what a wallet gets that sRFC 39 alone does not give</a>, <a href="/api">the API reference</a>, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
@@ -156,7 +156,7 @@ ${comparisonTable()}
 <li><b>Not a guarantee.</b> OK means SignLens read every instruction and found nothing to warn about, not that a trade is a good one or a token worth holding. If an explanation looks wrong, press Wrong under it and say why.</li>
 <li><b>Not a guess.</b> What it cannot read, it says it cannot read, and a program it does not know blocks the request. A simulation, or an account it reads, is shown as the claim of the Solana node that gave it, not as fact.</li>
 <li><b>The extension is not offline, in this beta.</b> It asks SignLens's server for the explanation, and the server sees the transaction; <a href="/privacy">the privacy page</a> says what it keeps. The engine itself needs no network, and <a href="/for-wallets#ways">runs offline inside a wallet</a>.</li>
-<li><b>Not on every chain yet.</b> SignLens explains Solana mainnet and, early, Ethereum and Base. It runs in Chrome, Brave, Edge and Firefox on a computer.</li>
+<li><b>Not on every chain yet.</b> SignLens explains Solana mainnet, Ethereum mainnet and, early, Base. It runs in Chrome, Brave, Edge and Firefox on a computer.</li>
 </ul>
 </section>
 <section class="band get">
@@ -167,10 +167,10 @@ ${installButtons()}
 </section>`;
     return {
         path: '/',
-        title: 'SignLens: Solana transaction explainer, and early for Ethereum',
+        title: 'SignLens: Solana and Ethereum transaction explainer',
         description:
-            'A free browser extension that explains, in plain words, each Solana transaction a dapp asks you to sign, and, early, Ethereum and Base requests.',
-        updated: '2026-12-16',
+            'A free browser extension that explains, in plain words, each Solana transaction a dapp asks you to sign, and requests on Ethereum and, early, on Base.',
+        updated: '2026-12-23',
         wide: true,
         body,
         jsonLd: {
@@ -189,7 +189,7 @@ ${installButtons()}
                     '@type': 'SoftwareApplication',
                     name: NAME,
                     description:
-                        'A browser extension that explains each Solana transaction a dapp asks you to sign, in plain words, before your wallet signs it, and, early, Ethereum and Base requests.',
+                        'A browser extension that explains each Solana transaction a dapp asks you to sign, in plain words, before your wallet signs it, and requests on Ethereum and, early, on Base.',
                     applicationCategory: 'SecurityApplication',
                     operatingSystem: 'Chrome, Firefox',
                     softwareVersion: VERSION,
