@@ -40,22 +40,22 @@ export const COVERAGE = {
 } as const;
 
 // The same for Ethereum mainnet: a sample drawn once, by rules written
-// before it was, and measured on the engine build the API served that day
-// (docs/research/coverage/evm-explained-2026-12-23-published.md in the
+// before it was, and measured on one build of the engine
+// (docs/research/coverage/evm-explained-2026-12-24-published.md in the
 // engine's repository).
 export const ETHEREUM_COVERAGE = {
-    date: '23 December 2026',
-    iso: '2026-12-23',
-    file: '/data/coverage-ethereum-2026-12-23.tsv',
-    build: '9ccf7d5d',
+    date: '24 December 2026',
+    iso: '2026-12-24',
+    file: '/data/coverage-ethereum-2026-12-24.tsv',
+    build: '043f52be',
     blocks: '1,500',
-    sample: '10,241',
-    explained: '9,055',
-    share: '88.4%',
+    sample: '10,153',
+    explained: '9,166',
+    share: '90.3%',
     /** Wallets that had sent fewer than 100 transactions. */
-    newWallets: { sample: '7,839', share: '93.1%' },
+    newWallets: { sample: '7,956', share: '93.2%' },
     /** Calls to an app's own functions: not a send, a token standard's call or a contract's creation. */
-    apps: { sample: '2,056', explained: '928', share: '45.1%' },
-    unexplained: '1,186',
-    unexplainedContracts: '621',
+    apps: { sample: '1,875', explained: '943', share: '50.3%' },
+    unexplained: '987',
+    unexplainedContracts: '555',
 } as const;
