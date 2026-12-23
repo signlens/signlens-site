@@ -1,6 +1,6 @@
 {
-  "copied": "2026-12-14",
-  "engine": "76bd4923",
+  "copied": "2026-12-23",
+  "engine": "115b245b",
   "document": {
     "schema": "signlens-finding-codes/1",
     "codes": [
@@ -63,6 +63,16 @@
           "high"
         ],
         "meaning": "An operator is approved to take every item of a collection, now and later."
+      },
+      {
+        "code": "APPROVAL_INCREASED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "An allowance is raised by an amount: what the spender could take already is not known, so neither is what it can take in all."
       },
       {
         "code": "APPROVAL_ITEM",
@@ -299,6 +309,16 @@
         "meaning": "A claim is made by, or its record created for, a wallet the user does not control."
       },
       {
+        "code": "CLOSE_FEE_HIGH",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The app that closes a token account for the user keeps a large part of the SOL the closing returns."
+      },
+      {
         "code": "CLOSE_TO_OTHER",
         "chains": [
           "solana"
@@ -409,6 +429,16 @@
           "warning"
         ],
         "meaning": "A derived value could not be computed."
+      },
+      {
+        "code": "DESTINATION_CALLER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "Only one address can finish a transfer on the other chain. If it does not, nothing is paid out there."
       },
       {
         "code": "DESTINATION_NOT_VERIFIED",
@@ -598,7 +628,7 @@
         "severities": [
           "info"
         ],
-        "meaning": "A share of the output is paid to another account as the fee of the app that built the transaction."
+        "meaning": "A part of what a trade gives or brings is paid to another account as the fee of the app that built the transaction, or kept by it."
       },
       {
         "code": "FLASHX_FEE",
@@ -671,6 +701,26 @@
         "meaning": "A venue's program is loaded from a lookup table the signer cannot read, so which program the router calls cannot be verified."
       },
       {
+        "code": "GMX_CALLBACK_PROGRAM",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A GMX order calls a program other than GMX's own when it is created and executed."
+      },
+      {
+        "code": "GMX_STORE_UNKNOWN",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "An order or account belongs to a GMX store other than GMX-Solana's own."
+      },
+      {
         "code": "HIGH_JITO_TIP",
         "chains": [
           "solana"
@@ -720,6 +770,16 @@
           "warning"
         ],
         "meaning": "The instruction data runs past its arguments, into bytes the program ignores."
+      },
+      {
+        "code": "INSTRUCTIONS_NOT_READ",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The call hands instructions on to someone who acts on them later, on another chain or outside the chain, and they were not read."
       },
       {
         "code": "INSTRUCTION_NOT_DECODED",
@@ -937,7 +997,8 @@
       {
         "code": "LOOKALIKE_ADDRESS",
         "chains": [
-          "solana"
+          "solana",
+          "evm"
         ],
         "severities": [
           "high"
@@ -1256,6 +1317,16 @@
         "meaning": "A swap's least output is one base unit or nothing."
       },
       {
+        "code": "NO_PRICE_LIMIT",
+        "chains": [
+          "solana"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "An order at the market price names no worst price."
+      },
+      {
         "code": "OBLIGATION_OWNER_NOT_YOU",
         "chains": [
           "solana"
@@ -1454,6 +1525,16 @@
           "high"
         ],
         "meaning": "An account is created and paid for by a wallet the user does not control."
+      },
+      {
+        "code": "PAYOUT_NOT_ENFORCED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "What is paid for a deposit is paid by a company on its own: no contract holds it to an amount, or to paying."
       },
       {
         "code": "PERMANENT_DELEGATE",
@@ -1868,6 +1949,16 @@
         "meaning": "The debt repaid is another account's."
       },
       {
+        "code": "RESULT_NOT_READ",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "What the call brings, how much at least and to whom, is up to code or data that was not read."
+      },
+      {
         "code": "ROUTER_ALLOWANCE",
         "chains": [
           "evm"
@@ -1896,6 +1987,16 @@
           "warning"
         ],
         "meaning": "The route may run through more pools than the ones read."
+      },
+      {
+        "code": "SAFE_ASSUMED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The contract called is taken to be a Safe because the call is one a Safe takes; nothing here says that it is one."
       },
       {
         "code": "SAFE_CALL_NOT_EXPLAINED",
@@ -1928,6 +2029,47 @@
         "meaning": "Whoever submits the Safe transaction is repaid for gas out of the Safe."
       },
       {
+        "code": "SAFE_IS_THE_ACCOUNT",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The calls are the Safe's: the account they act for is the Safe, not the one that signs."
+      },
+      {
+        "code": "SAFE_MODULE_ENABLED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A module may make any transaction of the Safe with no owner's approval."
+      },
+      {
+        "code": "SAFE_NEW_OWNER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning",
+          "high"
+        ],
+        "meaning": "An address that is not one of the user's accounts becomes an owner of the Safe, or is one of a new Safe's."
+      },
+      {
+        "code": "SAFE_ONE_APPROVAL",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "One owner's approval is enough for any transaction of the Safe."
+      },
+      {
         "code": "SAFE_OWNER_APPROVAL",
         "chains": [
           "evm"
@@ -1936,6 +2078,16 @@
           "info"
         ],
         "meaning": "The signature is one owner's approval of a Safe transaction."
+      },
+      {
+        "code": "SAFE_THRESHOLD_SET",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "How many approvals a Safe's transactions need is set, which may be fewer than before."
       },
       {
         "code": "SETTLER_FEE",
@@ -2017,6 +2169,16 @@
           "high"
         ],
         "meaning": "Fee shares are set by a wallet the user does not control."
+      },
+      {
+        "code": "SIGNED_BY_OWNER",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info"
+        ],
+        "meaning": "The transaction hands a token what another account signed: the tokens moved, or the allowance given, are that account's."
       },
       {
         "code": "SIGN_IN_CAPABILITIES",
@@ -2526,7 +2688,8 @@
       {
         "code": "UNKNOWN_RECIPIENT",
         "chains": [
-          "solana"
+          "solana",
+          "evm"
         ],
         "severities": [
           "info"
@@ -2633,6 +2796,16 @@
           "info"
         ],
         "meaning": "A vault's allocation is changed by a key that is not the user's."
+      },
+      {
+        "code": "VAULT_UNCHECKED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A deposit goes to a vault the call names, and it is not known here whether the vault is the service's."
       },
       {
         "code": "VAULT_USER_NOT_YOU",
