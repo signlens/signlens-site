@@ -1,0 +1,806 @@
+{
+  "recorded": "2026-12-23",
+  "engine": "the SignLens engine",
+  "answer": {
+    "actions": [],
+    "chain": "eip155:1",
+    "effects": [
+      {
+        "message": {
+          "id": "effect-send",
+          "parts": [
+            {
+              "text": "You send "
+            },
+            {
+              "text": "384,174,645,556,828,766,716,952 raw units of unverified token 0x34Aa…E3e7",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": null,
+                    "description": null,
+                    "id": "0x34AaEAFc85757C31d2BCa7db9e04a1AaA16EE3e7",
+                    "symbol": null,
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "384174645556828766716952",
+                  "words": {
+                    "id": "amount-unverified",
+                    "parts": [
+                      {
+                        "text": "384,174,645,556,828,766,716,952 raw units of unverified token "
+                      },
+                      {
+                        "short": {
+                          "address": "0x34AaEAFc85757C31d2BCa7db9e04a1AaA16EE3e7",
+                          "is_self": false,
+                          "label": null,
+                          "label_trust": "fact",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0x34Aa…E3e7"
+                      }
+                    ],
+                    "text": "384,174,645,556,828,766,716,952 raw units of unverified token 0x34Aa…E3e7"
+                  }
+                }
+              }
+            },
+            {
+              "text": " from "
+            },
+            {
+              "text": "Your account (0x789a…6713)",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x789a8873928168A2Fba937792f181a557b716713",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0x789a8873928168A2Fba937792f181a557b716713",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0x789a…6713"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0x789a…6713)"
+                  }
+                }
+              }
+            },
+            {
+              "text": " to "
+            },
+            {
+              "text": "Uniswap's pools",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": null,
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": {
+                    "id": "evm-router-pools",
+                    "parts": [
+                      {
+                        "text": "Uniswap's pools"
+                      }
+                    ],
+                    "text": "Uniswap's pools"
+                  },
+                  "words": null
+                }
+              }
+            }
+          ],
+          "text": "You send 384,174,645,556,828,766,716,952 raw units of unverified token 0x34Aa…E3e7 from Your account (0x789a…6713) to Uniswap's pools"
+        },
+        "type": "transfer",
+        "value": {
+          "amount": {
+            "asset": {
+              "decimals": null,
+              "description": null,
+              "id": "0x34AaEAFc85757C31d2BCa7db9e04a1AaA16EE3e7",
+              "symbol": null,
+              "trust": "fact"
+            },
+            "bound": "exact",
+            "note": null,
+            "note_words": null,
+            "units": "384174645556828766716952",
+            "words": {
+              "id": "amount-unverified",
+              "parts": [
+                {
+                  "text": "384,174,645,556,828,766,716,952 raw units of unverified token "
+                },
+                {
+                  "short": {
+                    "address": "0x34AaEAFc85757C31d2BCa7db9e04a1AaA16EE3e7",
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": null,
+                    "words": null
+                  },
+                  "text": "0x34Aa…E3e7"
+                }
+              ],
+              "text": "384,174,645,556,828,766,716,952 raw units of unverified token 0x34Aa…E3e7"
+            }
+          },
+          "from": {
+            "address": "0x789a8873928168A2Fba937792f181a557b716713",
+            "is_self": true,
+            "label": {
+              "id": "evm-your-account",
+              "parts": [
+                {
+                  "text": "Your account"
+                }
+              ],
+              "text": "Your account"
+            },
+            "label_trust": "verified",
+            "stand_in": null,
+            "words": {
+              "id": "address-labelled",
+              "parts": [
+                {
+                  "text": "Your account",
+                  "value": {
+                    "type": "words",
+                    "value": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    }
+                  }
+                },
+                {
+                  "text": " ("
+                },
+                {
+                  "short": {
+                    "address": "0x789a8873928168A2Fba937792f181a557b716713",
+                    "is_self": true,
+                    "label": null,
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": null
+                  },
+                  "text": "0x789a…6713"
+                },
+                {
+                  "text": ")"
+                }
+              ],
+              "text": "Your account (0x789a…6713)"
+            }
+          },
+          "to": {
+            "address": null,
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": {
+              "id": "evm-router-pools",
+              "parts": [
+                {
+                  "text": "Uniswap's pools"
+                }
+              ],
+              "text": "Uniswap's pools"
+            },
+            "words": null
+          }
+        }
+      },
+      {
+        "message": {
+          "id": "effect-transfer",
+          "parts": [
+            {
+              "text": "Transfer "
+            },
+            {
+              "text": "≥ 0 ETH",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 18,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "ETH",
+                    "trust": "fact"
+                  },
+                  "bound": "at_least",
+                  "note": null,
+                  "note_words": null,
+                  "units": "0",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "≥ 0 "
+                      },
+                      {
+                        "text": "ETH",
+                        "value": {
+                          "type": "text",
+                          "value": "ETH"
+                        }
+                      }
+                    ],
+                    "text": "≥ 0 ETH"
+                  }
+                }
+              }
+            },
+            {
+              "text": " from "
+            },
+            {
+              "text": "Uniswap's pools",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": null,
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": {
+                    "id": "evm-router-pools",
+                    "parts": [
+                      {
+                        "text": "Uniswap's pools"
+                      }
+                    ],
+                    "text": "Uniswap's pools"
+                  },
+                  "words": null
+                }
+              }
+            },
+            {
+              "text": " to "
+            },
+            {
+              "text": "0x3cCf7FAD5024745f71d857031D5d5833Db15615C",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x3cCf7FAD5024745f71d857031D5d5833Db15615C",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            }
+          ],
+          "text": "Transfer ≥ 0 ETH from Uniswap's pools to 0x3cCf7FAD5024745f71d857031D5d5833Db15615C"
+        },
+        "type": "transfer",
+        "value": {
+          "amount": {
+            "asset": {
+              "decimals": 18,
+              "description": null,
+              "id": "native",
+              "symbol": "ETH",
+              "trust": "fact"
+            },
+            "bound": "at_least",
+            "note": null,
+            "note_words": null,
+            "units": "0",
+            "words": {
+              "id": "amount",
+              "parts": [
+                {
+                  "text": "≥ 0 "
+                },
+                {
+                  "text": "ETH",
+                  "value": {
+                    "type": "text",
+                    "value": "ETH"
+                  }
+                }
+              ],
+              "text": "≥ 0 ETH"
+            }
+          },
+          "from": {
+            "address": null,
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": {
+              "id": "evm-router-pools",
+              "parts": [
+                {
+                  "text": "Uniswap's pools"
+                }
+              ],
+              "text": "Uniswap's pools"
+            },
+            "words": null
+          },
+          "to": {
+            "address": "0x3cCf7FAD5024745f71d857031D5d5833Db15615C",
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": null,
+            "words": null
+          }
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "NO_MINIMUM",
+        "instruction": null,
+        "message": {
+          "id": "evm-router-no-minimum",
+          "parts": [
+            {
+              "text": "Nothing sets a least amount of "
+            },
+            {
+              "text": "ETH",
+              "value": {
+                "type": "text",
+                "value": "ETH"
+              }
+            },
+            {
+              "text": " that you must receive. The trade goes through at any price, however bad, and others can profit from making it bad"
+            }
+          ],
+          "text": "Nothing sets a least amount of ETH that you must receive. The trade goes through at any price, however bad, and others can profit from making it bad"
+        },
+        "severity": "high"
+      },
+      {
+        "code": "RECIPIENT_OTHER",
+        "instruction": null,
+        "message": {
+          "id": "evm-router-recipient-other",
+          "parts": [
+            {
+              "text": "≥ 0 ETH",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 18,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "ETH",
+                    "trust": "fact"
+                  },
+                  "bound": "at_least",
+                  "note": null,
+                  "note_words": null,
+                  "units": "0",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "≥ 0 "
+                      },
+                      {
+                        "text": "ETH",
+                        "value": {
+                          "type": "text",
+                          "value": "ETH"
+                        }
+                      }
+                    ],
+                    "text": "≥ 0 ETH"
+                  }
+                }
+              }
+            },
+            {
+              "text": " is paid to "
+            },
+            {
+              "short": {
+                "address": "0x3cCf7FAD5024745f71d857031D5d5833Db15615C",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              },
+              "text": "0x3cCf…615C"
+            },
+            {
+              "text": ", which is not your account"
+            }
+          ],
+          "text": "≥ 0 ETH is paid to 0x3cCf…615C, which is not your account"
+        },
+        "severity": "high"
+      },
+      {
+        "code": "TOKEN_UNVERIFIED",
+        "instruction": null,
+        "message": {
+          "id": "evm-permit2-tokens-unverified",
+          "parts": [
+            {
+              "text": "Not every token here is known. An amount of one that is not is in raw units of its contract"
+            }
+          ],
+          "text": "Not every token here is known. An amount of one that is not is in raw units of its contract"
+        },
+        "severity": "warning"
+      }
+    ],
+    "locale": {
+      "asked": [],
+      "direction": "ltr",
+      "fallbacks": 0,
+      "review": null,
+      "used": "en"
+    },
+    "raw": null,
+    "schema": "signlens-explanation/2",
+    "sections": [
+      {
+        "collapsed": false,
+        "fields": [
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-router",
+              "parts": [
+                {
+                  "text": "Router"
+                }
+              ],
+              "text": "Router"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-give",
+              "parts": [
+                {
+                  "text": "You give"
+                }
+              ],
+              "text": "You give"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": null,
+                  "description": null,
+                  "id": "0x34AaEAFc85757C31d2BCa7db9e04a1AaA16EE3e7",
+                  "symbol": null,
+                  "trust": "fact"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "384174645556828766716952",
+                "words": {
+                  "id": "amount-unverified",
+                  "parts": [
+                    {
+                      "text": "384,174,645,556,828,766,716,952 raw units of unverified token "
+                    },
+                    {
+                      "short": {
+                        "address": "0x34AaEAFc85757C31d2BCa7db9e04a1AaA16EE3e7",
+                        "is_self": false,
+                        "label": null,
+                        "label_trust": "fact",
+                        "stand_in": null,
+                        "words": null
+                      },
+                      "text": "0x34Aa…E3e7"
+                    }
+                  ],
+                  "text": "384,174,645,556,828,766,716,952 raw units of unverified token 0x34Aa…E3e7"
+                }
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-others-receive-numbered",
+              "parts": [
+                {
+                  "text": "Paid to others "
+                },
+                {
+                  "text": "1",
+                  "value": {
+                    "type": "integer",
+                    "value": "1"
+                  }
+                }
+              ],
+              "text": "Paid to others 1"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "words",
+              "value": {
+                "id": "evm-seaport-to-other",
+                "parts": [
+                  {
+                    "text": "≥ 0 ETH",
+                    "value": {
+                      "type": "amount",
+                      "value": {
+                        "asset": {
+                          "decimals": 18,
+                          "description": null,
+                          "id": "native",
+                          "symbol": "ETH",
+                          "trust": "fact"
+                        },
+                        "bound": "at_least",
+                        "note": null,
+                        "note_words": null,
+                        "units": "0",
+                        "words": {
+                          "id": "amount",
+                          "parts": [
+                            {
+                              "text": "≥ 0 "
+                            },
+                            {
+                              "text": "ETH",
+                              "value": {
+                                "type": "text",
+                                "value": "ETH"
+                              }
+                            }
+                          ],
+                          "text": "≥ 0 ETH"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "text": " to "
+                  },
+                  {
+                    "text": "0x3cCf7FAD5024745f71d857031D5d5833Db15615C",
+                    "value": {
+                      "type": "address",
+                      "value": {
+                        "address": "0x3cCf7FAD5024745f71d857031D5d5833Db15615C",
+                        "is_self": false,
+                        "label": null,
+                        "label_trust": "fact",
+                        "stand_in": null,
+                        "words": null
+                      }
+                    }
+                  }
+                ],
+                "text": "≥ 0 ETH to 0x3cCf7FAD5024745f71d857031D5d5833Db15615C"
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-deadline",
+              "parts": [
+                {
+                  "text": "Usable until"
+                }
+              ],
+              "text": "Usable until"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "timestamp",
+              "value": 1794281843
+            }
+          }
+        ],
+        "kind": {
+          "type": "instruction",
+          "value": {
+            "index": 0
+          }
+        },
+        "subtitle": null,
+        "title": {
+          "id": "evm-router-title",
+          "parts": [
+            {
+              "text": "Trade through Uniswap"
+            }
+          ],
+          "text": "Trade through Uniswap"
+        }
+      }
+    ],
+    "summary": {
+      "id": "evm-router-swap-to-summary",
+      "parts": [
+        {
+          "text": "Swap "
+        },
+        {
+          "text": "384,174,645,556,828,766,716,952 raw units of unverified token 0x34Aa…E3e7",
+          "value": {
+            "type": "amount",
+            "value": {
+              "asset": {
+                "decimals": null,
+                "description": null,
+                "id": "0x34AaEAFc85757C31d2BCa7db9e04a1AaA16EE3e7",
+                "symbol": null,
+                "trust": "fact"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "384174645556828766716952",
+              "words": {
+                "id": "amount-unverified",
+                "parts": [
+                  {
+                    "text": "384,174,645,556,828,766,716,952 raw units of unverified token "
+                  },
+                  {
+                    "short": {
+                      "address": "0x34AaEAFc85757C31d2BCa7db9e04a1AaA16EE3e7",
+                      "is_self": false,
+                      "label": null,
+                      "label_trust": "fact",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0x34Aa…E3e7"
+                  }
+                ],
+                "text": "384,174,645,556,828,766,716,952 raw units of unverified token 0x34Aa…E3e7"
+              }
+            }
+          }
+        },
+        {
+          "text": " for "
+        },
+        {
+          "text": "≥ 0 ETH",
+          "value": {
+            "type": "amount",
+            "value": {
+              "asset": {
+                "decimals": 18,
+                "description": null,
+                "id": "native",
+                "symbol": "ETH",
+                "trust": "fact"
+              },
+              "bound": "at_least",
+              "note": null,
+              "note_words": null,
+              "units": "0",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "≥ 0 "
+                  },
+                  {
+                    "text": "ETH",
+                    "value": {
+                      "type": "text",
+                      "value": "ETH"
+                    }
+                  }
+                ],
+                "text": "≥ 0 ETH"
+              }
+            }
+          }
+        },
+        {
+          "text": " paid to "
+        },
+        {
+          "short": {
+            "address": "0x3cCf7FAD5024745f71d857031D5d5833Db15615C",
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": null,
+            "words": null
+          },
+          "text": "0x3cCf…615C"
+        },
+        {
+          "text": ", through Uniswap"
+        }
+      ],
+      "text": "Swap 384,174,645,556,828,766,716,952 raw units of unverified token 0x34Aa…E3e7 for ≥ 0 ETH paid to 0x3cCf…615C, through Uniswap"
+    },
+    "verdict": "warn"
+  }
+}

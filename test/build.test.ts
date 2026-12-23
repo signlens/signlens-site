@@ -3,10 +3,12 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { build } from '../src/build.ts';
 import { findingCodes, readFindingCodes } from '../src/codes.ts';
-import { card, readRecording } from '../src/explanation.ts';
+import { card, readRecording, requestCard } from '../src/explanation.ts';
 import { html, raw } from '../src/html.ts';
 import { markdown } from '../src/markdown.ts';
 import { fileFor, markdownFor } from '../src/page.ts';
+import { CATEGORIES } from '../src/pages/examples.ts';
+import { loadRequest } from '../src/shown.ts';
 import { readTransaction } from '../src/transaction.ts';
 
 const pages = build();
@@ -140,6 +142,36 @@ test("every card says the engine's words, line for line", () => {
         ];
         assert.deepEqual(lines, words, slug);
         if (e.actions.length <= 1) assert.equal(text(out.match(/<p class="summary">(.*?)<\/p>/s)?.[1] ?? ''), e.summary.text, slug);
+    }
+});
+
+test("every Ethereum card says the engine's words, and its request is the transaction it links to or says it is not one", () => {
+    const words = (markup: string) =>
+        markup
+            .replace(/<[^>]*>/g, '')
+            .replace(/&#39;/g, "'")
+            .replace(/&quot;/g, '"')
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/&amp;/g, '&');
+    const slugs = CATEGORIES.find((c) => c.ethereum)?.examples.map((e) => e.slug) ?? [];
+    assert.ok(slugs.length > 2);
+    for (const slug of slugs) {
+        const { request, recording } = loadRequest(slug);
+        const e = recording.explanation;
+        const out = requestCard(request, recording).value;
+        const lines = [...out.matchAll(/<li[^>]*>(.*?)<\/li>/gs)].map((m) =>
+            words(m[1] ?? '').replace(/^(Info|Warning|High|Critical) /, ''),
+        );
+        const expected = [
+            ...(e.actions.length > 1 ? e.actions.map((a) => a.summary.text) : []),
+            ...e.findings.map((f) => f.message.text),
+            ...e.effects.map((effect) => effect.message.text),
+        ];
+        assert.deepEqual(lines, expected, slug);
+        const known = request.transaction ?? request.part_of;
+        assert.ok(known ? out.includes(`https://etherscan.io/tx/${known}`) : out.includes('A constructed request'), slug);
+        assert.ok(!out.includes('undefined') && !out.includes('[object'), slug);
     }
 });
 

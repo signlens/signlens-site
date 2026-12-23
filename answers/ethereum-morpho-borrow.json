@@ -1,0 +1,898 @@
+{
+  "recorded": "2026-12-23",
+  "engine": "the SignLens engine",
+  "answer": {
+    "actions": [],
+    "chain": "eip155:1",
+    "effects": [
+      {
+        "message": {
+          "id": "evm-morpho-borrow-effect",
+          "parts": [
+            {
+              "text": "Your debt in the Morpho market "
+            },
+            {
+              "text": "0xa921…df99",
+              "value": {
+                "type": "text",
+                "value": "0xa921…df99"
+              }
+            },
+            {
+              "text": " grows by "
+            },
+            {
+              "text": "6,464 USDT",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                    "symbol": "USDT",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "6464000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "6,464 "
+                      },
+                      {
+                        "text": "USDT",
+                        "value": {
+                          "type": "text",
+                          "value": "USDT"
+                        }
+                      }
+                    ],
+                    "text": "6,464 USDT"
+                  }
+                }
+              }
+            }
+          ],
+          "text": "Your debt in the Morpho market 0xa921…df99 grows by 6,464 USDT"
+        },
+        "type": "other",
+        "value": {
+          "description": {
+            "id": "evm-morpho-borrow-effect",
+            "parts": [
+              {
+                "text": "Your debt in the Morpho market "
+              },
+              {
+                "text": "0xa921…df99",
+                "value": {
+                  "type": "text",
+                  "value": "0xa921…df99"
+                }
+              },
+              {
+                "text": " grows by "
+              },
+              {
+                "text": "6,464 USDT",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 6,
+                      "description": null,
+                      "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                      "symbol": "USDT",
+                      "trust": "verified"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "6464000000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "6,464 "
+                        },
+                        {
+                          "text": "USDT",
+                          "value": {
+                            "type": "text",
+                            "value": "USDT"
+                          }
+                        }
+                      ],
+                      "text": "6,464 USDT"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "Your debt in the Morpho market 0xa921…df99 grows by 6,464 USDT"
+          }
+        }
+      },
+      {
+        "message": {
+          "id": "effect-receive",
+          "parts": [
+            {
+              "text": "You receive "
+            },
+            {
+              "text": "6,400.000001 USDT",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                    "symbol": "USDT",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "6400000001",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "6,400.000001 "
+                      },
+                      {
+                        "text": "USDT",
+                        "value": {
+                          "type": "text",
+                          "value": "USDT"
+                        }
+                      }
+                    ],
+                    "text": "6,400.000001 USDT"
+                  }
+                }
+              }
+            },
+            {
+              "text": " into "
+            },
+            {
+              "text": "Your account (0x2b3c…FF88)",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x2b3c4A7A6312db4dDE27e2023Ab6cCA48039FF88",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0x2b3c4A7A6312db4dDE27e2023Ab6cCA48039FF88",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0x2b3c…FF88"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0x2b3c…FF88)"
+                  }
+                }
+              }
+            },
+            {
+              "text": " from "
+            },
+            {
+              "text": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            }
+          ],
+          "text": "You receive 6,400.000001 USDT into Your account (0x2b3c…FF88) from 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb"
+        },
+        "type": "transfer",
+        "value": {
+          "amount": {
+            "asset": {
+              "decimals": 6,
+              "description": null,
+              "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+              "symbol": "USDT",
+              "trust": "verified"
+            },
+            "bound": "exact",
+            "note": null,
+            "note_words": null,
+            "units": "6400000001",
+            "words": {
+              "id": "amount",
+              "parts": [
+                {
+                  "text": "6,400.000001 "
+                },
+                {
+                  "text": "USDT",
+                  "value": {
+                    "type": "text",
+                    "value": "USDT"
+                  }
+                }
+              ],
+              "text": "6,400.000001 USDT"
+            }
+          },
+          "from": {
+            "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": null,
+            "words": null
+          },
+          "to": {
+            "address": "0x2b3c4A7A6312db4dDE27e2023Ab6cCA48039FF88",
+            "is_self": true,
+            "label": {
+              "id": "evm-your-account",
+              "parts": [
+                {
+                  "text": "Your account"
+                }
+              ],
+              "text": "Your account"
+            },
+            "label_trust": "verified",
+            "stand_in": null,
+            "words": {
+              "id": "address-labelled",
+              "parts": [
+                {
+                  "text": "Your account",
+                  "value": {
+                    "type": "words",
+                    "value": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    }
+                  }
+                },
+                {
+                  "text": " ("
+                },
+                {
+                  "short": {
+                    "address": "0x2b3c4A7A6312db4dDE27e2023Ab6cCA48039FF88",
+                    "is_self": true,
+                    "label": null,
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": null
+                  },
+                  "text": "0x2b3c…FF88"
+                },
+                {
+                  "text": ")"
+                }
+              ],
+              "text": "Your account (0x2b3c…FF88)"
+            }
+          }
+        }
+      },
+      {
+        "message": {
+          "id": "effect-transfer",
+          "parts": [
+            {
+              "text": "Transfer "
+            },
+            {
+              "text": "63.999999 USDT",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                    "symbol": "USDT",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "63999999",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "63.999999 "
+                      },
+                      {
+                        "text": "USDT",
+                        "value": {
+                          "type": "text",
+                          "value": "USDT"
+                        }
+                      }
+                    ],
+                    "text": "63.999999 USDT"
+                  }
+                }
+              }
+            },
+            {
+              "text": " from "
+            },
+            {
+              "text": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "text": " to "
+            },
+            {
+              "text": "0xEb8CECC3af94A8308b5B90e78b31A976E162F97f",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xEb8CECC3af94A8308b5B90e78b31A976E162F97f",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            }
+          ],
+          "text": "Transfer 63.999999 USDT from 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb to 0xEb8CECC3af94A8308b5B90e78b31A976E162F97f"
+        },
+        "type": "transfer",
+        "value": {
+          "amount": {
+            "asset": {
+              "decimals": 6,
+              "description": null,
+              "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+              "symbol": "USDT",
+              "trust": "verified"
+            },
+            "bound": "exact",
+            "note": null,
+            "note_words": null,
+            "units": "63999999",
+            "words": {
+              "id": "amount",
+              "parts": [
+                {
+                  "text": "63.999999 "
+                },
+                {
+                  "text": "USDT",
+                  "value": {
+                    "type": "text",
+                    "value": "USDT"
+                  }
+                }
+              ],
+              "text": "63.999999 USDT"
+            }
+          },
+          "from": {
+            "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": null,
+            "words": null
+          },
+          "to": {
+            "address": "0xEb8CECC3af94A8308b5B90e78b31A976E162F97f",
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": null,
+            "words": null
+          }
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "FEE_PORTION",
+        "instruction": null,
+        "message": {
+          "id": "evm-morpho-fee-out",
+          "parts": [
+            {
+              "text": "0.99009900990099% of what comes out is paid to "
+            },
+            {
+              "short": {
+                "address": "0xEb8CECC3af94A8308b5B90e78b31A976E162F97f",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              },
+              "text": "0xEb8C…F97f"
+            },
+            {
+              "text": ": a fee of the app that built this transaction"
+            }
+          ],
+          "text": "0.99009900990099% of what comes out is paid to 0xEb8C…F97f: a fee of the app that built this transaction"
+        },
+        "severity": "info"
+      }
+    ],
+    "locale": {
+      "asked": [],
+      "direction": "ltr",
+      "fallbacks": 0,
+      "review": null,
+      "used": "en"
+    },
+    "raw": null,
+    "schema": "signlens-explanation/2",
+    "sections": [
+      {
+        "collapsed": false,
+        "fields": [
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-borrowed",
+              "parts": [
+                {
+                  "text": "Borrowed"
+                }
+              ],
+              "text": "Borrowed"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 6,
+                  "description": null,
+                  "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                  "symbol": "USDT",
+                  "trust": "verified"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "6464000000",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "6,464 "
+                    },
+                    {
+                      "text": "USDT",
+                      "value": {
+                        "type": "text",
+                        "value": "USDT"
+                      }
+                    }
+                  ],
+                  "text": "6,464 USDT"
+                }
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-receive",
+              "parts": [
+                {
+                  "text": "You receive"
+                }
+              ],
+              "text": "You receive"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 6,
+                  "description": null,
+                  "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                  "symbol": "USDT",
+                  "trust": "verified"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "6400000001",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "6,400.000001 "
+                    },
+                    {
+                      "text": "USDT",
+                      "value": {
+                        "type": "text",
+                        "value": "USDT"
+                      }
+                    }
+                  ],
+                  "text": "6,400.000001 USDT"
+                }
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-market-id",
+              "parts": [
+                {
+                  "text": "Market ID"
+                }
+              ],
+              "text": "Market ID"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "bytes",
+              "value": "a921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99"
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-loan-token",
+              "parts": [
+                {
+                  "text": "Loan token"
+                }
+              ],
+              "text": "Loan token"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-collateral-token",
+              "parts": [
+                {
+                  "text": "Collateral token"
+                }
+              ],
+              "text": "Collateral token"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-oracle",
+              "parts": [
+                {
+                  "text": "Oracle"
+                }
+              ],
+              "text": "Oracle"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0x008bF4B1cDA0cc9f0e882E0697f036667652E1ef",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-interest-model",
+              "parts": [
+                {
+                  "text": "Interest rate model"
+                }
+              ],
+              "text": "Interest rate model"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0x870aC11D48B15DB9a138Cf899d20F13F79Ba00BC",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-lltv",
+              "parts": [
+                {
+                  "text": "Liquidation loan-to-value"
+                }
+              ],
+              "text": "Liquidation loan-to-value"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "words",
+              "value": {
+                "id": "evm-descriptor-percent",
+                "parts": [
+                  {
+                    "text": "86%"
+                  }
+                ],
+                "text": "86%"
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-max-ltv",
+              "parts": [
+                {
+                  "text": "Fails above loan-to-value"
+                }
+              ],
+              "text": "Fails above loan-to-value"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "words",
+              "value": {
+                "id": "evm-descriptor-percent",
+                "parts": [
+                  {
+                    "text": "85.9999999999999999%"
+                  }
+                ],
+                "text": "85.9999999999999999%"
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-app-fee",
+              "parts": [
+                {
+                  "text": "App's fee"
+                }
+              ],
+              "text": "App's fee"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "words",
+              "value": {
+                "id": "evm-descriptor-percent",
+                "parts": [
+                  {
+                    "text": "0.99009900990099%"
+                  }
+                ],
+                "text": "0.99009900990099%"
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-fee-to",
+              "parts": [
+                {
+                  "text": "App's fee paid to"
+                }
+              ],
+              "text": "App's fee paid to"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0xEb8CECC3af94A8308b5B90e78b31A976E162F97f",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-deadline",
+              "parts": [
+                {
+                  "text": "Usable until"
+                }
+              ],
+              "text": "Usable until"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "timestamp",
+              "value": 1795605256
+            }
+          }
+        ],
+        "kind": {
+          "type": "instruction",
+          "value": {
+            "index": 0
+          }
+        },
+        "subtitle": null,
+        "title": {
+          "id": "evm-morpho-call-title",
+          "parts": [
+            {
+              "text": "Morpho transaction"
+            }
+          ],
+          "text": "Morpho transaction"
+        }
+      }
+    ],
+    "summary": {
+      "id": "evm-morpho-borrow-summary",
+      "parts": [
+        {
+          "text": "Borrow "
+        },
+        {
+          "text": "6,464 USDT",
+          "value": {
+            "type": "amount",
+            "value": {
+              "asset": {
+                "decimals": 6,
+                "description": null,
+                "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                "symbol": "USDT",
+                "trust": "verified"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "6464000000",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "6,464 "
+                  },
+                  {
+                    "text": "USDT",
+                    "value": {
+                      "type": "text",
+                      "value": "USDT"
+                    }
+                  }
+                ],
+                "text": "6,464 USDT"
+              }
+            }
+          }
+        },
+        {
+          "text": " on Morpho"
+        }
+      ],
+      "text": "Borrow 6,464 USDT on Morpho"
+    },
+    "verdict": "ok"
+  }
+}

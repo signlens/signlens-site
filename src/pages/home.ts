@@ -5,14 +5,14 @@ import { requestDiagram } from '../diagrams.ts';
 import { findingLine, summaryHtml, VERIFIED_BADGE, verdictCard } from '../explanation.ts';
 import { html } from '../html.ts';
 import { installButtons, type Page } from '../page.ts';
-import { load } from '../shown.ts';
+import { load, loadRequest } from '../shown.ts';
 import { CHROME, CONTACT_EMAIL, FIREFOX, NAME, ORIGIN, RELEASES, REPOSITORY, VERSION } from '../site.ts';
 import { comparisonTable } from './coverage.ts';
 import { INCIDENTS } from './incidents.ts';
 import { WARNINGS } from './warnings.ts';
 
 /** What a balance preview shows leaving the wallet, beside what SignLens says, for the table. */
-const TABLE: { on: string; slug: string; leaves: string; example: string }[] = [
+const TABLE: { on: string; slug: string; leaves: string; example: string; ethereum?: true }[] = [
     { on: 'Kamino', slug: 'kamino-lend-deposit', leaves: '4,635.28675 USDC', example: '/examples/lending' },
     {
         on: 'Raydium',
@@ -23,6 +23,8 @@ const TABLE: { on: string; slug: string; leaves: string; example: string }[] = [
     { on: 'Orca', slug: 'orca-whirlpool-add-liquidity', leaves: 'up to 2.0004 SOL and 0.0019912 ETH', example: '/examples/liquidity' },
     { on: 'Jito', slug: 'jito-stake', leaves: '0.01 SOL', example: '/examples/staking' },
     { on: 'Jupiter', slug: 'jupiter-perps-limit-order', leaves: '1.922511449 SOL', example: '/examples/trading' },
+    { on: 'Aave, on Ethereum', slug: 'ethereum-aave-supply', leaves: '0.06037747 WBTC', example: '/examples/ethereum', ethereum: true },
+    { on: 'Uniswap, on Ethereum', slug: 'ethereum-uniswap-swap', leaves: '250 USDT', example: '/examples/ethereum', ethereum: true },
 ];
 
 const WORKS_WITH: [string, string][] = [
@@ -123,9 +125,9 @@ ${requestDiagram()}
 <p>Real mainnet transactions, by what leaves the wallet and by SignLens's summary of them:</p>
 <div class="table stack"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">On</th><th scope="col" role="columnheader">Leaves your wallet</th><th scope="col" role="columnheader">SignLens says</th></tr></thead>
-<tbody role="rowgroup">${TABLE.map((row) => html`<tr role="row"><td role="cell" data-label="On"><a href="${row.example}">${row.on}</a></td><td role="cell" data-label="Leaves your wallet">${row.leaves}</td><td role="cell" data-label="SignLens says">${summaryHtml(load(row.slug).recording)}</td></tr>`)}</tbody>
+<tbody role="rowgroup">${TABLE.map((row) => html`<tr role="row"><td role="cell" data-label="On"><a href="${row.example}">${row.on}</a></td><td role="cell" data-label="Leaves your wallet">${row.leaves}</td><td role="cell" data-label="SignLens says">${summaryHtml((row.ethereum ? loadRequest(row.slug) : load(row.slug)).recording)}</td></tr>`)}</tbody>
 </table></div>
-<p>The badge ${VERIFIED_BADGE} marks a token or an account SignLens knows by its address, not by the name it gives itself; "≤" an amount the program may take less of. <a href="/examples/">More examples</a>, from lending to multisig proposals.</p>
+<p>The badge ${VERIFIED_BADGE} marks a token or an account SignLens knows by its address, not by the name it gives itself; "≤" an amount the program may take less of. <a href="/examples/">More examples</a>, from lending to multisig proposals, on Solana and <a href="/examples/ethereum">on Ethereum</a>.</p>
 </section>
 <section class="band">
 <h2 id="works-with">Works with</h2>

@@ -74,6 +74,14 @@ the Ethereum request on the API's page: `requests/<slug>.json` holds the
 path and the body, a page shows it with `asked('<slug>')`, and `npm run
 record -- <slug>` writes the answer to `answers/<slug>.json`.
 
+An Ethereum request that a page shows as a card (`shownRequest('<slug>')`)
+says where it comes from beside its path and body: `transaction` and
+`block`, the mainnet transaction it became, whose input, sender, target and
+value are the body's; or `part_of`, the transaction a signed message was taken from.
+With neither, the card says the request is a constructed one. The Ethereum
+examples were recorded from production on
+2026-12-23, at engine `9ccf7d5d`.
+
 The policy checks (`agent-check-denied`, `agent-check-allowed`,
 `agent-check-lending`) were recorded on 2026-12-12 from an API built at the engine commit production
 runs, `cb3cf8f9`, and then from production itself, which answered the

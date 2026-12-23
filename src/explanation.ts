@@ -5,8 +5,9 @@
 // addresses they name are laid out as the extension's `src/ui/render.ts`
 // lays them out, with a badge on what SignLens verified.
 import { readFileSync } from 'node:fs';
+import type { Asked } from './asked.ts';
 import { type Html, html } from './html.ts';
-import { explorer } from './site.ts';
+import { etherscan, explorer } from './site.ts';
 import type { TransactionFile } from './transaction.ts';
 
 type Trust = 'fact' | 'verified' | 'claimed';
@@ -33,6 +34,8 @@ type Value =
     | { type: 'address'; value: Address }
     | { type: 'words'; value: Message }
     | { type: 'text' | 'integer'; value: string };
+/** What a section's field can hold beside what a sentence names. */
+type FieldValue = Value | { type: 'timestamp'; value: number } | { type: 'bytes'; value: string };
 interface Amount {
     units: string;
     asset: { id: string | null; symbol: string | null; decimals: number | null; trust: Trust };
@@ -61,7 +64,10 @@ export interface Explanation {
     findings: { severity: Severity; code: string; message: Message; instruction: number | null }[];
     effects: { type: string; message: Message }[];
     raw: { format: string; digest: string | null } | null;
-    text: string;
+    /** The engine's full text, which it prints for a Solana transaction. */
+    text?: string;
+    /** What the window lists field by field: an Ethereum request's card shows these where the other has the text. */
+    sections?: { title: Message; subtitle: Message | null; fields: { label: Message; value: FieldValue }[] }[];
 }
 
 /** A recording: what the API answered for a transaction, and when. */
@@ -105,6 +111,8 @@ function group(digits: string): string {
 }
 
 export function short(address: string): string {
+    // As the engine writes them: four characters each side, after the 0x of an Ethereum address.
+    if (address.startsWith('0x') && address.length > 14) return `${address.slice(0, 6)}…${address.slice(-4)}`;
     return address.length > 12 ? `${address.slice(0, 4)}…${address.slice(-4)}` : address;
 }
 
@@ -210,6 +218,61 @@ function caption(tx: TransactionFile, recording: Recording): Html {
     return html`${origin}. Explained for <code>${short(tx.signer)}</code> as the signer, by ${recording.engine}, on ${recording.recorded}${read}.`;
 }
 
+/** A value's words alone, for the list of fields. */
+function valueText(value: FieldValue): string {
+    switch (value.type) {
+        case 'amount':
+            return value.value.words.text + (value.value.note_words?.text ?? '');
+        case 'address':
+            return value.value.words?.text ?? value.value.address ?? value.value.stand_in?.text ?? '';
+        case 'words':
+            return value.value.text;
+        case 'timestamp':
+            return `${new Date(value.value * 1000).toISOString().slice(0, 19).replace('T', ' ')} UTC`;
+        case 'bytes':
+            return `0x${value.value}`;
+        case 'text':
+        case 'integer':
+            return value.value;
+        default:
+            throw new Error(`a field holds a value of a kind this card cannot draw: ${JSON.stringify(value)}`);
+    }
+}
+
+/** An explanation's sections as text: each one's title, then its fields, a line each. */
+function sectionsText(e: Explanation): string {
+    return (e.sections ?? [])
+        .map((s) =>
+            [
+                `== ${s.title.text}${s.subtitle ? ` | ${s.subtitle.text}` : ''}`,
+                ...s.fields.map((f) => `  ${f.label.text}: ${valueText(f.value)}`),
+            ].join('\n'),
+        )
+        .join('\n\n');
+}
+
+/** The card for an Ethereum request, as the window shows it. */
+export function requestCard(request: Asked, recording: Recording): Html {
+    const e = recording.explanation;
+    const link = (hash: string): Html => html`<a href="${etherscan(hash)}"><code>${short(hash)}</code></a>`;
+    const origin = request.transaction
+        ? html`Mainnet transaction ${link(request.transaction)}${request.block ? html`, block ${group(String(request.block))}` : ''}`
+        : request.part_of
+          ? html`Taken from the mainnet transaction ${link(request.part_of)}`
+          : html`A constructed request, built to show this case; it was never signed`;
+    return html`<figure class="explanation verdict-${e.verdict}">
+${top(e)}
+${
+    e.effects.length > 0
+        ? html`<p class="label">What this does</p>
+<ul class="effects">${e.effects.map((effect) => html`<li>${messageHtml(effect.message)}</li>`)}</ul>`
+        : ''
+}
+<details class="full"><summary>Every field, as the window lists it</summary><pre tabindex="0" aria-label="Every field">${sectionsText(e)}</pre></details>
+<figcaption>${origin}. Explained for <code>${short(String(request.body.account))}</code>, by ${recording.engine}, on ${recording.recorded}. <a href="/how-it-works#reading">How to read this</a>.</figcaption>
+</figure>`;
+}
+
 /** The card for one transaction, as the window shows it: several actions are counted at the top and listed one a line. */
 export function card(tx: TransactionFile, recording: Recording): Html {
     const e = recording.explanation;
@@ -217,7 +280,7 @@ export function card(tx: TransactionFile, recording: Recording): Html {
 ${top(e)}
 <p class="label">What this does</p>
 <ul class="effects">${e.effects.map((effect) => html`<li>${messageHtml(effect.message)}</li>`)}</ul>
-<details class="full"><summary>Full text, as the engine prints it</summary><pre tabindex="0" aria-label="The full text">${e.text}</pre></details>
+<details class="full"><summary>Full text, as the engine prints it</summary><pre tabindex="0" aria-label="The full text">${e.text ?? ''}</pre></details>
 <figcaption>${caption(tx, recording)} <a href="/how-it-works#reading">How to read this</a>.</figcaption>
 </figure>`;
 }

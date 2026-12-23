@@ -1,7 +1,7 @@
 // /examples/: real mainnet transactions by kind, each as SignLens shows it.
 import { type Html, html } from '../html.ts';
 import type { Page } from '../page.ts';
-import { shown } from '../shown.ts';
+import { shown, shownRequest } from '../shown.ts';
 
 export interface Example {
     slug: string;
@@ -16,6 +16,9 @@ export interface Category {
     description: string;
     h1: string;
     intro: string;
+    /** Requests under requests/ and not Solana transactions. */
+    ethereum?: true;
+    updated?: string;
     examples: Example[];
 }
 
@@ -169,6 +172,59 @@ export const CATEGORIES: Category[] = [
             },
         ],
     },
+    {
+        slug: 'ethereum',
+        name: 'Ethereum',
+        title: 'Ethereum transactions and permits, explained | SignLens',
+        description:
+            'Swaps and liquidity on Uniswap, loans on Aave and Morpho, an NFT on Seaport and a token permit, as SignLens explains them before you sign.',
+        h1: 'Ethereum requests, explained before you sign',
+        intro: 'On Ethereum a dapp asks for two kinds of signature: a transaction, which is a call to a contract, and a message, which can hand over tokens without any transaction of yours. SignLens reads both: what you give, the least you receive, who is paid, and what a signature allows.',
+        ethereum: true,
+        updated: '2026-12-23',
+        examples: [
+            {
+                slug: 'ethereum-uniswap-swap',
+                title: 'Swap USDT for LINK on Uniswap',
+                lead: 'The USDT you give, and the least LINK that must come out (≥), read from the steps inside the call to the router. Both tokens are verified, and the LINK comes to your own account.',
+            },
+            {
+                slug: 'ethereum-swap-paid-elsewhere',
+                title: 'A Uniswap swap that pays another address, at any price',
+                lead: 'The same kind of router call, with two differences: the ETH goes to an address that is not the signer, and no least amount is set. SignLens warns of both.',
+            },
+            {
+                slug: 'ethereum-aave-supply',
+                title: 'Supply WBTC to Aave',
+                lead: 'WBTC leaves the wallet. SignLens says it is a deposit into Aave, and that it is credited to your own account, which alone can withdraw it.',
+            },
+            {
+                slug: 'ethereum-aave-borrow',
+                title: 'Borrow USDT from Aave',
+                lead: 'A borrow brings tokens in, so a balance preview shows a gain. SignLens says it is a loan at a variable rate, and who owes it.',
+            },
+            {
+                slug: 'ethereum-morpho-borrow',
+                title: 'Borrow USDT on Morpho',
+                lead: 'The debt grows by 6,464 USDT and 6,400 arrive: the rest is a fee of the app that built the transaction. SignLens shows the debt, what you receive, and who is paid the fee.',
+            },
+            {
+                slug: 'ethereum-uniswap-position',
+                title: 'Open a Uniswap v4 liquidity position',
+                lead: 'The most of each token the position can take (≤), and that the position is an NFT issued to you: whoever holds it can take the liquidity out.',
+            },
+            {
+                slug: 'ethereum-seaport-buy',
+                title: 'Buy an NFT through Seaport',
+                lead: 'One item for 0.052849 ETH, split between the seller and a fee, with the item coming to your account.',
+            },
+            {
+                slug: 'ethereum-permit',
+                title: 'Sign a permit for every USDC you hold',
+                lead: 'Not a transaction: a message that costs no gas and moves nothing when you sign it. Whoever holds the signature can submit it, and the spender it names can then take the USDC. SignLens says so, and that the amount has no limit.',
+            },
+        ],
+    },
 ];
 
 function categoryPage(category: Category): Page {
@@ -178,15 +234,21 @@ function categoryPage(category: Category): Page {
 ${category.examples.map(
     (example) => html`<h2 id="${example.slug}">${example.title}</h2>
 <p>${example.lead}</p>
-${shown(example.slug)}`,
+${category.ethereum ? shownRequest(example.slug) : shown(example.slug)}`,
 )}
 <p>More: ${CATEGORIES.filter((c) => c !== category).map((c, i) => html`${i > 0 ? ', ' : ''}<a href="/examples/${c.slug}">${c.name.toLowerCase()}</a>`)}. What SignLens <a href="/warnings/">warns about</a>.</p>`;
-    return { path: `/examples/${category.slug}`, title: category.title, description: category.description, updated: '2026-11-01', body };
+    return {
+        path: `/examples/${category.slug}`,
+        title: category.title,
+        description: category.description,
+        updated: category.updated ?? '2026-11-01',
+        body,
+    };
 }
 
 function indexPage(): Page {
-    const body = html`<h1>What SignLens shows, on real Solana transactions</h1>
-<p class="lead">Every example here is a mainnet transaction, explained by the SignLens engine for the wallet that signed it and shown as the SignLens window shows it. Each links to the transaction on the Solana Explorer, so you can check it.</p>
+    const body = html`<h1>What SignLens shows, on real transactions</h1>
+<p class="lead">These are mainnet transactions on Solana and Ethereum, explained by the SignLens engine for the wallet that signed them and shown as the SignLens window shows them. Each links to the transaction on an explorer, so you can check it. A request built to show a case says so.</p>
 <ul class="cards">
 ${CATEGORIES.map(
     (c) =>
@@ -195,10 +257,10 @@ ${CATEGORIES.map(
 </ul>`;
     return {
         path: '/examples/',
-        title: 'Solana transactions, explained: examples | SignLens',
+        title: 'Solana and Ethereum transactions, explained | SignLens',
         description:
-            'Real Solana mainnet transactions on Kamino, Raydium, Orca, Meteora, Jito, Jupiter, Pump.fun and Squads, as SignLens explains them before you sign.',
-        updated: '2026-10-25',
+            'Real transactions on Kamino, Raydium, Orca, Jito, Jupiter, Pump.fun, Squads, Uniswap, Aave, Morpho and Seaport, as SignLens explains them.',
+        updated: '2026-12-23',
         body,
     };
 }

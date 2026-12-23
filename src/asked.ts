@@ -9,6 +9,10 @@ export interface Asked {
     path: string;
     /** The request's body, as it is sent. */
     body: Record<string, unknown>;
+    /** The transaction a request became on chain, and its block; or, for a signature, the transaction it was used in. */
+    transaction?: string;
+    block?: number;
+    part_of?: string;
     /** The day it was recorded, the engine that answered, and the answer as it came. */
     recorded: string;
     engine: string;
@@ -22,7 +26,7 @@ export function asked(slug: string): Asked {
     if (!entry) {
         const request = JSON.parse(readFileSync(new URL(`../requests/${slug}.json`, import.meta.url), 'utf8')) as Pick<
             Asked,
-            'path' | 'body'
+            'path' | 'body' | 'transaction' | 'block' | 'part_of'
         >;
         const recording = JSON.parse(readFileSync(new URL(`../answers/${slug}.json`, import.meta.url), 'utf8')) as Pick<
             Asked,

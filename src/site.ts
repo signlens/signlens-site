@@ -25,3 +25,7 @@ export const CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=yes';
 export function explorer(signature: string): string {
     return `https://explorer.solana.com/tx/${signature}`;
 }
+/** Explorer link for an Ethereum transaction. */
+export function etherscan(hash: string): string {
+    return `https://etherscan.io/tx/${hash}`;
+}

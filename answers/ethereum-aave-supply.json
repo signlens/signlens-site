@@ -1,0 +1,796 @@
+{
+  "recorded": "2026-12-23",
+  "engine": "the SignLens engine",
+  "answer": {
+    "actions": [],
+    "chain": "eip155:1",
+    "effects": [
+      {
+        "message": {
+          "id": "effect-send",
+          "parts": [
+            {
+              "text": "You send "
+            },
+            {
+              "text": "0.06037747 WBTC",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 8,
+                    "description": null,
+                    "id": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+                    "symbol": "WBTC",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "6037747",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.06037747 "
+                      },
+                      {
+                        "text": "WBTC",
+                        "value": {
+                          "type": "text",
+                          "value": "WBTC"
+                        }
+                      }
+                    ],
+                    "text": "0.06037747 WBTC"
+                  }
+                }
+              }
+            },
+            {
+              "text": " from "
+            },
+            {
+              "text": "Your account (0xC2D0…790b)",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xC2D0e49EA89f0b0351e1a7010D06a4094121790b",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0xC2D0e49EA89f0b0351e1a7010D06a4094121790b",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xC2D0…790b"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0xC2D0…790b)"
+                  }
+                }
+              }
+            },
+            {
+              "text": " to "
+            },
+            {
+              "text": "Aave",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": null,
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": {
+                    "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-effect-0-to",
+                    "parts": [
+                      {
+                        "text": "Aave"
+                      }
+                    ],
+                    "text": "Aave"
+                  },
+                  "words": null
+                }
+              }
+            }
+          ],
+          "text": "You send 0.06037747 WBTC from Your account (0xC2D0…790b) to Aave"
+        },
+        "type": "transfer",
+        "value": {
+          "amount": {
+            "asset": {
+              "decimals": 8,
+              "description": null,
+              "id": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+              "symbol": "WBTC",
+              "trust": "verified"
+            },
+            "bound": "exact",
+            "note": null,
+            "note_words": null,
+            "units": "6037747",
+            "words": {
+              "id": "amount",
+              "parts": [
+                {
+                  "text": "0.06037747 "
+                },
+                {
+                  "text": "WBTC",
+                  "value": {
+                    "type": "text",
+                    "value": "WBTC"
+                  }
+                }
+              ],
+              "text": "0.06037747 WBTC"
+            }
+          },
+          "from": {
+            "address": "0xC2D0e49EA89f0b0351e1a7010D06a4094121790b",
+            "is_self": true,
+            "label": {
+              "id": "evm-your-account",
+              "parts": [
+                {
+                  "text": "Your account"
+                }
+              ],
+              "text": "Your account"
+            },
+            "label_trust": "verified",
+            "stand_in": null,
+            "words": {
+              "id": "address-labelled",
+              "parts": [
+                {
+                  "text": "Your account",
+                  "value": {
+                    "type": "words",
+                    "value": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    }
+                  }
+                },
+                {
+                  "text": " ("
+                },
+                {
+                  "short": {
+                    "address": "0xC2D0e49EA89f0b0351e1a7010D06a4094121790b",
+                    "is_self": true,
+                    "label": null,
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": null
+                  },
+                  "text": "0xC2D0…790b"
+                },
+                {
+                  "text": ")"
+                }
+              ],
+              "text": "Your account (0xC2D0…790b)"
+            }
+          },
+          "to": {
+            "address": null,
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": {
+              "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-effect-0-to",
+              "parts": [
+                {
+                  "text": "Aave"
+                }
+              ],
+              "text": "Aave"
+            },
+            "words": null
+          }
+        }
+      },
+      {
+        "message": {
+          "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-effect-1",
+          "parts": [
+            {
+              "text": "Your account (0xC2D0…790b)",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xC2D0e49EA89f0b0351e1a7010D06a4094121790b",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0xC2D0e49EA89f0b0351e1a7010D06a4094121790b",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xC2D0…790b"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0xC2D0…790b)"
+                  }
+                }
+              }
+            },
+            {
+              "text": " is credited with the deposit, and alone can withdraw it"
+            }
+          ],
+          "text": "Your account (0xC2D0…790b) is credited with the deposit, and alone can withdraw it"
+        },
+        "type": "other",
+        "value": {
+          "description": {
+            "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-effect-1",
+            "parts": [
+              {
+                "text": "Your account (0xC2D0…790b)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xC2D0e49EA89f0b0351e1a7010D06a4094121790b",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "Your account"
+                                }
+                              ],
+                              "text": "Your account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0xC2D0e49EA89f0b0351e1a7010D06a4094121790b",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xC2D0…790b"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your account (0xC2D0…790b)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " is credited with the deposit, and alone can withdraw it"
+              }
+            ],
+            "text": "Your account (0xC2D0…790b) is credited with the deposit, and alone can withdraw it"
+          }
+        }
+      }
+    ],
+    "findings": [],
+    "locale": {
+      "asked": [],
+      "direction": "ltr",
+      "fallbacks": 0,
+      "review": null,
+      "used": "en"
+    },
+    "raw": null,
+    "schema": "signlens-explanation/2",
+    "sections": [
+      {
+        "collapsed": false,
+        "fields": [
+          {
+            "help": null,
+            "label": {
+              "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-label-amount",
+              "parts": [
+                {
+                  "text": "Amount to supply"
+                }
+              ],
+              "text": "Amount to supply"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 8,
+                  "description": null,
+                  "id": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+                  "symbol": "WBTC",
+                  "trust": "verified"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "6037747",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "0.06037747 "
+                    },
+                    {
+                      "text": "WBTC",
+                      "value": {
+                        "type": "text",
+                        "value": "WBTC"
+                      }
+                    }
+                  ],
+                  "text": "0.06037747 WBTC"
+                }
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-label-on_behalf_of",
+              "parts": [
+                {
+                  "text": "Collateral recipient"
+                }
+              ],
+              "text": "Collateral recipient"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0xC2D0e49EA89f0b0351e1a7010D06a4094121790b",
+                "is_self": true,
+                "label": {
+                  "id": "evm-your-account",
+                  "parts": [
+                    {
+                      "text": "Your account"
+                    }
+                  ],
+                  "text": "Your account"
+                },
+                "label_trust": "verified",
+                "stand_in": null,
+                "words": {
+                  "id": "address-labelled",
+                  "parts": [
+                    {
+                      "text": "Your account",
+                      "value": {
+                        "type": "words",
+                        "value": {
+                          "id": "evm-your-account",
+                          "parts": [
+                            {
+                              "text": "Your account"
+                            }
+                          ],
+                          "text": "Your account"
+                        }
+                      }
+                    },
+                    {
+                      "text": " ("
+                    },
+                    {
+                      "short": {
+                        "address": "0xC2D0e49EA89f0b0351e1a7010D06a4094121790b",
+                        "is_self": true,
+                        "label": null,
+                        "label_trust": "verified",
+                        "stand_in": null,
+                        "words": null
+                      },
+                      "text": "0xC2D0…790b"
+                    },
+                    {
+                      "text": ")"
+                    }
+                  ],
+                  "text": "Your account (0xC2D0…790b)"
+                }
+              }
+            }
+          }
+        ],
+        "kind": {
+          "type": "instruction",
+          "value": {
+            "index": 0
+          }
+        },
+        "subtitle": null,
+        "title": {
+          "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-title",
+          "parts": [
+            {
+              "text": "Supply"
+            }
+          ],
+          "text": "Supply"
+        }
+      },
+      {
+        "collapsed": true,
+        "fields": [
+          {
+            "help": null,
+            "label": {
+              "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-label-amount",
+              "parts": [
+                {
+                  "text": "Amount to supply"
+                }
+              ],
+              "text": "Amount to supply"
+            },
+            "trust": "claimed",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 8,
+                  "description": null,
+                  "id": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+                  "symbol": "WBTC",
+                  "trust": "verified"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "6037747",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "0.06037747 "
+                    },
+                    {
+                      "text": "WBTC",
+                      "value": {
+                        "type": "text",
+                        "value": "WBTC"
+                      }
+                    }
+                  ],
+                  "text": "0.06037747 WBTC"
+                }
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-label-on_behalf_of",
+              "parts": [
+                {
+                  "text": "Collateral recipient"
+                }
+              ],
+              "text": "Collateral recipient"
+            },
+            "trust": "claimed",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0xC2D0e49EA89f0b0351e1a7010D06a4094121790b",
+                "is_self": true,
+                "label": {
+                  "id": "evm-your-account",
+                  "parts": [
+                    {
+                      "text": "Your account"
+                    }
+                  ],
+                  "text": "Your account"
+                },
+                "label_trust": "verified",
+                "stand_in": null,
+                "words": {
+                  "id": "address-labelled",
+                  "parts": [
+                    {
+                      "text": "Your account",
+                      "value": {
+                        "type": "words",
+                        "value": {
+                          "id": "evm-your-account",
+                          "parts": [
+                            {
+                              "text": "Your account"
+                            }
+                          ],
+                          "text": "Your account"
+                        }
+                      }
+                    },
+                    {
+                      "text": " ("
+                    },
+                    {
+                      "short": {
+                        "address": "0xC2D0e49EA89f0b0351e1a7010D06a4094121790b",
+                        "is_self": true,
+                        "label": null,
+                        "label_trust": "verified",
+                        "stand_in": null,
+                        "words": null
+                      },
+                      "text": "0xC2D0…790b"
+                    },
+                    {
+                      "text": ")"
+                    }
+                  ],
+                  "text": "Your account (0xC2D0…790b)"
+                }
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-label-referral_code",
+              "parts": [
+                {
+                  "text": "Referral Code"
+                }
+              ],
+              "text": "Referral Code"
+            },
+            "trust": "claimed",
+            "value": {
+              "type": "integer",
+              "value": "0"
+            }
+          }
+        ],
+        "kind": {
+          "type": "claims"
+        },
+        "subtitle": {
+          "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-title",
+          "parts": [
+            {
+              "text": "Supply"
+            }
+          ],
+          "text": "Supply"
+        },
+        "title": {
+          "id": "evm-described-title",
+          "parts": [
+            {
+              "text": "The app's own description"
+            }
+          ],
+          "text": "The app's own description"
+        }
+      }
+    ],
+    "summary": {
+      "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-summary",
+      "parts": [
+        {
+          "text": "Supply "
+        },
+        {
+          "text": "0.06037747 WBTC",
+          "value": {
+            "type": "amount",
+            "value": {
+              "asset": {
+                "decimals": 8,
+                "description": null,
+                "id": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+                "symbol": "WBTC",
+                "trust": "verified"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "6037747",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "0.06037747 "
+                  },
+                  {
+                    "text": "WBTC",
+                    "value": {
+                      "type": "text",
+                      "value": "WBTC"
+                    }
+                  }
+                ],
+                "text": "0.06037747 WBTC"
+              }
+            }
+          }
+        },
+        {
+          "text": " to Aave for "
+        },
+        {
+          "text": "Your account (0xC2D0…790b)",
+          "value": {
+            "type": "address",
+            "value": {
+              "address": "0xC2D0e49EA89f0b0351e1a7010D06a4094121790b",
+              "is_self": true,
+              "label": {
+                "id": "evm-your-account",
+                "parts": [
+                  {
+                    "text": "Your account"
+                  }
+                ],
+                "text": "Your account"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "evm-your-account",
+                        "parts": [
+                          {
+                            "text": "Your account"
+                          }
+                        ],
+                        "text": "Your account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "0xC2D0e49EA89f0b0351e1a7010D06a4094121790b",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0xC2D0…790b"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your account (0xC2D0…790b)"
+              }
+            }
+          }
+        }
+      ],
+      "text": "Supply 0.06037747 WBTC to Aave for Your account (0xC2D0…790b)"
+    },
+    "verdict": "ok"
+  }
+}

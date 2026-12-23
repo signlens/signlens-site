@@ -1,0 +1,728 @@
+{
+  "recorded": "2026-12-23",
+  "engine": "the SignLens engine",
+  "answer": {
+    "actions": [],
+    "chain": "eip155:1",
+    "effects": [
+      {
+        "message": {
+          "id": "effect-send",
+          "parts": [
+            {
+              "text": "You send "
+            },
+            {
+              "text": "250 USDT",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                    "symbol": "USDT",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "250000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "250 "
+                      },
+                      {
+                        "text": "USDT",
+                        "value": {
+                          "type": "text",
+                          "value": "USDT"
+                        }
+                      }
+                    ],
+                    "text": "250 USDT"
+                  }
+                }
+              }
+            },
+            {
+              "text": " from "
+            },
+            {
+              "text": "Your account (0x53dA…657e)",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x53dA80097112c86136B41e7Ff380b4eD79EC657e",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0x53dA80097112c86136B41e7Ff380b4eD79EC657e",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0x53dA…657e"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0x53dA…657e)"
+                  }
+                }
+              }
+            },
+            {
+              "text": " to "
+            },
+            {
+              "text": "Uniswap's pools",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": null,
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": {
+                    "id": "evm-router-pools",
+                    "parts": [
+                      {
+                        "text": "Uniswap's pools"
+                      }
+                    ],
+                    "text": "Uniswap's pools"
+                  },
+                  "words": null
+                }
+              }
+            }
+          ],
+          "text": "You send 250 USDT from Your account (0x53dA…657e) to Uniswap's pools"
+        },
+        "type": "transfer",
+        "value": {
+          "amount": {
+            "asset": {
+              "decimals": 6,
+              "description": null,
+              "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+              "symbol": "USDT",
+              "trust": "verified"
+            },
+            "bound": "exact",
+            "note": null,
+            "note_words": null,
+            "units": "250000000",
+            "words": {
+              "id": "amount",
+              "parts": [
+                {
+                  "text": "250 "
+                },
+                {
+                  "text": "USDT",
+                  "value": {
+                    "type": "text",
+                    "value": "USDT"
+                  }
+                }
+              ],
+              "text": "250 USDT"
+            }
+          },
+          "from": {
+            "address": "0x53dA80097112c86136B41e7Ff380b4eD79EC657e",
+            "is_self": true,
+            "label": {
+              "id": "evm-your-account",
+              "parts": [
+                {
+                  "text": "Your account"
+                }
+              ],
+              "text": "Your account"
+            },
+            "label_trust": "verified",
+            "stand_in": null,
+            "words": {
+              "id": "address-labelled",
+              "parts": [
+                {
+                  "text": "Your account",
+                  "value": {
+                    "type": "words",
+                    "value": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    }
+                  }
+                },
+                {
+                  "text": " ("
+                },
+                {
+                  "short": {
+                    "address": "0x53dA80097112c86136B41e7Ff380b4eD79EC657e",
+                    "is_self": true,
+                    "label": null,
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": null
+                  },
+                  "text": "0x53dA…657e"
+                },
+                {
+                  "text": ")"
+                }
+              ],
+              "text": "Your account (0x53dA…657e)"
+            }
+          },
+          "to": {
+            "address": null,
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": {
+              "id": "evm-router-pools",
+              "parts": [
+                {
+                  "text": "Uniswap's pools"
+                }
+              ],
+              "text": "Uniswap's pools"
+            },
+            "words": null
+          }
+        }
+      },
+      {
+        "message": {
+          "id": "effect-receive",
+          "parts": [
+            {
+              "text": "You receive "
+            },
+            {
+              "text": "≥ 27.658441375050626439 LINK",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 18,
+                    "description": null,
+                    "id": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+                    "symbol": "LINK",
+                    "trust": "verified"
+                  },
+                  "bound": "at_least",
+                  "note": null,
+                  "note_words": null,
+                  "units": "27658441375050626439",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "≥ 27.658441375050626439 "
+                      },
+                      {
+                        "text": "LINK",
+                        "value": {
+                          "type": "text",
+                          "value": "LINK"
+                        }
+                      }
+                    ],
+                    "text": "≥ 27.658441375050626439 LINK"
+                  }
+                }
+              }
+            },
+            {
+              "text": " into "
+            },
+            {
+              "text": "Your account (0x53dA…657e)",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x53dA80097112c86136B41e7Ff380b4eD79EC657e",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0x53dA80097112c86136B41e7Ff380b4eD79EC657e",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0x53dA…657e"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0x53dA…657e)"
+                  }
+                }
+              }
+            },
+            {
+              "text": " from "
+            },
+            {
+              "text": "Uniswap's pools",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": null,
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": {
+                    "id": "evm-router-pools",
+                    "parts": [
+                      {
+                        "text": "Uniswap's pools"
+                      }
+                    ],
+                    "text": "Uniswap's pools"
+                  },
+                  "words": null
+                }
+              }
+            }
+          ],
+          "text": "You receive ≥ 27.658441375050626439 LINK into Your account (0x53dA…657e) from Uniswap's pools"
+        },
+        "type": "transfer",
+        "value": {
+          "amount": {
+            "asset": {
+              "decimals": 18,
+              "description": null,
+              "id": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+              "symbol": "LINK",
+              "trust": "verified"
+            },
+            "bound": "at_least",
+            "note": null,
+            "note_words": null,
+            "units": "27658441375050626439",
+            "words": {
+              "id": "amount",
+              "parts": [
+                {
+                  "text": "≥ 27.658441375050626439 "
+                },
+                {
+                  "text": "LINK",
+                  "value": {
+                    "type": "text",
+                    "value": "LINK"
+                  }
+                }
+              ],
+              "text": "≥ 27.658441375050626439 LINK"
+            }
+          },
+          "from": {
+            "address": null,
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": {
+              "id": "evm-router-pools",
+              "parts": [
+                {
+                  "text": "Uniswap's pools"
+                }
+              ],
+              "text": "Uniswap's pools"
+            },
+            "words": null
+          },
+          "to": {
+            "address": "0x53dA80097112c86136B41e7Ff380b4eD79EC657e",
+            "is_self": true,
+            "label": {
+              "id": "evm-your-account",
+              "parts": [
+                {
+                  "text": "Your account"
+                }
+              ],
+              "text": "Your account"
+            },
+            "label_trust": "verified",
+            "stand_in": null,
+            "words": {
+              "id": "address-labelled",
+              "parts": [
+                {
+                  "text": "Your account",
+                  "value": {
+                    "type": "words",
+                    "value": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    }
+                  }
+                },
+                {
+                  "text": " ("
+                },
+                {
+                  "short": {
+                    "address": "0x53dA80097112c86136B41e7Ff380b4eD79EC657e",
+                    "is_self": true,
+                    "label": null,
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": null
+                  },
+                  "text": "0x53dA…657e"
+                },
+                {
+                  "text": ")"
+                }
+              ],
+              "text": "Your account (0x53dA…657e)"
+            }
+          }
+        }
+      }
+    ],
+    "findings": [],
+    "locale": {
+      "asked": [],
+      "direction": "ltr",
+      "fallbacks": 0,
+      "review": null,
+      "used": "en"
+    },
+    "raw": null,
+    "schema": "signlens-explanation/2",
+    "sections": [
+      {
+        "collapsed": false,
+        "fields": [
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-router",
+              "parts": [
+                {
+                  "text": "Router"
+                }
+              ],
+              "text": "Router"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-give",
+              "parts": [
+                {
+                  "text": "You give"
+                }
+              ],
+              "text": "You give"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 6,
+                  "description": null,
+                  "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                  "symbol": "USDT",
+                  "trust": "verified"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "250000000",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "250 "
+                    },
+                    {
+                      "text": "USDT",
+                      "value": {
+                        "type": "text",
+                        "value": "USDT"
+                      }
+                    }
+                  ],
+                  "text": "250 USDT"
+                }
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-receive",
+              "parts": [
+                {
+                  "text": "You receive"
+                }
+              ],
+              "text": "You receive"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 18,
+                  "description": null,
+                  "id": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+                  "symbol": "LINK",
+                  "trust": "verified"
+                },
+                "bound": "at_least",
+                "note": null,
+                "note_words": null,
+                "units": "27658441375050626439",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "≥ 27.658441375050626439 "
+                    },
+                    {
+                      "text": "LINK",
+                      "value": {
+                        "type": "text",
+                        "value": "LINK"
+                      }
+                    }
+                  ],
+                  "text": "≥ 27.658441375050626439 LINK"
+                }
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-deadline",
+              "parts": [
+                {
+                  "text": "Usable until"
+                }
+              ],
+              "text": "Usable until"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "timestamp",
+              "value": 1796201122
+            }
+          }
+        ],
+        "kind": {
+          "type": "instruction",
+          "value": {
+            "index": 0
+          }
+        },
+        "subtitle": null,
+        "title": {
+          "id": "evm-router-title",
+          "parts": [
+            {
+              "text": "Trade through Uniswap"
+            }
+          ],
+          "text": "Trade through Uniswap"
+        }
+      }
+    ],
+    "summary": {
+      "id": "evm-router-swap-summary",
+      "parts": [
+        {
+          "text": "Swap "
+        },
+        {
+          "text": "250 USDT",
+          "value": {
+            "type": "amount",
+            "value": {
+              "asset": {
+                "decimals": 6,
+                "description": null,
+                "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                "symbol": "USDT",
+                "trust": "verified"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "250000000",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "250 "
+                  },
+                  {
+                    "text": "USDT",
+                    "value": {
+                      "type": "text",
+                      "value": "USDT"
+                    }
+                  }
+                ],
+                "text": "250 USDT"
+              }
+            }
+          }
+        },
+        {
+          "text": " for "
+        },
+        {
+          "text": "≥ 27.658441375050626439 LINK",
+          "value": {
+            "type": "amount",
+            "value": {
+              "asset": {
+                "decimals": 18,
+                "description": null,
+                "id": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+                "symbol": "LINK",
+                "trust": "verified"
+              },
+              "bound": "at_least",
+              "note": null,
+              "note_words": null,
+              "units": "27658441375050626439",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "≥ 27.658441375050626439 "
+                  },
+                  {
+                    "text": "LINK",
+                    "value": {
+                      "type": "text",
+                      "value": "LINK"
+                    }
+                  }
+                ],
+                "text": "≥ 27.658441375050626439 LINK"
+              }
+            }
+          }
+        },
+        {
+          "text": " through Uniswap"
+        }
+      ],
+      "text": "Swap 250 USDT for ≥ 27.658441375050626439 LINK through Uniswap"
+    },
+    "verdict": "ok"
+  }
+}

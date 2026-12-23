@@ -1,0 +1,1072 @@
+{
+  "recorded": "2026-12-23",
+  "engine": "the SignLens engine",
+  "answer": {
+    "actions": [],
+    "chain": "eip155:1",
+    "effects": [
+      {
+        "message": {
+          "id": "effect-send",
+          "parts": [
+            {
+              "text": "You send "
+            },
+            {
+              "text": "0.05232051 ETH",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 18,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "ETH",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "52320510000000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.05232051 "
+                      },
+                      {
+                        "text": "ETH",
+                        "value": {
+                          "type": "text",
+                          "value": "ETH"
+                        }
+                      }
+                    ],
+                    "text": "0.05232051 ETH"
+                  }
+                }
+              }
+            },
+            {
+              "text": " from "
+            },
+            {
+              "text": "Your account (0xD492…173b)",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xD492c4971eF568F33a1255a8B346f572ba65173b",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0xD492c4971eF568F33a1255a8B346f572ba65173b",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xD492…173b"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0xD492…173b)"
+                  }
+                }
+              }
+            },
+            {
+              "text": " to "
+            },
+            {
+              "text": "0x101eC02981D3Fd6bEF0Fe5D8154FFF0F59Cc9bBd",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x101eC02981D3Fd6bEF0Fe5D8154FFF0F59Cc9bBd",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            }
+          ],
+          "text": "You send 0.05232051 ETH from Your account (0xD492…173b) to 0x101eC02981D3Fd6bEF0Fe5D8154FFF0F59Cc9bBd"
+        },
+        "type": "transfer",
+        "value": {
+          "amount": {
+            "asset": {
+              "decimals": 18,
+              "description": null,
+              "id": "native",
+              "symbol": "ETH",
+              "trust": "fact"
+            },
+            "bound": "exact",
+            "note": null,
+            "note_words": null,
+            "units": "52320510000000000",
+            "words": {
+              "id": "amount",
+              "parts": [
+                {
+                  "text": "0.05232051 "
+                },
+                {
+                  "text": "ETH",
+                  "value": {
+                    "type": "text",
+                    "value": "ETH"
+                  }
+                }
+              ],
+              "text": "0.05232051 ETH"
+            }
+          },
+          "from": {
+            "address": "0xD492c4971eF568F33a1255a8B346f572ba65173b",
+            "is_self": true,
+            "label": {
+              "id": "evm-your-account",
+              "parts": [
+                {
+                  "text": "Your account"
+                }
+              ],
+              "text": "Your account"
+            },
+            "label_trust": "verified",
+            "stand_in": null,
+            "words": {
+              "id": "address-labelled",
+              "parts": [
+                {
+                  "text": "Your account",
+                  "value": {
+                    "type": "words",
+                    "value": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    }
+                  }
+                },
+                {
+                  "text": " ("
+                },
+                {
+                  "short": {
+                    "address": "0xD492c4971eF568F33a1255a8B346f572ba65173b",
+                    "is_self": true,
+                    "label": null,
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": null
+                  },
+                  "text": "0xD492…173b"
+                },
+                {
+                  "text": ")"
+                }
+              ],
+              "text": "Your account (0xD492…173b)"
+            }
+          },
+          "to": {
+            "address": "0x101eC02981D3Fd6bEF0Fe5D8154FFF0F59Cc9bBd",
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": null,
+            "words": null
+          }
+        }
+      },
+      {
+        "message": {
+          "id": "effect-send",
+          "parts": [
+            {
+              "text": "You send "
+            },
+            {
+              "text": "0.00052849 ETH",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 18,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "ETH",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "528490000000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.00052849 "
+                      },
+                      {
+                        "text": "ETH",
+                        "value": {
+                          "type": "text",
+                          "value": "ETH"
+                        }
+                      }
+                    ],
+                    "text": "0.00052849 ETH"
+                  }
+                }
+              }
+            },
+            {
+              "text": " from "
+            },
+            {
+              "text": "Your account (0xD492…173b)",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xD492c4971eF568F33a1255a8B346f572ba65173b",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0xD492c4971eF568F33a1255a8B346f572ba65173b",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xD492…173b"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0xD492…173b)"
+                  }
+                }
+              }
+            },
+            {
+              "text": " to "
+            },
+            {
+              "text": "0x0000a26b00c1F0DF003000390027140000fAa719",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x0000a26b00c1F0DF003000390027140000fAa719",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            }
+          ],
+          "text": "You send 0.00052849 ETH from Your account (0xD492…173b) to 0x0000a26b00c1F0DF003000390027140000fAa719"
+        },
+        "type": "transfer",
+        "value": {
+          "amount": {
+            "asset": {
+              "decimals": 18,
+              "description": null,
+              "id": "native",
+              "symbol": "ETH",
+              "trust": "fact"
+            },
+            "bound": "exact",
+            "note": null,
+            "note_words": null,
+            "units": "528490000000000",
+            "words": {
+              "id": "amount",
+              "parts": [
+                {
+                  "text": "0.00052849 "
+                },
+                {
+                  "text": "ETH",
+                  "value": {
+                    "type": "text",
+                    "value": "ETH"
+                  }
+                }
+              ],
+              "text": "0.00052849 ETH"
+            }
+          },
+          "from": {
+            "address": "0xD492c4971eF568F33a1255a8B346f572ba65173b",
+            "is_self": true,
+            "label": {
+              "id": "evm-your-account",
+              "parts": [
+                {
+                  "text": "Your account"
+                }
+              ],
+              "text": "Your account"
+            },
+            "label_trust": "verified",
+            "stand_in": null,
+            "words": {
+              "id": "address-labelled",
+              "parts": [
+                {
+                  "text": "Your account",
+                  "value": {
+                    "type": "words",
+                    "value": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    }
+                  }
+                },
+                {
+                  "text": " ("
+                },
+                {
+                  "short": {
+                    "address": "0xD492c4971eF568F33a1255a8B346f572ba65173b",
+                    "is_self": true,
+                    "label": null,
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": null
+                  },
+                  "text": "0xD492…173b"
+                },
+                {
+                  "text": ")"
+                }
+              ],
+              "text": "Your account (0xD492…173b)"
+            }
+          },
+          "to": {
+            "address": "0x0000a26b00c1F0DF003000390027140000fAa719",
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": null,
+            "words": null
+          }
+        }
+      },
+      {
+        "message": {
+          "id": "evm-nft-move-effect",
+          "parts": [
+            {
+              "text": "Move item #"
+            },
+            {
+              "text": "15688",
+              "value": {
+                "type": "text",
+                "value": "15688"
+              }
+            },
+            {
+              "text": " of the collection "
+            },
+            {
+              "short": {
+                "address": "0x6339e5E072086621540D0362C4e3Cea0d643E114",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              },
+              "text": "0x6339…E114"
+            },
+            {
+              "text": " from "
+            },
+            {
+              "text": "0x101eC02981D3Fd6bEF0Fe5D8154FFF0F59Cc9bBd",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x101eC02981D3Fd6bEF0Fe5D8154FFF0F59Cc9bBd",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "text": " to "
+            },
+            {
+              "text": "Your account (0xD492…173b)",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xD492c4971eF568F33a1255a8B346f572ba65173b",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0xD492c4971eF568F33a1255a8B346f572ba65173b",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xD492…173b"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0xD492…173b)"
+                  }
+                }
+              }
+            }
+          ],
+          "text": "Move item #15688 of the collection 0x6339…E114 from 0x101eC02981D3Fd6bEF0Fe5D8154FFF0F59Cc9bBd to Your account (0xD492…173b)"
+        },
+        "type": "other",
+        "value": {
+          "description": {
+            "id": "evm-nft-move-effect",
+            "parts": [
+              {
+                "text": "Move item #"
+              },
+              {
+                "text": "15688",
+                "value": {
+                  "type": "text",
+                  "value": "15688"
+                }
+              },
+              {
+                "text": " of the collection "
+              },
+              {
+                "short": {
+                  "address": "0x6339e5E072086621540D0362C4e3Cea0d643E114",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                },
+                "text": "0x6339…E114"
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "0x101eC02981D3Fd6bEF0Fe5D8154FFF0F59Cc9bBd",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0x101eC02981D3Fd6bEF0Fe5D8154FFF0F59Cc9bBd",
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": null,
+                    "words": null
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "Your account (0xD492…173b)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xD492c4971eF568F33a1255a8B346f572ba65173b",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "Your account"
+                                }
+                              ],
+                              "text": "Your account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0xD492c4971eF568F33a1255a8B346f572ba65173b",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xD492…173b"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your account (0xD492…173b)"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "Move item #15688 of the collection 0x6339…E114 from 0x101eC02981D3Fd6bEF0Fe5D8154FFF0F59Cc9bBd to Your account (0xD492…173b)"
+          }
+        }
+      }
+    ],
+    "findings": [],
+    "locale": {
+      "asked": [],
+      "direction": "ltr",
+      "fallbacks": 0,
+      "review": null,
+      "used": "en"
+    },
+    "raw": null,
+    "schema": "signlens-explanation/2",
+    "sections": [
+      {
+        "collapsed": false,
+        "fields": [
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-offerer",
+              "parts": [
+                {
+                  "text": "Offerer"
+                }
+              ],
+              "text": "Offerer"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0x101eC02981D3Fd6bEF0Fe5D8154FFF0F59Cc9bBd",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-give-numbered",
+              "parts": [
+                {
+                  "text": "You give "
+                },
+                {
+                  "text": "1",
+                  "value": {
+                    "type": "integer",
+                    "value": "1"
+                  }
+                }
+              ],
+              "text": "You give 1"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "words",
+              "value": {
+                "id": "evm-seaport-to-other",
+                "parts": [
+                  {
+                    "text": "0.05232051 ETH",
+                    "value": {
+                      "type": "amount",
+                      "value": {
+                        "asset": {
+                          "decimals": 18,
+                          "description": null,
+                          "id": "native",
+                          "symbol": "ETH",
+                          "trust": "fact"
+                        },
+                        "bound": "exact",
+                        "note": null,
+                        "note_words": null,
+                        "units": "52320510000000000",
+                        "words": {
+                          "id": "amount",
+                          "parts": [
+                            {
+                              "text": "0.05232051 "
+                            },
+                            {
+                              "text": "ETH",
+                              "value": {
+                                "type": "text",
+                                "value": "ETH"
+                              }
+                            }
+                          ],
+                          "text": "0.05232051 ETH"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "text": " to "
+                  },
+                  {
+                    "text": "0x101eC02981D3Fd6bEF0Fe5D8154FFF0F59Cc9bBd",
+                    "value": {
+                      "type": "address",
+                      "value": {
+                        "address": "0x101eC02981D3Fd6bEF0Fe5D8154FFF0F59Cc9bBd",
+                        "is_self": false,
+                        "label": null,
+                        "label_trust": "fact",
+                        "stand_in": null,
+                        "words": null
+                      }
+                    }
+                  }
+                ],
+                "text": "0.05232051 ETH to 0x101eC02981D3Fd6bEF0Fe5D8154FFF0F59Cc9bBd"
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-give-numbered",
+              "parts": [
+                {
+                  "text": "You give "
+                },
+                {
+                  "text": "2",
+                  "value": {
+                    "type": "integer",
+                    "value": "2"
+                  }
+                }
+              ],
+              "text": "You give 2"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "words",
+              "value": {
+                "id": "evm-seaport-to-other",
+                "parts": [
+                  {
+                    "text": "0.00052849 ETH",
+                    "value": {
+                      "type": "amount",
+                      "value": {
+                        "asset": {
+                          "decimals": 18,
+                          "description": null,
+                          "id": "native",
+                          "symbol": "ETH",
+                          "trust": "fact"
+                        },
+                        "bound": "exact",
+                        "note": null,
+                        "note_words": null,
+                        "units": "528490000000000",
+                        "words": {
+                          "id": "amount",
+                          "parts": [
+                            {
+                              "text": "0.00052849 "
+                            },
+                            {
+                              "text": "ETH",
+                              "value": {
+                                "type": "text",
+                                "value": "ETH"
+                              }
+                            }
+                          ],
+                          "text": "0.00052849 ETH"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "text": " to "
+                  },
+                  {
+                    "text": "0x0000a26b00c1F0DF003000390027140000fAa719",
+                    "value": {
+                      "type": "address",
+                      "value": {
+                        "address": "0x0000a26b00c1F0DF003000390027140000fAa719",
+                        "is_self": false,
+                        "label": null,
+                        "label_trust": "fact",
+                        "stand_in": null,
+                        "words": null
+                      }
+                    }
+                  }
+                ],
+                "text": "0.00052849 ETH to 0x0000a26b00c1F0DF003000390027140000fAa719"
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-receive-numbered",
+              "parts": [
+                {
+                  "text": "You receive "
+                },
+                {
+                  "text": "1",
+                  "value": {
+                    "type": "integer",
+                    "value": "1"
+                  }
+                }
+              ],
+              "text": "You receive 1"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "words",
+              "value": {
+                "id": "evm-seaport-nft",
+                "parts": [
+                  {
+                    "text": "item #"
+                  },
+                  {
+                    "text": "15688",
+                    "value": {
+                      "type": "text",
+                      "value": "15688"
+                    }
+                  },
+                  {
+                    "text": " of the collection "
+                  },
+                  {
+                    "short": {
+                      "address": "0x6339e5E072086621540D0362C4e3Cea0d643E114",
+                      "is_self": false,
+                      "label": null,
+                      "label_trust": "fact",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0x6339…E114"
+                  }
+                ],
+                "text": "item #15688 of the collection 0x6339…E114"
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-order-kind",
+              "parts": [
+                {
+                  "text": "Kind of order"
+                }
+              ],
+              "text": "Kind of order"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "words",
+              "value": {
+                "id": "evm-seaport-kind-full",
+                "parts": [
+                  {
+                    "text": "Filled whole, by anyone"
+                  }
+                ],
+                "text": "Filled whole, by anyone"
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-ends-at",
+              "parts": [
+                {
+                  "text": "Valid until"
+                }
+              ],
+              "text": "Valid until"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "timestamp",
+              "value": 1794490769
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-conduit",
+              "parts": [
+                {
+                  "text": "Conduit key"
+                }
+              ],
+              "text": "Conduit key"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "bytes",
+              "value": "0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000"
+            }
+          }
+        ],
+        "kind": {
+          "type": "instruction",
+          "value": {
+            "index": 0
+          }
+        },
+        "subtitle": null,
+        "title": {
+          "id": "evm-seaport-fill-title",
+          "parts": [
+            {
+              "text": "Seaport order taken"
+            }
+          ],
+          "text": "Seaport order taken"
+        }
+      }
+    ],
+    "summary": {
+      "id": "evm-seaport-buy-summary",
+      "parts": [
+        {
+          "text": "Buy item #"
+        },
+        {
+          "text": "15688",
+          "value": {
+            "type": "text",
+            "value": "15688"
+          }
+        },
+        {
+          "text": " of the collection "
+        },
+        {
+          "short": {
+            "address": "0x6339e5E072086621540D0362C4e3Cea0d643E114",
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": null,
+            "words": null
+          },
+          "text": "0x6339…E114"
+        },
+        {
+          "text": " for "
+        },
+        {
+          "text": "0.052849 ETH",
+          "value": {
+            "type": "amount",
+            "value": {
+              "asset": {
+                "decimals": 18,
+                "description": null,
+                "id": "native",
+                "symbol": "ETH",
+                "trust": "fact"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "52849000000000000",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "0.052849 "
+                  },
+                  {
+                    "text": "ETH",
+                    "value": {
+                      "type": "text",
+                      "value": "ETH"
+                    }
+                  }
+                ],
+                "text": "0.052849 ETH"
+              }
+            }
+          }
+        },
+        {
+          "text": " on Seaport"
+        }
+      ],
+      "text": "Buy item #15688 of the collection 0x6339…E114 for 0.052849 ETH on Seaport"
+    },
+    "verdict": "ok"
+  }
+}
