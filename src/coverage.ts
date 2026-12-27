@@ -1,42 +1,42 @@
 // The measurement the site's coverage claims rest on: one dated sample of
-// mainnet, the engine build the API served that day, and Ledger's catalog
-// as fetched that day. Change these together, from a new measurement only.
+// mainnet, the engine build it was measured on, and Ledger's catalog as
+// fetched that day. Change these together, from a new measurement only.
 export const COVERAGE = {
-    date: '30 November 2026',
-    iso: '2026-11-30',
-    file: '/data/coverage-2026-11-30.tsv',
+    date: '27 December 2026',
+    iso: '2026-12-27',
+    file: '/data/coverage-2026-12-27.tsv',
     blocks: 999,
-    sample: '9,940',
+    sample: '9,962',
     /** Fully explained when the transaction's lookup tables are supplied, and from the signed bytes alone. */
-    /** The engine build the API served, and the programs its descriptions cover. */
-    build: '8b4cc75e',
-    programs: 62,
-    explained: '9,357',
-    share: '94.1%',
-    bytesOnly: '9,054',
-    bytesOnlyShare: '91.1%',
-    unexplained: '583',
-    unknownProgram: '548',
+    /** The engine build it was measured on, and the programs its descriptions cover. */
+    build: '6016a8bf',
+    programs: 70,
+    explained: '9,505',
+    share: '95.4%',
+    bytesOnly: '9,221',
+    bytesOnlyShare: '92.6%',
+    unexplained: '457',
+    unknownProgram: '442',
     /** By the fee payer's transactions in the hour before: fewer than, transactions, share. */
     byActivity: [
-        ['5', '5,453', '96.2%'],
-        ['10', '7,014', '95.5%'],
-        ['20', '8,776', '94.6%'],
-        ['30', '9,940', '94.1%'],
+        ['5', '5,227', '96.9%'],
+        ['10', '6,826', '96.6%'],
+        ['20', '8,738', '95.9%'],
+        ['30', '9,962', '95.4%'],
     ],
     ledger: {
-        programs: 46,
-        covered: '3,997',
-        share: '40.2%',
-        lacksProgram: '5,943',
-        both: '3,993',
-        bothShare: '99.9%',
-        onlySignLens: '5,364',
-        onlySignLensShare: '90.3%',
-        onlyLedger: 4,
+        programs: 47,
+        covered: '3,503',
+        share: '35.2%',
+        notCovered: '6,459',
+        both: '3,497',
+        bothShare: '99.8%',
+        onlySignLens: '6,008',
+        onlySignLensShare: '93.0%',
+        onlyLedger: 6,
     },
-    /** Transactions that call only the nine programs with display rules on chain, as read that day. */
-    srfc39: { covered: '2,314', share: '23.3%', read: '30 November 2026' },
+    /** Transactions that call only programs with display rules on chain, as read that day. */
+    srfc39: { covered: '1,874', share: '18.8%', read: '27 December 2026' },
 } as const;
 
 // The same for Ethereum mainnet: a sample drawn once, by rules written

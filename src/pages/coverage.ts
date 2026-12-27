@@ -17,7 +17,7 @@ export function comparisonTable(): Html {
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"></th><th scope="col" role="columnheader">SignLens</th><th scope="col" role="columnheader">Ledger's clear signing</th><th scope="col" role="columnheader">sRFC 39 alone</th></tr></thead>
 <tbody role="rowgroup">
 ${row(`Of ${C.sample} ordinary users' transactions, ${C.date}`, `${C.share} fully explained`, `${C.ledger.share} at most`, `${C.srfc39.share} at most`)}
-${row('Where the descriptions come from', 'Written and reviewed by SignLens, tested on mainnet transactions', `Reviewed and signed by Ledger: ${C.ledger.programs} programs`, "Each program's own authors; on chain for eight of Solana's own programs and one other")}
+${row('Where the descriptions come from', 'Written and reviewed by SignLens, tested on mainnet transactions', `Reviewed and signed by Ledger: ${C.ledger.programs} programs`, "Each program's own authors; on chain for eight of Solana's own programs and eight others")}
 ${row('Routers that publish no interface', 'Read from layouts worked out from the chain', 'Not listed', 'None')}
 ${row("Names the user's own token accounts, and warns when a swap pays someone else's", 'Yes', 'Not found in its public code or list', 'Not part of the standard')}
 ${row('Languages', 'English and Simplified Chinese, the Chinese reviewed by a native speaker; more are planned', 'English: one text for each label in its public list and app code, with no field for a language', "One text for each label, in its author's language; translation is not part of the standard")}
@@ -45,13 +45,13 @@ ${comparisonTable()}
 <tbody role="rowgroup">${C.byActivity.map(([under, n, share]) => html`<tr role="row"><td role="cell" data-label="In the hour before">Fewer than ${under}</td><td role="cell" data-label="Transactions">${n}</td><td role="cell" data-label="Fully explained">${share}</td></tr>`)}</tbody></table></div>
 <h2 id="sample">How the sample was drawn</h2>
 <ul>
-<li>${String(C.blocks)} blocks chosen at random from Solana mainnet between 29 November 17:44 and 30 November 09:44 UTC.</li>
+<li>${String(C.blocks)} blocks chosen at random from Solana mainnet on 27 December 2026, between 04:19 and 20:31 UTC.</li>
 <li>From each block, the successful transactions with one signer that are not votes, whose signer has no other transaction in the same block: a person does not sign twice in one block.</li>
 <li>Of those, in random order, the ones whose signer had fewer than 30 transactions in the hour before, which leaves out most bots. Up to ten are kept from each block, so that no block dominates.</li>
 </ul>
-<p>The sample is what people signed that day, not a list of programs SignLens chose: 42% of it is PumpSwap, 7% Meteora's DAMM v2, 5% a memecoin router with no published interface, 5% Jupiter.</p>
+<p>The sample is what people signed that day, not a list of programs SignLens chose: 47% of it is PumpSwap, 10% Meteora's DAMM v2, 3% a memecoin router with no published interface, 3% Jupiter.</p>
 <h2 id="rest">What it does not explain</h2>
-<p>${C.unexplained} transactions. ${C.unknownProgram} of them call a program SignLens has no description of, and those are spread over about two hundred programs, most of which appear three times or fewer in the sample. The largest, a trading terminal's own router, is 81 of them. SignLens does not guess at these: it says the program is unknown, and the extension blocks the request.</p>
+<p>${C.unexplained} transactions. ${C.unknownProgram} of them call a program SignLens has no description of, and those are spread over about 170 programs, most of which appear three times or fewer in the sample. The largest, a trading terminal's own router, is 58 of them. SignLens does not guess at these: it says the program is unknown, and the extension blocks the request.</p>
 <h2 id="ledger">Compared with Ledger's clear signing</h2>
 <p>Ledger's Solana app has shown the transactions of programs Ledger has reviewed in words since 16 November 2026. Ledger serves the list of those programs and their instructions publicly. On ${C.date} it named ${String(C.ledger.programs)} programs. A transaction is counted for Ledger when every instruction it carries belongs to a listed program and is one of that program's listed instructions.</p>
 <div class="table stack"><table role="table">
@@ -63,11 +63,11 @@ ${comparisonTable()}
 <tr role="row"><td role="cell" data-label="">Only SignLens</td><td role="cell" data-label="Transactions">${C.ledger.onlySignLens}</td></tr>
 <tr role="row"><td role="cell" data-label="">Only Ledger</td><td role="cell" data-label="Transactions">${String(C.ledger.onlyLedger)}</td></tr>
 </tbody></table></div>
-<p>Of the transactions Ledger could show, SignLens fully explains ${C.ledger.bothShare}. Of the ${C.ledger.lacksProgram} that call a program Ledger does not list, SignLens fully explains ${C.ledger.onlySignLensShare}. Most of those are PumpSwap, Pump.fun and the routers that trading sites use. The ${String(C.ledger.onlyLedger)} that only Ledger covers are swaps through three routers SignLens otherwise describes (two through DFlow, one through OKX, one through Titan), each with a detail it does not yet read, so it refuses them instead of guessing.</p>
+<p>Of the transactions Ledger could show, SignLens fully explains ${C.ledger.bothShare}. Of the ${C.ledger.notCovered} it could not, SignLens fully explains ${C.ledger.onlySignLensShare}. Most of those are PumpSwap, Pump.fun and the routers that trading sites use. The ${String(C.ledger.onlyLedger)} that only Ledger covers are swaps through DFlow, a router SignLens otherwise describes, each with a detail that build did not read, so it refused them instead of guessing.</p>
 <p>Ledger's figure is an upper bound, and it measures something different. It comes from Ledger's list, not from a device: it leaves out what a device's memory and its handling of lookup tables and of the newer v1 transaction format do to the figure. And what Ledger does show, it shows on the device's own screen, which a compromised computer cannot change. SignLens runs on the computer or the phone. The two answer different threats and work together: <a href="/faq#ledger">SignLens with a Ledger</a>.</p>
 <p>One more difference is in what is said, not in how much. From the user's address SignLens works out which token accounts are theirs, calls them so, and warns when a swap pays its output to an account that is not. In Ledger's public code and list we found the user's accounts used to hide plumbing steps, and no such label or warning. Ledger's shipped app is not public, so this is what its public material shows, as of ${C.date}.</p>
 <h2 id="srfc-39">Compared with sRFC 39 alone</h2>
-<p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft standard under which a program publishes how its instructions should be shown. When SignLens read the chain on ${C.srfc39.read}, such display rules were published for eight of Solana's own programs (System, Token, Token-2022, Associated Token, Stake, Address Lookup Table, Compute Budget and Memo) and one other program. ${C.srfc39.covered} of the sample's transactions (${C.srfc39.share}) call only those nine: plain transfers and the like. That is the most a wallet could show from the standard alone, and it counts every instruction of those programs whether or not a rule covers it. <a href="/for-wallets#srfc-39">Why the standard alone is not enough</a>.</p>
+<p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft standard under which a program publishes how its instructions should be shown. When SignLens read the chain on ${C.srfc39.read}, such display rules were published for eight of Solana's own programs (System, Token, Token-2022, Associated Token, Stake, Address Lookup Table, Compute Budget and Memo) and eight others. ${C.srfc39.covered} of the sample's transactions (${C.srfc39.share}) call only those: plain transfers and the like. That is the most a wallet could show from the standard alone, and it counts every instruction of those programs whether or not a rule covers it. <a href="/for-wallets#srfc-39">Why the standard alone is not enough</a>.</p>
 <h2 id="ethereum">Ethereum</h2>
 <p>On ${E.date}, SignLens fully explained ${E.explained} of ${E.sample} transactions that ordinary wallets sent on Ethereum mainnet: ${E.share}. Of the ${E.newWallets.sample} from newer wallets, which had sent fewer than 100 transactions before, it explained ${E.newWallets.share}.</p>
 <ul>
@@ -80,13 +80,13 @@ ${comparisonTable()}
 <p><a href="${E.file}">The ${E.sample} transactions</a>, one to a line with its block. Measured on build <code>${E.build}</code> of the engine.</p>
 <h2 id="check">Check it yourself</h2>
 <p><a href="${C.file}">The ${C.sample} signatures</a>, one to a line with the block each came from. Fetch any of them from a Solana node and ask <a href="/api">the API</a> about it: the answer's findings say what, if anything, was not read.</p>
-<p>The Solana figure was measured on ${C.date}, on the engine that <code>${API.replace('https://', '')}</code> served that day: build <code>${C.build}</code>, which described ${String(C.programs)} programs. A build is one state of the engine and its descriptions, and each gets a name when descriptions are added or corrected. <code>GET ${API}/v1/health</code> answers the build that is serving now, so a figure measured later can be told from this one; a page that names another build, as <a href="/finding-codes">the list of finding codes</a> does, names the one its own content was taken from. Programs change and new ones take over traffic within weeks, so a figure like this goes stale: earlier samples of about a thousand transactions gave 81% in October 2026 and 94% on 7 November, and this page is replaced when a new sample is measured.</p>`;
+<p>The Solana figure is of the transactions of ${C.date}, on build <code>${C.build}</code> of the engine, which describes ${String(C.programs)} programs. A build is one state of the engine and its descriptions, and each gets a name when descriptions are added or corrected. <code>GET ${API}/v1/health</code> answers the build that is serving now, so a figure measured later can be told from this one; a page that names another build, as <a href="/finding-codes">the list of finding codes</a> does, names the one its own content was taken from. Programs change and new ones take over traffic within weeks, so a figure like this goes stale: earlier samples of about a thousand transactions gave 81% in October 2026 and 94% on 7 November, one of 9,940 gave 94.1% on 30 November, and this page is replaced when a new sample is measured.</p>`;
     return {
         path: '/coverage',
-        title: 'Coverage: 94.1% on Solana, 90.3% on Ethereum | SignLens',
+        title: 'Coverage: 95.4% on Solana, 90.3% on Ethereum | SignLens',
         description:
-            "SignLens fully explained 94.1% of 9,940 ordinary users' Solana transactions (Ledger's clear signing: at most 40.2%) and 90.3% of 10,153 on Ethereum.",
-        updated: E.iso,
+            "SignLens fully explained 95.4% of 9,962 ordinary users' Solana transactions (Ledger's clear signing: at most 35.2%) and 90.3% of 10,153 on Ethereum.",
+        updated: C.iso,
         section: 'wallets',
         body,
         sources: [
