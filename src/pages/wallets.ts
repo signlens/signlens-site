@@ -146,8 +146,12 @@ function pairs(first: string, second: string, rows: [string, string][]): Html {
 
 /** Every error the explain and check endpoints answer: the status, the code, and when. */
 const ERRORS: [string, string, string][] = [
-    ['400', 'json', 'The body is not JSON, lacks a required field, or has a field the API does not know.'],
-    ['400', 'request', 'A field holds a value it does not take; the message names the field by its place.'],
+    ['400', 'json', 'For a Solana transaction or a check: the body is not JSON, or has no <code>transaction</code>.'],
+    [
+        '400',
+        'request',
+        'A field holds a value it does not take, or, for a Solana transaction or a check, is one the API does not know. For an Ethereum or Base request, also a body that is not JSON or lacks a required field. The message names the field by its place.',
+    ],
     ['400', 'key', 'An address that is not a base58 public key of 32 bytes.'],
     ['400', 'transaction', 'The transaction is not base64, is empty or over 4,096 bytes, or is not a well-formed Solana transaction.'],
     ['400', 'too_large', 'The transaction is well formed but larger than the network accepts, so it cannot be sent as built.'],
