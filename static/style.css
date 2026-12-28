@@ -234,8 +234,12 @@ header.site nav a.cta:hover {
 /* On a phone the menu sits under the name, in two short rows. */
 @media (max-width: 40rem) {
     header.site .bar {
-        padding: 0.6rem 1rem 0.5rem;
+        padding: 0.6rem 1rem 0;
         row-gap: 0;
+    }
+
+    header.site .sub {
+        padding-bottom: 0.5rem;
     }
 
     header.site nav {
