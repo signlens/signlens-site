@@ -196,14 +196,19 @@ ${top(e)}
 
 const SEVERITY_RANK: Record<Severity, number> = { info: 0, warning: 1, high: 2, critical: 3 };
 
-/** A recording's verdict and its gravest finding, in the engine's words, on one line: what SignLens says of a pattern, for a list of them. */
+/** The colour a severity takes in the window: a high finding is red like a critical one. */
+const SEVERITY_COLOUR: Record<Severity, Verdict> = { info: 'ok', warning: 'warn', high: 'block', critical: 'block' };
+
+/** A recording's gravest finding under its severity, in the engine's words, on one line: what SignLens says of a pattern, for a list of them. */
 export function findingLine(recording: Recording): Html {
     const e = recording.explanation;
     const finding = e.findings.reduce<(typeof e.findings)[number] | null>(
         (worst, f) => (worst === null || SEVERITY_RANK[f.severity] > SEVERITY_RANK[worst.severity] ? f : worst),
         null,
     );
-    return html`<p class="says verdict-${e.verdict}"><span class="badge">${VERDICT_WORD[e.verdict]}</span> ${messageHtml(finding ? finding.message : e.summary)}</p>`;
+    if (finding === null)
+        return html`<p class="says verdict-${e.verdict}"><span class="badge">${VERDICT_WORD[e.verdict]}</span> ${messageHtml(e.summary)}</p>`;
+    return html`<p class="says verdict-${SEVERITY_COLOUR[finding.severity]}"><span class="badge">${SEVERITY_WORD[finding.severity]}</span> ${messageHtml(finding.message)}</p>`;
 }
 
 /** The line under a card: where the transaction comes from, and for whom it was explained. */
