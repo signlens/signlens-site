@@ -3,7 +3,7 @@
 
 import { asked } from '../asked.ts';
 import { type Chain, type FindingCode, findingCodes } from '../codes.ts';
-import { COVERAGE } from '../coverage.ts';
+import { COVERAGE, ETHEREUM_COVERAGE } from '../coverage.ts';
 import { coverageChart, walletDiagram } from '../diagrams.ts';
 import { type Html, html } from '../html.ts';
 import type { Page } from '../page.ts';
@@ -227,6 +227,12 @@ function evmCurl(): string {
     return `curl ${API}${path} \\\n  -H 'Content-Type: application/json' \\\n  -d '{${lines.join(',\n       ')}}'`;
 }
 
+/** The Ethereum figure in one sentence, with its link. */
+function measuredOnEthereum(): Html {
+    const e = ETHEREUM_COVERAGE;
+    return html`On ${e.date} SignLens fully explained ${e.share} of ${e.sample} transactions ordinary wallets sent on Ethereum mainnet: <a href="/coverage#ethereum">the measurement</a>.`;
+}
+
 /** The measured comparison in one sentence, for a page that must stand alone. */
 function measured(): string {
     return `On ${COVERAGE.date}, on ${COVERAGE.sample} transactions ordinary users signed on Solana mainnet, SignLens fully explained ${COVERAGE.share}; the programs Ledger's clear signing lists cover at most ${COVERAGE.ledger.share}, and the programs with sRFC 39 display rules on chain at most ${COVERAGE.srfc39.share}`;
@@ -235,6 +241,7 @@ function measured(): string {
 export function forWalletsPage(): Page {
     const body = html`<h1>SignLens for wallets</h1>
 <p class="lead">SignLens is a clear-signing engine for wallets. Give it what a dapp asks your user to sign, on Solana and Ethereum and, early, on Base, and it answers with what your wallet can show before the user signs: a verdict, a one-line summary, the findings, and each effect in words, as JSON.</p>
+<div class="actions"><a class="button primary" href="#try">Try the API</a><a class="button" href="#contact">Write to us</a></div>
 ${walletDiagram(load(EXAMPLE))}
 ${coverageChart()}
 <h2 id="try">Try it</h2>
@@ -243,10 +250,17 @@ ${coverageChart()}
 <p>The answer, cut down here to its first fields:</p>
 <pre tabindex="0" aria-label="The answer">${answer()}</pre>
 <p>The whole document also carries every instruction decoded, the effects as sentences with their amounts and addresses as values, the fee, how long the signature stays valid, and the text ready to show. <a href="/api">The API reference</a> has the request's fields, the limits and the errors, for Solana and for <a href="/api#ethereum">Ethereum and Base</a>.</p>
+<h2 id="ways">Two ways to use it</h2>
+<dl class="facts">
+<dt>The API</dt>
+<dd>What the extension itself uses, at <code>${API.replace('https://', '')}</code>. Open to try with no key, at ten requests a minute for each client IP address: call it from your app or your server. For production, a wallet gets a dedicated API with limits and availability by agreement: write to us. <a href="/api">The API reference</a>.</dd>
+<dt>Inside your wallet</dt>
+<dd>The engine is one library with no network access of its own: your wallet hands it the bytes and gets the document back, so nothing leaves the device. It builds as WebAssembly for a browser extension or a desktop app, and as a native library for iOS and Android. Wallet teams license it from SignLens. <a href="/engine">The engine inside a wallet</a>.</dd>
+</dl>
 <h2 id="get">What a wallet gets</h2>
 <ul>
-<li><b>Explanations of ${String(COVERAGE.programs)} Solana programs</b>, among them Jupiter, Kamino, Meteora, Raydium, Orca, Pump and the routers trading terminals use: <a href="/supported#solana">the list</a>. On ${COVERAGE.date} that was ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed, against at most ${COVERAGE.ledger.share} for the programs Ledger's clear signing lists: <a href="/coverage">the measurement</a>. An unknown program is reported as unknown, never guessed at.</li>
-<li><b>Ethereum, and early Base</b>: messages and sign-ins, token permits and Permit2, orders on UniswapX and Seaport, Safe transactions, and transactions that send ETH or tokens, trade on Uniswap, 1inch, 0x or Curve, lend and borrow on Aave and Morpho, stake, or move to another chain: <a href="/supported#ethereum">the list</a>. The answer is the same document as for Solana: <a href="/api#ethereum">Ethereum requests</a>.</li>
+<li><b>Explanations of ${String(COVERAGE.programs)} Solana programs</b>, among them Jupiter, Kamino, Meteora, Raydium, Orca, Pump and the routers trading terminals use: <a href="/supported#solana">the list</a>. An unknown program is reported as unknown, never guessed at.</li>
+<li><b>Ethereum, and early Base</b>: messages and sign-ins, token permits and Permit2, orders on UniswapX and Seaport, Safe transactions, and transactions that send ETH or tokens, trade on Uniswap, 1inch, 0x or Curve, lend and borrow on Aave and Morpho, stake, or move to another chain: <a href="/supported#ethereum">the list</a>. The answer is the same document as for Solana: <a href="/api#ethereum">Ethereum requests</a>. ${measuredOnEthereum()}</li>
 <li><b>Findings a balance preview cannot give</b>: <a href="/warnings/token-account-owner-change">accounts given away</a>, <a href="/warnings/unlimited-token-approval">unlimited approvals</a>, <a href="/warnings/durable-nonce">signatures that never expire</a>, <a href="/warnings/address-poisoning">lookalike addresses</a>, <a href="/warnings/swap-output-elsewhere">a swap paid to someone else</a>, and a simulation that disagrees with what the bytes say.</li>
 <li><b>The user's own accounts, worked out and named</b>: from the wallet address you send, the engine derives the user's token accounts and calls them theirs ("Your USDC account"), by arithmetic and not on the dapp's word. That is how it can say that a swap pays its output to an account that is not the user's, or that the account being handed over is the user's own.</li>
 <li><b>Names checked by address</b>: a token is called USDC only when its address is Circle's.</li>
@@ -256,20 +270,13 @@ ${coverageChart()}
 </ul>
 <h2 id="srfc-39">What a display standard alone does not give</h2>
 <p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft format in which a Solana program may describe its own instructions. It is a format; SignLens is the reviewed descriptions of ${String(COVERAGE.programs)} programs, the routers that publish no interface read from the chain, and the checks that find an owner change, an unlimited approval or a swap paid to someone else. <a href="/srfc-39">What a wallet gets from SignLens that sRFC 39 alone does not</a>, point by point, with Ledger's clear signing beside the two.</p>
-<h2 id="ways">Two ways to use it</h2>
-<dl class="facts">
-<dt>The API</dt>
-<dd>What the extension itself uses, at <code>${API.replace('https://', '')}</code>. Open to try with no key, at ten requests a minute for each client IP address: call it from your app or your server. For production, a wallet gets a dedicated API with limits and availability by agreement: write to us. <a href="/api">The API reference</a>.</dd>
-<dt>Inside your wallet</dt>
-<dd>The engine is one library with no network access of its own: your wallet hands it the bytes and gets the document back, so nothing leaves the device. It builds as WebAssembly for a browser extension or a desktop app, and as a native library for iOS and Android. Wallet teams license it from SignLens. <a href="/engine">The engine inside a wallet</a>.</dd>
-</dl>
 <h2 id="hardware">Hardware wallets</h2>
 <p>A hardware wallet is a device and the app that talks to it. SignLens works in the app: on the desktop, the phone or the browser extension, it explains the transaction before the app sends it to the device, through the API or with the engine built in. That is where most of the reading happens today, since a device's screen has room for a few lines. SignLens does not run on a device's own chip.</p>
 <p>The extension already works this way in front of any wallet, a hardware wallet's browser extension included: <a href="/faq#ledger">with a Ledger or another hardware wallet</a>.</p>
 <h2 id="open">What is open, and what is not</h2>
 <p>The extension is open source under the Apache 2.0 licence (<a href="${REPOSITORY}">its repository</a>), and each release is built reproducibly, so anyone can check what it sends and that it passes a request on unchanged. The engine and its library of program descriptions are SignLens's own work and are not public: they are what the API serves and what a wallet licenses.</p>
 <h2 id="contact">Talk to us</h2>
-<p>Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> about higher limits, running the engine inside your wallet, a program or a contract you need explained, or a language.</p>`;
+<p>Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> about a dedicated API for production, running the engine inside your wallet, a program or a contract you need explained, or a language.</p>`;
     return {
         path: '/for-wallets',
         title: 'SignLens for wallets: a clear-signing engine and API',
@@ -332,7 +339,7 @@ export function enginePage(): Page {
 </dl>
 <h2 id="same">The same answer as the API</h2>
 <p>The engine built into a wallet and the engine behind <code>${API.replace('https://', '')}</code> are the same: the document is <code>signlens-explanation/2</code> either way, with the same verdicts, finding codes and wording, in English or in Simplified Chinese. A team can build against <a href="/api">the public API</a> first and move the engine into the wallet later without changing what its screen reads.</p>
-<p>It explains Solana transactions and messages, and requests on Ethereum and, early, on Base. ${measured()} (<a href="/coverage">the measurement</a>).</p>
+<p>It explains Solana transactions and messages, and requests on Ethereum and, early, on Base. ${measured()} (<a href="/coverage">the measurement</a>). ${measuredOnEthereum()}</p>
 <h2 id="chain">What the wallet reads from the chain</h2>
 <p>The engine reads no network, so the wallet gives it what the signed bytes refer to and the wallet already reads from its RPC: the addresses a Solana transaction's lookup tables load, the token accounts among its accounts, a simulation if the wallet ran one. Each is checked against the bytes, not trusted: <a href="/api#explain">the request's fields</a>.</p>
 <h2 id="licence">Licensing</h2>
