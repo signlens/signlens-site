@@ -1,0 +1,469 @@
+{
+  "recorded": "2026-12-23",
+  "engine": "the SignLens engine",
+  "answer": {
+    "actions": [],
+    "chain": "eip155:1",
+    "effects": [
+      {
+        "message": {
+          "id": "effect-send",
+          "parts": [
+            {
+              "text": "You send "
+            },
+            {
+              "text": "1,155.28802767 WBTC",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 8,
+                    "description": null,
+                    "id": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+                    "symbol": "WBTC",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "115528802767",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "1,155.28802767 "
+                      },
+                      {
+                        "text": "WBTC",
+                        "value": {
+                          "type": "text",
+                          "value": "WBTC"
+                        }
+                      }
+                    ],
+                    "text": "1,155.28802767 WBTC"
+                  }
+                }
+              }
+            },
+            {
+              "text": " from "
+            },
+            {
+              "text": "Your account (0x1E22…8FD5)",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x1E227979f0b5BC691a70DEAed2e0F39a6F538FD5",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0x1E227979f0b5BC691a70DEAed2e0F39a6F538FD5",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0x1E22…8FD5"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0x1E22…8FD5)"
+                  }
+                }
+              }
+            },
+            {
+              "text": " to "
+            },
+            {
+              "text": "0xd9A1C3788D81257612E2581A6ea0aDa244853a91",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xd9A1C3788D81257612E2581A6ea0aDa244853a91",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            }
+          ],
+          "text": "You send 1,155.28802767 WBTC from Your account (0x1E22…8FD5) to 0xd9A1C3788D81257612E2581A6ea0aDa244853a91"
+        },
+        "type": "transfer",
+        "value": {
+          "amount": {
+            "asset": {
+              "decimals": 8,
+              "description": null,
+              "id": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+              "symbol": "WBTC",
+              "trust": "verified"
+            },
+            "bound": "exact",
+            "note": null,
+            "note_words": null,
+            "units": "115528802767",
+            "words": {
+              "id": "amount",
+              "parts": [
+                {
+                  "text": "1,155.28802767 "
+                },
+                {
+                  "text": "WBTC",
+                  "value": {
+                    "type": "text",
+                    "value": "WBTC"
+                  }
+                }
+              ],
+              "text": "1,155.28802767 WBTC"
+            }
+          },
+          "from": {
+            "address": "0x1E227979f0b5BC691a70DEAed2e0F39a6F538FD5",
+            "is_self": true,
+            "label": {
+              "id": "evm-your-account",
+              "parts": [
+                {
+                  "text": "Your account"
+                }
+              ],
+              "text": "Your account"
+            },
+            "label_trust": "verified",
+            "stand_in": null,
+            "words": {
+              "id": "address-labelled",
+              "parts": [
+                {
+                  "text": "Your account",
+                  "value": {
+                    "type": "words",
+                    "value": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    }
+                  }
+                },
+                {
+                  "text": " ("
+                },
+                {
+                  "short": {
+                    "address": "0x1E227979f0b5BC691a70DEAed2e0F39a6F538FD5",
+                    "is_self": true,
+                    "label": null,
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": null
+                  },
+                  "text": "0x1E22…8FD5"
+                },
+                {
+                  "text": ")"
+                }
+              ],
+              "text": "Your account (0x1E22…8FD5)"
+            }
+          },
+          "to": {
+            "address": "0xd9A1C3788D81257612E2581A6ea0aDa244853a91",
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": null,
+            "words": null
+          }
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "LOOKALIKE_ADDRESS",
+        "instruction": null,
+        "message": {
+          "id": "evm-lookalike",
+          "parts": [
+            {
+              "text": "The recipient "
+            },
+            {
+              "text": "0xd9A1C3788D81257612E2581A6ea0aDa244853a91",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xd9A1C3788D81257612E2581A6ea0aDa244853a91",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "text": " looks like "
+            },
+            {
+              "text": "Bob",
+              "value": {
+                "type": "text",
+                "value": "Bob"
+              }
+            },
+            {
+              "text": " ("
+            },
+            {
+              "short": {
+                "address": "0xd9A1b0B1e1aE382DbDc898Ea68012FfcB2853a91",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              },
+              "text": "0xd9A1…3a91"
+            },
+            {
+              "text": ") but is a different address: only its first and last characters match"
+            }
+          ],
+          "text": "The recipient 0xd9A1C3788D81257612E2581A6ea0aDa244853a91 looks like Bob (0xd9A1…3a91) but is a different address: only its first and last characters match"
+        },
+        "severity": "high"
+      }
+    ],
+    "locale": {
+      "asked": [],
+      "direction": "ltr",
+      "fallbacks": 0,
+      "review": null,
+      "used": "en"
+    },
+    "raw": null,
+    "schema": "signlens-explanation/2",
+    "sections": [
+      {
+        "collapsed": false,
+        "fields": [
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-token",
+              "parts": [
+                {
+                  "text": "Token contract"
+                }
+              ],
+              "text": "Token contract"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-to",
+              "parts": [
+                {
+                  "text": "To"
+                }
+              ],
+              "text": "To"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0xd9A1C3788D81257612E2581A6ea0aDa244853a91",
+                "is_self": false,
+                "label": null,
+                "label_trust": "fact",
+                "stand_in": null,
+                "words": null
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-amount",
+              "parts": [
+                {
+                  "text": "Amount"
+                }
+              ],
+              "text": "Amount"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 8,
+                  "description": null,
+                  "id": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+                  "symbol": "WBTC",
+                  "trust": "verified"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "115528802767",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "1,155.28802767 "
+                    },
+                    {
+                      "text": "WBTC",
+                      "value": {
+                        "type": "text",
+                        "value": "WBTC"
+                      }
+                    }
+                  ],
+                  "text": "1,155.28802767 WBTC"
+                }
+              }
+            }
+          }
+        ],
+        "kind": {
+          "type": "instruction",
+          "value": {
+            "index": 0
+          }
+        },
+        "subtitle": null,
+        "title": {
+          "id": "evm-token-transfer-title",
+          "parts": [
+            {
+              "text": "Token transfer"
+            }
+          ],
+          "text": "Token transfer"
+        }
+      }
+    ],
+    "summary": {
+      "id": "evm-send-summary",
+      "parts": [
+        {
+          "text": "Send "
+        },
+        {
+          "text": "1,155.28802767 WBTC",
+          "value": {
+            "type": "amount",
+            "value": {
+              "asset": {
+                "decimals": 8,
+                "description": null,
+                "id": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+                "symbol": "WBTC",
+                "trust": "verified"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "115528802767",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "1,155.28802767 "
+                  },
+                  {
+                    "text": "WBTC",
+                    "value": {
+                      "type": "text",
+                      "value": "WBTC"
+                    }
+                  }
+                ],
+                "text": "1,155.28802767 WBTC"
+              }
+            }
+          }
+        },
+        {
+          "text": " to "
+        },
+        {
+          "short": {
+            "address": "0xd9A1C3788D81257612E2581A6ea0aDa244853a91",
+            "is_self": false,
+            "label": null,
+            "label_trust": "fact",
+            "stand_in": null,
+            "words": null
+          },
+          "text": "0xd9A1…3a91"
+        }
+      ],
+      "text": "Send 1,155.28802767 WBTC to 0xd9A1…3a91"
+    },
+    "verdict": "warn"
+  }
+}
