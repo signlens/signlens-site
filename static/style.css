@@ -821,6 +821,10 @@ dl.works dd {
         font-weight: 700;
     }
 
+    .table.stack td:first-child span {
+        font-weight: 400;
+    }
+
     .table.stack td::before {
         content: attr(data-label);
         display: block;

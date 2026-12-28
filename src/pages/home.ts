@@ -9,7 +9,7 @@ import { load, loadRequest } from '../shown.ts';
 import { CHROME, CONTACT_EMAIL, FIREFOX, NAME, ORIGIN, RELEASES, REPOSITORY, VERSION } from '../site.ts';
 import { comparisonTable } from './coverage.ts';
 import { INCIDENTS } from './incidents.ts';
-import { WARNINGS } from './warnings.ts';
+import { WARNINGS, warningCodes } from './warnings.ts';
 
 /** What a balance preview shows leaving the wallet, beside what SignLens says, for the table. */
 const TABLE: { on: string; slug: string; leaves: string; example: string; ethereum?: true }[] = [
@@ -135,6 +135,7 @@ ${requestDiagram()}
 <h2>It warns about what a balance preview cannot show</h2>
 <p>Some of the worst transactions take nothing when you sign them: they hand over the right to take it later. SignLens flags them right under the verdict. Each line below is what it says of a real or a constructed transaction.</p>
 <ul class="cards grid">${WARNINGS.map((w) => html`<li><h3><a href="/warnings/${w.slug}">${w.name}</a></h3><p>${w.gist}</p>${findingLine(load(w.example).recording)}</li>`)}</ul>
+<p>In all, ${String(warningCodes())} findings can warn about or block a request. <a href="/warnings/#all">What they check for</a>, and <a href="/finding-codes">the full list</a>.</p>
 </section>
 <section class="band">
 <h2>Real attacks, read by SignLens</h2>
