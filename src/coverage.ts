@@ -67,4 +67,6 @@ export const OTHER_WALLETS = {
     date: '28 December 2026',
     trezor: { solana: '18.6%', ethereum: '83.7%', apps: '17.8%', formats: '2,729', contracts: '585' },
     ambire: { version: '7.3.2', ethereum: '89.6%', apps: '45.7%' },
+    /** The ERC-7730 registry of 16 December 2026 (97e60057), with every send and token call counted as read. */
+    erc7730: { ethereum: '85.4%', apps: '22.1%', read: '16 December 2026' },
 } as const;

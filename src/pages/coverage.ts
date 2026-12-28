@@ -89,11 +89,13 @@ ${wallet('SignLens, fully explained', C.share, E.share, E.apps.share)}
 ${wallet('Ledger, on the device', `${C.ledger.share} at most`, 'Not counted', 'Not counted')}
 ${wallet('Trezor, on the device', `${W.trezor.solana} at most`, `${W.trezor.ethereum} at most`, `${W.trezor.apps} at most`)}
 ${wallet('Ambire, in the browser', 'Not supported', `${W.ambire.ethereum} at most`, `${W.ambire.apps} at most`)}
+${wallet('The open standards alone: sRFC 39 on Solana, ERC-7730 on Ethereum', `${C.srfc39.share} at most`, `${W.erc7730.ethereum} at most`, `${W.erc7730.apps} at most`)}
 </tbody></table></div>
 <p>SignLens's figures are measured: the engine ran on every transaction, and one it could not read in full does not count. The others are upper bounds: a rule exists for the call, and whether the wallet showed it well was not tested. The last column says the most about apps, because sends, transfers and approvals are 81% of the Ethereum sample and every wallet here reads most of those. Ledger's list for Ethereum is not open to read, so no figure is given for it.</p>
 <ul>
 <li>Trezor shows app calls in words on its own screen since September 2026, on Ethereum, Base and other networks, from a public list built on <a href="/clear-signing">ERC-7730</a>: ${W.trezor.formats} functions of ${W.trezor.contracts} contracts on Ethereum. On Solana it knows Solana's own programs and no app.</li>
 <li>Ambire, a browser wallet for Ethereum and networks like it, has its own rules for about 40 apps and carries the ERC-7730 registry inside the app (version ${W.ambire.version}).</li>
+<li>The open standards are what any wallet could show from published descriptions alone. On Solana those are <a href="#srfc-39">the sRFC 39 display rules on chain</a>. On Ethereum they are the public ERC-7730 registry, in its version of ${W.erc7730.read}, with every send and token call counted as read.</li>
 <li>Other wallets decode part of a call, show the names of a function and its arguments with raw values, or show a simulation of the result. Those are not counted here: raw values are not words, and a simulation says what would happen now, not what the signature allows.</li>
 </ul>
 <h2 id="check">Check it yourself</h2>
@@ -118,6 +120,7 @@ ${wallet('Ambire, in the browser', 'Not supported', `${W.ambire.ethereum} at mos
             ],
             ['LedgerHQ/app-solana (public source of the Solana app)', 'https://github.com/LedgerHQ/app-solana'],
             ["Trezor's public list of clear-signing descriptions", 'https://github.com/trezor/definitions'],
+            ['The ERC-7730 registry', 'https://github.com/ethereum/clear-signing-erc7730-registry'],
             ['Trezor firmware (public source)', 'https://github.com/trezor/trezor-firmware'],
             ["Ambire's rules for explaining a transaction (public source)", 'https://github.com/AmbireTech/ambire-common'],
             ['sRFC 39: Solana Clear Sign (draft)', 'https://github.com/solana-foundation/SRFCs/discussions/4'],
