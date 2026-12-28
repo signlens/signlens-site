@@ -168,21 +168,27 @@ ${page.sources ? html`<h2>Sources</h2><ul class="sources">${page.sources.map(([l
 <a href="/install">Install</a>
 <a href="/how-it-works">How it works</a>
 <a href="/supported">What it explains</a>
-<a href="/clear-signing">Clear signing on Solana</a>
-<a href="/compare">Compared with wallet previews</a>
 <a href="/faq">FAQ</a>
 <a href="/privacy">Privacy</a>
 <a href="/security">Security</a>
 <a href="${REPOSITORY}">Source on GitHub</a></div>
+<div><h2>Learn</h2>
+<a href="/examples/">Examples</a>
+<a href="/warnings/">Warnings</a>
+<a href="/incidents/">Incidents</a>
+<a href="/clear-signing">Clear signing on Solana</a>
+<a href="/compare">Compared with wallet previews</a></div>
 <div><h2>For wallets</h2>
 <a href="/for-wallets">SignLens for wallets</a>
 <a href="/srfc-39">Beyond sRFC 39</a>
 <a href="/coverage">Coverage</a>
 <a href="/api">API</a>
-<a href="/engine">The engine in a wallet</a></div>
+<a href="/engine">The engine in a wallet</a>
+<a href="/finding-codes">Finding codes</a></div>
 <div><h2>For agents</h2>
 <a href="/for-agents">SignLens for agents</a>
-<a href="/policy-check">The policy check</a></div>
+<a href="/policy-check">The policy check</a>
+<a href="/finding-codes">Finding codes</a></div>
 </nav>
 <p>SignLens explains what a wallet is asked to sign, on Solana and Ethereum and, early, on Base; it holds no keys and signs nothing. It is not affiliated with any project, product or company named on this site; their names are their owners' trademarks. For AI assistants: <a href="/llms.txt">llms.txt</a>, and every page as Markdown.</p>
 </div></footer>
