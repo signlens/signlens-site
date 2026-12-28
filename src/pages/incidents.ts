@@ -45,7 +45,7 @@ export const INCIDENTS: Incident[] = [
 <p>SignLens reads the proposal's transaction inside the signature and explains its step as it would any instruction: it hands the admin of Drift to an address that is not the signer's. Two high findings: what an admin can do over every user's deposits, and that the signature never expires.</p>
 ${shown('drift-signer-1')}
 <h2>The second signature, as SignLens reads it</h2>
-<p>The second member approved and executed the proposal the first signature creates. Its content is not in the bytes they signed, so SignLens cannot say what it does, and says that, beside the durable nonce. Nor was it anywhere on chain to be read when they signed: the proposal and the transaction it stores were created by the first signature, submitted at 16:05:18, and the second, like the first, had been signed in advance on a durable nonce.</p>
+<p>The second member approved and executed the proposal the first signature creates. Its content is not in the bytes they signed, so SignLens cannot say what it does, and says that, beside the durable nonce. Nor was it anywhere on chain to be read when they signed: the proposal and the transaction it stores were created by the first signature, submitted at 16:05:18, and the second, like the first, had been signed in advance on a durable nonce. <a href="/warnings/multisig-approval">What a multisig approval says, and what it does not</a>.</p>
 ${shown('drift-signer-2')}
 <h2>What this does and does not show</h2>
 <p>The handover was in the bytes, in plain words: anyone reading the first transaction could see that it gave Drift away, and that both signatures stayed valid forever. That is the claim, and the only one. Whether SignLens would have stopped the attack, nobody can say: if the signers' devices or the app they signed with were compromised, as Drift's account suggests, a browser extension may never have been in the path.</p>`,
@@ -162,8 +162,8 @@ ${shown('owner-change-phishing')}
         description:
             'Three well-known hacks of 2024 and 2025 were signatures on transactions the signers could not read. What clear signing changes, and what it cannot.',
         h1: 'Blind signing: what the signers saw, and what they signed',
-        gist: 'Three well-known hacks of 2024 and 2025 were signers approving transactions their screens misdescribed. What clear signing changes, and what it cannot.',
-        body: html`<p class="lead">Blind signing is approving a transaction you cannot read: a hash on a hardware wallet, or an interface's description of what it says the bytes do. <a href="/clear-signing">Clear signing</a> is the opposite: the transaction itself, decoded into words, before you sign. Three well-known thefts of 2024 and 2025 happened on Ethereum and chains like it, which SignLens explains too, and they are the case for it.</p>
+        gist: 'In three well-known hacks of 2024 and 2025, signers approved transactions their screens misdescribed. What clear signing changes, and what it cannot.',
+        body: html`<p class="lead">Blind signing is approving a transaction you cannot read: a hash on a hardware wallet, or an interface's description of what it says the bytes do. <a href="/clear-signing">Clear signing</a> is the opposite: the transaction itself, decoded into words, before you sign. Three well-known thefts of 2024 and 2025, on Ethereum and chains like it, are the case for it. SignLens explains Ethereum too and, early, Base.</p>
 <h2>Bybit, 21 February 2025: about $1.5 billion</h2>
 <p>Attackers compromised a developer's computer at Safe{Wallet} and changed the JavaScript of Safe's web interface so that it acted on Bybit's wallet. The signers saw a routine transfer from the cold wallet to a warm one. What they signed was a delegate call to the attacker's contract, which replaced the logic of the multisig itself. Their hardware wallets showed data the signers could not read. <a href="/incidents/bybit-2025">What they signed, read by SignLens</a>.</p>
 <h2>Radiant Capital, 16 October 2024: about $50 million</h2>
@@ -171,8 +171,7 @@ ${shown('owner-change-phishing')}
 <h2>WazirX, 18 July 2024: about $230 million</h2>
 <p>According to WazirX, the signers saw the expected tokens and a whitelisted destination in their custody provider's interface, and got email confirmations; the payload upgraded the multisig to a contract the attacker controlled. Liminal, the custody provider, disputes WazirX's account.</p>
 <h2>What clear signing changes, and what it cannot</h2>
-<p>In each case the screen described one transaction and the signers signed another. Decoding the bytes being signed, rather than trusting a description of them, is the defence, which is what SignLens does: for Solana and Ethereum and, early, for Base. It is not a defence against everything: a computer whose browser is compromised can show anything, SignLens's window included, and nothing a transaction explainer does helps when keys are stolen outright.</p>
-<p>On Solana, the Slope wallet's leak of seed phrases in 2022, the DEXX key leak in 2024 and the backdoored <code>@solana/web3.js</code> versions of December 2024 stole keys; Mango Markets (2022) and Loopscale (2025) exploited how prices were set; Wormhole, Cashio and Crema (2022) were bugs in programs. None of them asked a victim to sign anything.</p>`,
+<p>In each case the screen described one transaction and the signers signed another. Decoding the bytes being signed, rather than trusting a description of them, is the defence, which is what SignLens does: for Solana and Ethereum and, early, for Base. It is not a defence against everything: a computer whose browser is compromised can show anything, SignLens's window included, and nothing a transaction explainer does helps when keys are stolen outright.</p>`,
         sources: [
             [
                 'NCC Group: technical analysis of the Bybit hack',
@@ -184,11 +183,6 @@ ${shown('owner-change-phishing')}
                 'Cointelegraph: WazirX finds no evidence of compromised devices',
                 'https://cointelegraph.com/news/wazir-x-finds-no-evidence-compromised-devices-preliminary-investigation',
             ],
-            [
-                'The Block: Slope saved seed phrases in plain text',
-                'https://www.theblock.co/news/business/2022-08-04-slope-wallet-provider-saved-user-seed-phrases-in-plain-text-solana-security-researchers-find-161425',
-            ],
-            ['@solana/web3.js advisory', 'https://github.com/solana-labs/solana-web3.js/security/advisories/GHSA-jcxm-7wvp-g6p5'],
         ],
     },
 ];
@@ -197,7 +191,8 @@ function incidentPage(i: Incident): Page {
     const body = html`<p class="crumbs"><a href="/incidents/">Incidents</a> › ${i.name}</p>
 <h1>${i.h1}</h1>
 ${published(i.published)}
-${i.body}`;
+${i.body}
+<p>Other incidents: ${INCIDENTS.filter((o) => o !== i).map((o, n) => html`${n > 0 ? '; ' : ''}<a href="/incidents/${o.slug}">${o.name}</a>`)}.</p>`;
     // The blind-signing page links to the Bybit page since that one was published.
     const updated = ['bybit-2025', 'blind-signing'].includes(i.slug) ? '2026-12-23' : '2026-11-01';
     return {
@@ -213,7 +208,7 @@ ${i.body}`;
 
 function indexPage(): Page {
     const body = html`<h1>Attacks that needed a signature</h1>
-<p class="lead">Some of the costliest attacks on Solana and Ethereum did not break a program or steal a key: they got someone to sign. Here are their transactions, as SignLens reads them, and what that does and does not prove.</p>
+<p class="lead">Some of the costliest attacks on Solana and Ethereum did not break a program or steal a key: they got someone to sign. Here is what the victims signed: for Drift, Bybit and a 2025 phishing case, the transactions as SignLens reads them.</p>
 <ul class="cards">${INCIDENTS.map((i) => html`<li><h2><a href="/incidents/${i.slug}">${i.name}</a></h2><p>${i.gist}</p></li>`)}</ul>
 <p>Already signed something you regret? <a href="/faq#signed">What you can still do</a>.</p>`;
     return {
