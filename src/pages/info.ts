@@ -11,11 +11,22 @@ ${installButtons()}
 <h2>Then connect through SignLens</h2>
 <ol>
 <li>A new install opens a setup page in a tab of its own: add your wallet addresses there, so that explanations can say "you", and pin SignLens to the toolbar.</li>
-<li>In a dapp, choose <b>SignLens</b> when it asks you to connect a wallet, not your wallet itself. SignLens connects, in turn, to your own wallet in the same page; when the page has several, it asks you once which one, and keeps your choice. In an Ethereum dapp SignLens is in the wallet list the same way, beside MetaMask or Rabby, and passes each request on to the Ethereum wallet you chose. To sign on Ethereum with MetaMask while Phantom or Backpack is your Solana wallet, choose MetaMask under "Pass Ethereum requests to", in the Ethereum group of SignLens's settings.</li>
+<li>In a dapp, choose <b>SignLens</b> when it asks you to connect a wallet, not your wallet itself. SignLens then connects to your own wallet; if the page has several, it asks once which one.</li>
 <li>From then on every request opens the SignLens window first. Continue, and your wallet asks you as usual.</li>
 </ol>
-<p>If you turn off "Show the explanation and ask first" in the settings, only the requests SignLens would refuse open the window; the rest go straight on to your wallet.</p>
-<p>In the popup's settings you can choose the language SignLens and its explanations are in, change which of your wallets it passes requests to, list your own addresses so explanations can say "you", keep an address book so transfers name the people you pay and <a href="/warnings/address-poisoning">lookalikes</a> stand out, and choose the Solana node SignLens asks for what a transaction refers to (the RPC). Under Ethereum you can choose the wallet Ethereum requests are passed to, set your own RPCs for Ethereum and Base, or turn "Explain Ethereum requests" off. <a href="/how-it-works#ethereum">How it works on Ethereum</a>.</p>
+<h3 id="ethereum">On Ethereum</h3>
+<p>SignLens is in the wallet list beside MetaMask or Rabby. To sign with MetaMask while Phantom or Backpack is your Solana wallet, choose MetaMask under "Pass Ethereum requests to" in the settings. <a href="/how-it-works#ethereum">How it works on Ethereum</a>.</p>
+<h3 id="settings">The settings</h3>
+<p>In the popup's settings you can:</p>
+<ul>
+<li>choose the language SignLens and its explanations are in;</li>
+<li>change which of your wallets it passes requests to;</li>
+<li>list your own addresses, so that explanations can say "you";</li>
+<li>keep an address book, so that transfers name the people you pay and <a href="/warnings/address-poisoning">lookalikes</a> stand out;</li>
+<li>choose the Solana node SignLens asks for what a transaction refers to (the RPC), and the RPCs for Ethereum and Base;</li>
+<li>turn "Explain Ethereum requests" off;</li>
+<li>turn off "Show the explanation and ask first": then only the requests SignLens would refuse open the window, and the rest go straight on to your wallet.</li>
+</ul>
 <h2>Chrome, Brave and Edge</h2>
 <p>Open <a href="${CHROME}">SignLens in the Chrome Web Store</a> and choose "Add to Chrome". The browser keeps it up to date.</p>
 <p>To load a package you have checked yourself instead, download <code>signlens-extension-${VERSION}.zip</code> from the <a href="${RELEASES}">latest release</a>. It comes with its SHA-256 checksum and a build attestation; the <a href="${REPOSITORY}#verifying-a-package">README says how to check them</a>. Unzip it, open <code>chrome://extensions</code>, turn on "Developer mode", choose "Load unpacked" and pick the unzipped folder. An extension loaded this way does not update itself.</p>
