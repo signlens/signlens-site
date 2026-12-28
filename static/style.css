@@ -259,7 +259,7 @@ header.site nav a.cta:hover {
 main {
     max-width: var(--measure);
     margin: 0 auto;
-    padding: 0 1rem 4rem;
+    padding: 1.25rem 1rem 4rem;
 }
 
 main.wide {
@@ -294,7 +294,7 @@ main.wide {
 
 .crumbs {
     font-size: 0.9rem;
-    margin-top: 1.5rem;
+    margin-top: 0.25rem;
 }
 
 /* The buttons' row; an explanation's list of actions has the same class and stays a list. */
@@ -341,7 +341,7 @@ header.site nav a.cta:active {
 }
 
 .hero {
-    padding-top: 1.5rem;
+    padding-top: 0.25rem;
 }
 
 @media (min-width: 52rem) {
