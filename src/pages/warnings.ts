@@ -37,7 +37,7 @@ export const WARNINGS: Warning[] = [
 <h2>What SignLens shows</h2>
 <p>An owner change of your own account is a critical finding, so SignLens blocks the request unless you choose "Continue anyway". A constructed example, the token program's SetAuthority on the signer's USDC account:</p>
 ${shown('token-account-handed-over')}
-<p>Drainers often hide the owner change inside a program of their own, as in the November 2025 case. SignLens cannot name what such a program does, but it blocks any program it has no reviewed description of, which is what happened there: <a href="/incidents/owner-change-phishing-2025">the case, read by SignLens</a>, is blocked with a critical finding for each call to that program.</p>
+<p>Drainers often hide the owner change inside a program of their own, as in the November 2025 case. SignLens cannot name what such a program does, but it blocks any program it has no reviewed description of. Given that case's transaction, it blocks it, with a critical finding for each call: <a href="/incidents/owner-change-phishing-2025">the case, read by SignLens</a>.</p>
 <h2>What to do</h2>
 <p>Reject it. No dapp needs to own your token account or your wallet to trade, lend, stake or claim.</p>`,
         sources: [
@@ -65,7 +65,7 @@ ${shown('token-account-handed-over')}
 ${shown('unlimited-approval')}
 <p>The plain Approve instruction names the account, not the token. Here the account is the signer's own USDC account, which SignLens can tell from its address, so it names USDC; of an account it cannot place, it says only that it is the token held there, rather than guess. Where a dapp uses ApproveChecked, the instruction names the token itself.</p>
 <h2>What to do</h2>
-<p>Approve only what an order needs, to a program you recognise, and revoke approvals you no longer use.</p>`,
+<p>Approve only the amount you mean to spend, to a program you recognise, and revoke approvals you no longer use.</p>`,
         sources: [
             [
                 'SlowMist: wallet owner permissions altered (2025)',
@@ -113,7 +113,7 @@ ${shown('durable-nonce-transfer')}
 <h2>What SignLens shows</h2>
 <p>SignLens holds your own addresses and an address book you keep in its settings. It compares every address a transaction pays, delegates to, hands authority to or closes an account into with those, four characters at each end, and a lookalike is a high finding. A constructed example, with "Bob" in the address book:</p>
 ${shown('lookalike-recipient')}
-<p>An address in your book is named in the window; a recipient nobody has named says so.</p>
+<p>A recipient in your book is shown by its name; one nobody has named is shown as an address.</p>
 <h2>What to do</h2>
 <p>Keep the addresses you pay in SignLens's address book, and never copy a recipient from your transaction history.</p>`,
         sources: [
