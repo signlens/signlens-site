@@ -281,7 +281,7 @@ export function policyCheckPage(): Page {
 <pre tabindex="0" aria-label="A request with loaded addresses">${curl(LENDING)}</pre>
 <h2 id="policy">The policy</h2>
 <pre tabindex="0" aria-label="A policy">${policyOf(ALLOWED)}</pre>
-<div class="table stack"><table role="table">
+<div class="table stack named"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Field</th><th scope="col" role="columnheader">What it says</th></tr></thead>
 <tbody role="rowgroup">${POLICY_FIELDS.map(([name, what]) => html`<tr role="row"><td role="cell" data-label="Field"><code>${name}</code></td><td role="cell" data-label="What it says">${html([what] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
 </table></div>
@@ -333,7 +333,7 @@ export function policyCheckPage(): Page {
 </ul>
 <p>Everything else is judged as a recipient: an account the caller chooses, such as a swap's output account, a recipient the instruction is given, or a referral or platform-fee account a front end adds; an associated token account whose owner the instruction does not prove; an account another instruction proves; and whatever a program pays whose description carries no such proof. The amount counts under the <code>spend</code> caps either way.</p>
 <p>The accounts proven today:</p>
-<div class="table stack"><table role="table">
+<div class="table stack named"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Program</th><th scope="col" role="columnheader">Account</th></tr></thead>
 <tbody role="rowgroup">${PROVEN.map(([program, account]) => html`<tr role="row"><td role="cell" data-label="Program">${program}</td><td role="cell" data-label="Account">${account}</td></tr>`)}</tbody>
 </table></div>

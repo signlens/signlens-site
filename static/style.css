@@ -93,8 +93,12 @@ code {
     overflow-wrap: break-word;
 }
 
-/* A field's name in a table of fields stays whole. */
-td[data-label='Field'] code {
+/* A name in a reference table stays whole. */
+td[data-label='Field'] code,
+td[data-label='Code'] code,
+td[data-label='Type'] code,
+td[data-label='Rule'] code,
+td[data-label='Reason codes'] code {
     overflow-wrap: normal;
 }
 
@@ -856,6 +860,16 @@ dl.works dd {
         letter-spacing: 0.04em;
         text-transform: uppercase;
         color: var(--muted);
+    }
+
+    /* Rows that say themselves what their first and last cells are. */
+    .table.stack.named td:first-child::before,
+    .table.stack.named td:last-child::before {
+        content: none;
+    }
+
+    .table.stack td:empty {
+        display: none;
     }
 }
 

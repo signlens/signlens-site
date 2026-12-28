@@ -138,7 +138,7 @@ const SECTIONS: [string, string][] = [
 
 /** A table of two columns, the first a code. */
 function pairs(first: string, second: string, rows: [string, string][]): Html {
-    return html`<div class="table stack"><table role="table">
+    return html`<div class="table stack named"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">${first}</th><th scope="col" role="columnheader">${second}</th></tr></thead>
 <tbody role="rowgroup">${rows.map(([name, what]) => html`<tr role="row"><td role="cell" data-label="${first}"><code>${name}</code></td><td role="cell" data-label="${second}">${html([what] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
 </table></div>`;
@@ -424,7 +424,7 @@ export function apiPage(): Page {
 <h2 id="explain">Explain a Solana transaction</h2>
 <p><code>POST ${API}/v2/explain</code>, with a JSON body and <code>Content-Type: application/json</code>:</p>
 <pre tabindex="0" aria-label="The request">${curl()}</pre>
-<div class="table stack"><table role="table">
+<div class="table stack named"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Field</th><th scope="col" role="columnheader">What it is</th></tr></thead>
 <tbody role="rowgroup">${FIELDS.map(([name, what]) => html`<tr role="row"><td role="cell" data-label="Field"><code>${name}</code></td><td role="cell" data-label="What it is">${html([what] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
 </table></div>
@@ -448,7 +448,7 @@ export function apiPage(): Page {
 <pre tabindex="0" aria-label="The Ethereum request">${evmCurl()}</pre>
 <p>The answer, cut down to its first fields:</p>
 <pre tabindex="0" aria-label="The answer to the Ethereum request">${short(asked(ETHEREUM_EXAMPLE).answer, { chain: asked(ETHEREUM_EXAMPLE).answer.chain })}</pre>
-<div class="table stack"><table role="table">
+<div class="table stack named"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Field</th><th scope="col" role="columnheader">What it is</th></tr></thead>
 <tbody role="rowgroup">${EVM_FIELDS.map(([name, what]) => html`<tr role="row"><td role="cell" data-label="Field"><code>${name}</code></td><td role="cell" data-label="What it is">${html([what] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
 </table></div>
@@ -536,7 +536,7 @@ export function findingCodesPage(): Page {
 <p>A finding is <code>info</code>, <code>warning</code>, <code>high</code> or <code>critical</code>, and the verdict follows the most severe one: <code>ok</code> with nothing above <code>info</code>, <code>warn</code> with a <code>warning</code> or a <code>high</code> finding, <code>block</code> with a <code>critical</code> one. An instruction the engine cannot explain, such as one of a program it has no description of, is a <code>critical</code> finding, so it blocks. A code that lists more than one severity takes the one the transaction calls for. <a href="/policy-check">The policy check</a> denies on a <code>high</code> or <code>critical</code> finding unless a switch of the policy permits it.</p>
 ${CODE_CHAINS.map(
     ([chain, id, name]) => html`<h2 id="${id}">${name}</h2>
-<div class="table stack"><table role="table">
+<div class="table stack named"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Code</th><th scope="col" role="columnheader">Severity</th><th scope="col" role="columnheader">Meaning</th></tr></thead>
 <tbody role="rowgroup">${codeRows(of(chain))}</tbody>
 </table></div>`,
