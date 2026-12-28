@@ -215,7 +215,7 @@ ${agentDiagram(denied.explanation.summary?.text ?? '', imitates)}
 <h2 id="reads">What the check reads</h2>
 <p>The check judges what the transaction does, not the fields it carries. It rests on the engine that explains transactions in the SignLens extension and for wallets:</p>
 <ul>
-<li><b>Reviewed descriptions of ${String(COVERAGE.programs)} Solana programs</b>, among them Jupiter, Kamino, Meteora, Raydium, Orca and Pump: <a href="/#works-with">the list</a>. On ${COVERAGE.date} they fully explained ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed (<a href="/coverage">the measurement</a>).</li>
+<li><b>Reviewed descriptions of ${String(COVERAGE.programs)} Solana programs</b>, among them Jupiter, Kamino, Meteora, Raydium, Orca and Pump: <a href="/supported#solana">the list</a>. On ${COVERAGE.date} they fully explained ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed (<a href="/coverage">the measurement</a>).</li>
 <li><b>Who receives what inside a program</b>: a swap's output, a deposit, a withdrawal, each with the bound the signed bytes guarantee: at most, at least, or exactly.</li>
 <li><b>Owners, not token accounts</b>: an account is the agent's, or a recipient's, when its address follows from that wallet's address and the token.</li>
 <li><b>The addresses lookup tables load</b>, which you send with the request, so that no account of the transaction goes unread.</li>

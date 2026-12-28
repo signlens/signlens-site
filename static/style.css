@@ -264,6 +264,10 @@ main.wide {
     max-width: 64rem;
 }
 
+.wide > p {
+    max-width: var(--measure);
+}
+
 .lead {
     font-size: 1.2rem;
     color: var(--text);

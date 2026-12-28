@@ -27,71 +27,6 @@ const TABLE: { on: string; slug: string; leaves: string; example: string; ethere
     { on: 'Uniswap, on Ethereum', slug: 'ethereum-uniswap-swap', leaves: '250 USDT', example: '/examples/ethereum', ethereum: true },
 ];
 
-const WORKS_WITH: [string, string][] = [
-    [
-        'Jupiter',
-        'Aggregator v6, Order Engine, Limit Order v2, recurring buys, Perpetuals, YOLO, Lend (Earn, Borrow, Flashloan), Lock, DAO staking and governance, Genie and merkle distributors, prediction market, Doves oracle',
-    ],
-    ['Kamino', 'Lend, Lending Vault, Liquidity, Farms, Limit Orders, Scope'],
-    ['Meteora', 'DLMM, DLMM Pro, DAMM v2, Dynamic Bonding Curve, Alpha Vault, Zap, liquidity distributor'],
-    ['Raydium', 'AMM v4, CPMM, CLMM, LaunchLab, router'],
-    ['Orca', 'Whirlpool'],
-    ['marginfi', 'Project 0'],
-    ['Pump', 'Pump.fun, PumpSwap, Pump Fees, Pump stables router'],
-    ['Stake pools', "SPL Stake Pool, which Jito's JitoSOL and many others run on"],
-    ['Marinade', 'liquid staking for mSOL'],
-    ['Jito', 'restaking vaults'],
-    ['MetaDAO', 'Futarchy, Conditional Vault'],
-    ['GMX', 'positions, triggers and swaps on GMX-Solana'],
-    ['Solana Mobile', 'SKR staking'],
-    ['Sol Incinerator', 'closing empty token accounts'],
-    ['Squads', 'v4 multisig (including decoding the transaction inside a proposal)'],
-    ['Drift', "only the handover of the protocol's admin, as in the April 2026 attack"],
-    [
-        'Aggregators and routers',
-        'DFlow, Titan, OKX DEX Router, 0x Settler, 1inch Fusion, LI.FI, Rango, Binance router and fee router, Kobayashi router, Liquid Mesh router, FLASHX router, GMGN routers, Ave router',
-    ],
-    ['Relay', 'bridge deposits and its forwarder'],
-    ['Lighthouse', 'the checks some wallets add to a transaction'],
-    [
-        "Solana's own programs",
-        'SOL transfers, tokens and Token-2022, associated token accounts, native staking, compute budget and fees, memos, lookup tables, program deploys and upgrades',
-    ],
-];
-
-/** What the extension explains on Ethereum and Base, as its README lists it. */
-const ETHEREUM: [string, string][] = [
-    ['Messages and sign-ins', 'a text, and a Sign-In with Ethereum message, its site checked against the page that asks'],
-    ['Permits', 'token permits, and Permit2 allowances and transfers'],
-    ['Orders and authorizations', 'UniswapX orders, Seaport orders, Safe transactions, and authorizations on Morpho'],
-    ['Sends and tokens', "a send of ETH; a token's or an NFT's transfer or approval; wrapping ETH into WETH and back"],
-    ['Uniswap', 'swaps through its routers, and liquidity in and out of v2, v3 and v4 pools'],
-    ['Aerodrome', 'on Base: swaps through its routers, and liquidity in and out of its pools'],
-    ['Aave', 'v3: its pool and its gateway for ETH; on Ethereum also v4, savings GHO, and leaving v2'],
-    [
-        'Morpho',
-        "supplying, withdrawing, borrowing and repaying through its app's contract; on Ethereum also called directly, and vaults of Steakhouse, Smokehouse, Sentora and Trezor",
-    ],
-    ['Savings', "on Ethereum: Sky's sUSDS, stUSDS and sDAI, Ethena's sUSDe, Spark, Fluid, USDD, sDOLA, Cap, and Compound's USDC market"],
-    ['Seaport', 'taking or cancelling an order'],
-    [
-        'Other swaps',
-        "1inch, KyberSwap, CoW Swap's orders that sell ETH, Transit, Metric, and ParaSwap at the pools of one exchange; on Ethereum also 0x, Curve, Sushi, OpenOcean, Fraxswap, SWFT, xyswap and zRouter",
-    ],
-    [
-        'Bridges and deposits',
-        "Relay, Across and Circle's USDC transfers; on Ethereum also the bridges of Base, Arbitrum and Robinhood Chain, USDT's own (USDT0 and Legacy Mesh), Celer, Gas.zip, THORChain, MAYAChain, Harbor and Aster",
-    ],
-    [
-        'Staking',
-        'on Ethereum: Lido with wstETH and its withdrawals, MetaMask pooled staking, Chorus One, Coinbase, Kiln, EigenLayer, Ethena, Convex, Zama, Spark, and deposits for a validator',
-    ],
-    ['Safe', 'on Ethereum: creating one, and changing its owners, approvals and modules'],
-    ['NFTs', "mints through OpenSea's SeaDrop; on Ethereum also Transient Labs' auctions, and loans on Gondi"],
-    ['Tokenized funds and privacy', "on Ethereum: Midas, Zama's confidential USDC, USDT and ZAMA, and making tokens private with Railgun"],
-    ['Votes and claims', 'on Ethereum: voting with UMA, and claims of several token distributions'],
-];
-
 export function homePage(): Page {
     const handover = load('token-account-handed-over').recording;
     const body = html`<section class="hero">
@@ -153,15 +88,10 @@ ${requestDiagram()}
 <p>The badge ${VERIFIED_BADGE} marks a token or an account SignLens knows by its address, not by the name it gives itself; "≤" an amount the program may take less of. <a href="/examples/">More examples</a>, from lending to multisig proposals, on Solana and <a href="/examples/ethereum">on Ethereum</a>.</p>
 </section>
 <section class="band">
-<h2 id="works-with">Works with</h2>
-<p>SignLens explains the programs below, whichever site calls them: a Jupiter swap reads the same on jup.ag as in another site's swap widget.</p>
-<dl class="works">${WORKS_WITH.map(([project, what]) => html`<div><dt>${project}</dt><dd>${what}</dd></div>`)}</dl>
-<p>A program not on the list is shown as unknown, and its transaction blocked.</p>
-<h3 id="ethereum">Ethereum, and early Base</h3>
-<p>SignLens explains the requests listed here, from the contracts it has reviewed, and the list is growing. In an Ethereum dapp, SignLens is in the wallet list beside MetaMask or Rabby, and explains each request before passing it, unchanged, to that wallet (<a href="/how-it-works#ethereum">how</a>).</p>
-<dl class="works">${ETHEREUM.map(([what, which]) => html`<div><dt>${what}</dt><dd>${which}</dd></div>`)}</dl>
-<p>A call SignLens has not reviewed, but whose app publishes its own description, is shown in the app's words with a warning. Everything else is shown and blocked.</p>
-<p>SignLens is not affiliated with any of these projects; their names are their owners' trademarks.</p>
+<h2 id="works-with">What it explains</h2>
+<p>SignLens explains ${String(COVERAGE.programs)} Solana programs, among them Jupiter, Kamino, Meteora, Raydium, Orca and Pump, whichever site calls them. A program it does not know is blocked.</p>
+<p id="ethereum">On Ethereum and, early, on Base it explains sends, approvals, permits and sign-ins, and Uniswap, Aave, Morpho and others.</p>
+<p><a href="/supported">The full list</a>.</p>
 </section>
 <section class="band">
 <h2 id="for-wallets">For wallets: the same engine, behind an API or in your wallet</h2>

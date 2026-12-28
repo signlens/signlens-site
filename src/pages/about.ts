@@ -38,7 +38,7 @@ ${requestDiagram()}
 <h2 id="ethereum">On Ethereum, and early on Base</h2>
 <p>SignLens appears in an Ethereum dapp's wallet list too, beside MetaMask or Rabby: it announces itself to dapps as wallets do (<a href="https://eips.ethereum.org/EIPS/eip-6963">EIP-6963</a>). Pick it there, and what the dapp asks to be signed is explained before it reaches your wallet, as on Solana, then passed on unchanged. Everything that does not sign, such as reading the chain, your accounts or switching chains, goes straight to your wallet.</p>
 <p>Requests go to the wallet chosen under "Pass Ethereum requests to" in the settings, which lists the Ethereum wallets of the page in the current tab. With none chosen, SignLens takes the wallet chosen for Solana if the page has it as an Ethereum wallet too (Backpack and Phantom are both), else the only Ethereum wallet the page has; with several, the first connect asks you which and keeps the answer. The window always says "Continue to" the wallet that will sign. If the wallet you chose for Solana is Phantom or Backpack and you sign on Ethereum with another wallet, such as MetaMask, choose that wallet under "Pass Ethereum requests to".</p>
-<p>For an upgradeable contract, SignLens checks which code it currently runs and blocks the call if that is not the code it reviewed. <a href="/#ethereum">What it explains on Ethereum and Base</a>.</p>
+<p>For an upgradeable contract, SignLens checks which code it currently runs and blocks the call if that is not the code it reviewed. <a href="/supported#ethereum">What it explains on Ethereum and Base</a>.</p>
 <h2>Watch-only mode</h2>
 <p>SignLens can also connect as any address you give it, with no wallet behind it: it explains what a dapp asks that address to sign, and refuses every request. Useful for checking a dapp before you connect a real wallet.</p>
 <h2 id="reading">Reading an explanation</h2>
@@ -212,7 +212,7 @@ const FAQ: { id: string; name: string; questions: [string, string, string | Html
             [
                 'chains',
                 'Which chains?',
-                html`Solana mainnet, Ethereum mainnet and, early, Base. On Ethereum and Base it explains the common requests: messages and sign-ins, permits, sends and approvals, orders, and swaps, lending and liquidity on the apps it has reviewed. <a href="/#ethereum">The list</a>.`,
+                html`Solana mainnet, Ethereum mainnet and, early, Base. On Ethereum and Base it explains the common requests: messages and sign-ins, permits, sends and approvals, orders, and swaps, lending and liquidity on the apps it has reviewed. <a href="/supported#ethereum">The list</a>.`,
             ],
             [
                 'language',

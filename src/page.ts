@@ -166,6 +166,7 @@ ${page.sources ? html`<h2>Sources</h2><ul class="sources">${page.sources.map(([l
 <div><h2>Browser extension</h2>
 <a href="/install">Install</a>
 <a href="/how-it-works">How it works</a>
+<a href="/supported">What it explains</a>
 <a href="/clear-signing">Clear signing on Solana</a>
 <a href="/compare">Compared with wallet previews</a>
 <a href="/faq">FAQ</a>

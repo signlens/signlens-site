@@ -18,6 +18,7 @@ import { examplePages } from './pages/examples.ts';
 import { homePage } from './pages/home.ts';
 import { incidentPages } from './pages/incidents.ts';
 import { installPage, notFoundPage, privacyPage, securityPage } from './pages/info.ts';
+import { supportedPage } from './pages/supported.ts';
 import { apiPage, enginePage, findingCodesPage, forWalletsPage, srfc39Page } from './pages/wallets.ts';
 import { warningPages } from './pages/warnings.ts';
 import { load, used } from './shown.ts';
@@ -32,6 +33,7 @@ export function pages(): Page[] {
         ...warningPages(),
         ...incidentPages(),
         howItWorksPage(),
+        supportedPage(),
         clearSigningPage(),
         comparePage(),
         coveragePage(),
@@ -139,6 +141,7 @@ The SignLens extension is free and open source. Dapps connect it like a wallet; 
 - It holds no keys and signs nothing.
 - It works in front of Phantom, Backpack, Solflare and other Solana wallets, in Chrome, Brave, Edge and Firefox on a computer, and explains requests on Ethereum too and, early, on Base.
 - It warns about what a balance preview cannot show: an account handed to a new owner, an unlimited approval, a signature that never expires, a lookalike address, a swap paid to someone else. A program it has no reviewed description of is blocked, not guessed at.
+- Which programs and apps it explains, by name: ${ORIGIN}/supported.md
 - Each release is built reproducibly and published with its checksums; the source is at ${REPOSITORY}
 - What the extension sends and what is kept: ${ORIGIN}/privacy.md
 
