@@ -1078,6 +1078,16 @@ details.full pre {
     line-height: 1.45;
 }
 
+/* A request or an answer folded away wraps as one on the page does. */
+main > details.full {
+    margin: 0.75rem 0;
+}
+
+main > details.full pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 figure.explanation figcaption {
     border-top: 1px solid var(--line);
     padding: 0.6rem 1rem;
