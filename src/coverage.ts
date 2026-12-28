@@ -59,3 +59,12 @@ export const ETHEREUM_COVERAGE = {
     unexplained: '987',
     unexplainedContracts: '555',
 } as const;
+
+// Other wallets that publish their rules, held against the same samples:
+// at most what each could show in words, read from its public code and
+// lists. Not a test of a wallet or a device.
+export const OTHER_WALLETS = {
+    date: '28 December 2026',
+    trezor: { solana: '18.6%', ethereum: '83.7%', apps: '17.8%', formats: '2,729', contracts: '585' },
+    ambire: { version: '7.3.2', ethereum: '89.6%', apps: '45.7%' },
+} as const;

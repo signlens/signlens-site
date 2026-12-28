@@ -2,7 +2,7 @@
 // sample anyone can fetch again, and the same sample held against Ledger's
 // catalog and against the display rules published on chain.
 
-import { COVERAGE as C, ETHEREUM_COVERAGE as E } from '../coverage.ts';
+import { COVERAGE as C, ETHEREUM_COVERAGE as E, OTHER_WALLETS as W } from '../coverage.ts';
 import { coverageChart } from '../diagrams.ts';
 import type { Html } from '../html.ts';
 import { html } from '../html.ts';
@@ -26,6 +26,8 @@ ${row('Where it runs', "In the wallet's app or extension: an API, or a library w
 }
 
 export function coveragePage(): Page {
+    const wallet = (name: string, solana: string, ethereum: string, apps: string): Html =>
+        html`<tr role="row"><td role="cell" data-label="">${name}</td><td role="cell" data-label="Solana">${solana}</td><td role="cell" data-label="Ethereum">${ethereum}</td><td role="cell" data-label="Ethereum: calls to apps' own functions">${apps}</td></tr>`;
     const body = html`<h1>Coverage: what share of transactions SignLens explains</h1>
 <p class="lead">On ${C.date}, SignLens fully explained ${C.explained} of ${C.sample} transactions that ordinary users signed on Solana mainnet: ${C.share}. Held against the same transactions, the programs Ledger's clear signing describes cover at most ${C.ledger.share}, and the display rules published on chain under sRFC 39 at most ${C.srfc39.share}. On <a href="#ethereum">Ethereum</a>, on ${E.date}, it fully explained ${E.explained} of ${E.sample}: ${E.share}. Both samples are on this page, so that anyone can check the figures.</p>
 ${coverageChart(false)}
@@ -78,6 +80,22 @@ ${comparisonTable()}
 <p>The rules were written down before the first transaction was fetched, and nothing was added to SignLens because of this sample. 81% of it is sends of ETH and the calls every token has, such as transfers and approvals, nearly all of them explained. Of the ${E.apps.sample} calls to apps' own functions, SignLens explains ${E.apps.explained}: ${E.apps.share}.</p>
 <p>A transaction counts as explained here when SignLens reads all of it from descriptions it has reviewed. One it shows only in the app's own words, or of which it reads what you give and not what comes back, carries a warning and does not count. The ${E.unexplained} it does not explain are calls of ${E.unexplainedContracts} contracts, none with more than 32 of them, and 18 creations of a contract. Messages, such as permits and orders, are not in the figure: they leave no transaction to sample.</p>
 <p><a href="${E.file}">The ${E.sample} transactions</a>, one to a line with its block. Measured on build <code>${E.build}</code> of the engine.</p>
+<h2 id="wallets">Compared with other wallets</h2>
+<p>Ledger is not the only wallet that shows what a call does in words. On ${W.date} we read the public code and lists of the wallets that publish theirs, and counted, on the same two samples, the transactions each has a rule for.</p>
+<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">In words</th><th scope="col" role="columnheader">Solana</th><th scope="col" role="columnheader">Ethereum</th><th scope="col" role="columnheader">Ethereum: calls to apps' own functions</th></tr></thead>
+<tbody role="rowgroup">
+${wallet('SignLens, fully explained', C.share, E.share, E.apps.share)}
+${wallet('Ledger, on the device', `${C.ledger.share} at most`, 'Not counted', 'Not counted')}
+${wallet('Trezor, on the device', `${W.trezor.solana} at most`, `${W.trezor.ethereum} at most`, `${W.trezor.apps} at most`)}
+${wallet('Ambire, in the browser', 'Not supported', `${W.ambire.ethereum} at most`, `${W.ambire.apps} at most`)}
+</tbody></table></div>
+<p>SignLens's figures are measured: the engine ran on every transaction, and one it could not read in full does not count. The others are upper bounds: a rule exists for the call, and whether the wallet showed it well was not tested. The last column says the most about apps, because sends, transfers and approvals are 81% of the Ethereum sample and every wallet here reads most of those. Ledger's list for Ethereum is not open to read, so no figure is given for it.</p>
+<ul>
+<li>Trezor shows app calls in words on its own screen since September 2026, on Ethereum, Base and other networks, from a public list built on <a href="/clear-signing">ERC-7730</a>: ${W.trezor.formats} functions of ${W.trezor.contracts} contracts on Ethereum. On Solana it knows Solana's own programs and no app.</li>
+<li>Ambire, a browser wallet for Ethereum and networks like it, has its own rules for about 40 apps and carries the ERC-7730 registry inside the app (version ${W.ambire.version}).</li>
+<li>Other wallets decode part of a call, show the names of a function and its arguments with raw values, or show a simulation of the result. Those are not counted here: raw values are not words, and a simulation says what would happen now, not what the signature allows.</li>
+</ul>
 <h2 id="check">Check it yourself</h2>
 <p><a href="${C.file}">The ${C.sample} signatures</a>, one to a line with the block each came from. Fetch any of them from a Solana node and ask <a href="/api">the API</a> about it: the answer's findings say what, if anything, was not read.</p>
 <p>The Solana figure is of the transactions of ${C.date}, on build <code>${C.build}</code> of the engine, which describes ${String(C.programs)} programs. A build is one state of the engine and its descriptions, and each gets a name when descriptions are added or corrected. <code>GET ${API}/v1/health</code> answers the build that is serving now, so a figure measured later can be told from this one; a page that names another build, as <a href="/finding-codes">the list of finding codes</a> does, names the one its own content was taken from. Programs change and new ones take over traffic within weeks, so a figure like this goes stale: earlier samples of about a thousand transactions gave 81% in October 2026 and 94% on 7 November, one of 9,940 gave 94.1% on 30 November, and this page is replaced when a new sample is measured.</p>`;
@@ -99,6 +117,9 @@ ${comparisonTable()}
                 'https://global.api.prd.ledger.com/cal/v1/solana_programs?output=id,chain_id,program_name,version&ref=branch:main',
             ],
             ['LedgerHQ/app-solana (public source of the Solana app)', 'https://github.com/LedgerHQ/app-solana'],
+            ["Trezor's public list of clear-signing descriptions", 'https://github.com/trezor/definitions'],
+            ['Trezor firmware (public source)', 'https://github.com/trezor/trezor-firmware'],
+            ["Ambire's rules for explaining a transaction (public source)", 'https://github.com/AmbireTech/ambire-common'],
             ['sRFC 39: Solana Clear Sign (draft)', 'https://github.com/solana-foundation/SRFCs/discussions/4'],
         ],
     };
