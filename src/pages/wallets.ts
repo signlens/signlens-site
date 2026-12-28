@@ -9,7 +9,6 @@ import { type Html, html } from '../html.ts';
 import type { Page } from '../page.ts';
 import { load } from '../shown.ts';
 import { API, CONTACT_EMAIL, REPOSITORY } from '../site.ts';
-import { comparisonTable } from './coverage.ts';
 
 /** When the section's pages were last rewritten. */
 const UPDATED = '2026-12-24';
@@ -252,10 +251,7 @@ ${coverageChart()}
 <li><b>A check for a wallet nobody reads for</b>: the same engine judges a Solana transaction against a policy the wallet's owner wrote, and answers allow or deny with reasons. <a href="/for-agents">SignLens for agents</a>.</li>
 </ul>
 <h2 id="srfc-39">What a display standard alone does not give</h2>
-<p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft format in which a Solana program may describe its own instructions. It is a format; SignLens is the reviewed descriptions of ${String(COVERAGE.programs)} programs, the routers that publish no interface read from the chain, and the checks that find an owner change, an unlimited approval or a swap paid to someone else. The three, measured on the same transactions:</p>
-${comparisonTable()}
-<p class="fine">Measured on ${COVERAGE.date}; Ledger's and sRFC 39's figures are upper bounds. <a href="/coverage">The method and the sample</a>.</p>
-<p><a href="/srfc-39">What a wallet gets from SignLens that sRFC 39 alone does not</a>, point by point.</p>
+<p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft format in which a Solana program may describe its own instructions. It is a format; SignLens is the reviewed descriptions of ${String(COVERAGE.programs)} programs, the routers that publish no interface read from the chain, and the checks that find an owner change, an unlimited approval or a swap paid to someone else. <a href="/srfc-39">What a wallet gets from SignLens that sRFC 39 alone does not</a>, point by point, with Ledger's clear signing beside the two.</p>
 <h2 id="ways">Two ways to use it</h2>
 <dl class="facts">
 <dt>The API</dt>
@@ -279,6 +275,22 @@ ${comparisonTable()}
         section: 'wallets',
         body,
     };
+}
+
+/** SignLens, Ledger and the standard side by side, on the page that says why the standard alone is not the same. */
+function comparisonTable(): Html {
+    const row = (what: string, signlens: string, ledger: string, srfc: string): Html =>
+        html`<tr role="row"><td role="cell" data-label="">${what}</td><td role="cell" data-label="SignLens">${signlens}</td><td role="cell" data-label="Ledger's clear signing">${ledger}</td><td role="cell" data-label="sRFC 39 alone">${srfc}</td></tr>`;
+    return html`<div class="table stack"><table role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"></th><th scope="col" role="columnheader">SignLens</th><th scope="col" role="columnheader">Ledger's clear signing</th><th scope="col" role="columnheader">sRFC 39 alone</th></tr></thead>
+<tbody role="rowgroup">
+${row(`Of ${COVERAGE.sample} ordinary users' transactions, ${COVERAGE.date}`, `${COVERAGE.share} fully explained`, `${COVERAGE.ledger.share} at most`, `${COVERAGE.srfc39.share} at most`)}
+${row('Where the descriptions come from', 'Written and reviewed by SignLens, tested on mainnet transactions', `Reviewed and signed by Ledger: ${COVERAGE.ledger.programs} programs`, "Each program's own authors; on chain for eight of Solana's own programs and eight others")}
+${row('Routers that publish no interface', 'Read from layouts worked out from the chain', 'Not listed', 'None')}
+${row("Names the user's own token accounts, and warns when a swap pays someone else's", 'Yes', 'Not found in its public code or list', 'Not part of the standard')}
+${row('Languages', 'English and Simplified Chinese, the Chinese reviewed by a native speaker; more are planned', 'English: one text for each label in its public list and app code, with no field for a language', "One text for each label, in its author's language; translation is not part of the standard")}
+${row('Where it runs', "In the wallet's app or extension: an API, or a library with no network access", "On a Ledger device, with Ledger's app", 'Wherever a wallet implements it')}
+</tbody></table></div>`;
 }
 
 export function srfc39Page(): Page {

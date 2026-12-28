@@ -9,30 +9,13 @@ import { html } from '../html.ts';
 import type { Page } from '../page.ts';
 import { API } from '../site.ts';
 
-/** The three-way comparison, shown here and on the home page. */
-export function comparisonTable(): Html {
-    const row = (what: string, signlens: string, ledger: string, srfc: string): Html =>
-        html`<tr role="row"><td role="cell" data-label="">${what}</td><td role="cell" data-label="SignLens">${signlens}</td><td role="cell" data-label="Ledger's clear signing">${ledger}</td><td role="cell" data-label="sRFC 39 alone">${srfc}</td></tr>`;
-    return html`<div class="table stack"><table role="table">
-<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"></th><th scope="col" role="columnheader">SignLens</th><th scope="col" role="columnheader">Ledger's clear signing</th><th scope="col" role="columnheader">sRFC 39 alone</th></tr></thead>
-<tbody role="rowgroup">
-${row(`Of ${C.sample} ordinary users' transactions, ${C.date}`, `${C.share} fully explained`, `${C.ledger.share} at most`, `${C.srfc39.share} at most`)}
-${row('Where the descriptions come from', 'Written and reviewed by SignLens, tested on mainnet transactions', `Reviewed and signed by Ledger: ${C.ledger.programs} programs`, "Each program's own authors; on chain for eight of Solana's own programs and eight others")}
-${row('Routers that publish no interface', 'Read from layouts worked out from the chain', 'Not listed', 'None')}
-${row("Names the user's own token accounts, and warns when a swap pays someone else's", 'Yes', 'Not found in its public code or list', 'Not part of the standard')}
-${row('Languages', 'English and Simplified Chinese, the Chinese reviewed by a native speaker; more are planned', 'English: one text for each label in its public list and app code, with no field for a language', "One text for each label, in its author's language; translation is not part of the standard")}
-${row('Where it runs', "In the wallet's app or extension: an API, or a library with no network access", "On a Ledger device, with Ledger's app", 'Wherever a wallet implements it')}
-</tbody></table></div>`;
-}
-
 export function coveragePage(): Page {
     const wallet = (name: string, solana: string, ethereum: string, apps: string): Html =>
         html`<tr role="row"><td role="cell" data-label="">${name}</td><td role="cell" data-label="Solana">${solana}</td><td role="cell" data-label="Ethereum">${ethereum}</td><td role="cell" data-label="Ethereum: calls to apps' own functions">${apps}</td></tr>`;
     const body = html`<h1>Coverage: what share of transactions SignLens explains</h1>
 <p class="lead">On ${C.date}, SignLens fully explained ${C.explained} of ${C.sample} transactions that ordinary users signed on Solana mainnet: ${C.share}. Held against the same transactions, the programs Ledger's clear signing describes cover at most ${C.ledger.share}, and the display rules published on chain under sRFC 39 at most ${C.srfc39.share}. On <a href="#ethereum">Ethereum</a>, on ${E.date}, it fully explained ${E.explained} of ${E.sample}: ${E.share}. Both samples are on this page, so that anyone can check the figures.</p>
 ${coverageChart(false)}
-${comparisonTable()}
-<p class="fine">The sources and the limits of each figure are below. Ledger's and sRFC 39's are upper bounds.</p>
+<p class="fine">The sources and the limits of each figure are below. Ledger's and sRFC 39's are upper bounds. <a href="/srfc-39">The three side by side</a>, in more than their figures.</p>
 <h2 id="result">The result</h2>
 <div class="table stack"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Of ${C.sample} transactions</th><th scope="col" role="columnheader">Fully explained</th></tr></thead>
