@@ -214,7 +214,8 @@ ${i.body}`;
 function indexPage(): Page {
     const body = html`<h1>Attacks that needed a signature</h1>
 <p class="lead">Some of the costliest attacks on Solana and Ethereum did not break a program or steal a key: they got someone to sign. Here are their transactions, as SignLens reads them, and what that does and does not prove.</p>
-<ul class="cards">${INCIDENTS.map((i) => html`<li><h2><a href="/incidents/${i.slug}">${i.name}</a></h2><p>${i.gist}</p></li>`)}</ul>`;
+<ul class="cards">${INCIDENTS.map((i) => html`<li><h2><a href="/incidents/${i.slug}">${i.name}</a></h2><p>${i.gist}</p></li>`)}</ul>
+<p>Already signed something you regret? <a href="/faq#signed">What you can still do</a>.</p>`;
     return {
         path: '/incidents/',
         title: 'Solana and Ethereum attacks that needed a signature | SignLens',

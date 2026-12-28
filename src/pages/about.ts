@@ -287,6 +287,11 @@ const FAQ: { id: string; name: string; questions: [string, string, string | Html
                 html`It reads each transaction before your wallet signs it. Changing the owner of your account is flagged as critical and blocks the request; an unlimited approval is a High finding, which makes <a href="/how-it-works#severity">the verdict</a> Warning; and a custom drainer program is blocked as unknown because SignLens has no reviewed description of it (as in <a href="/incidents/owner-change-phishing-2025">the November 2025 case</a>). It cannot help when a seed phrase or a key is stolen, which needs no signature, or when the computer itself is compromised.`,
             ],
             [
+                'signed',
+                'I think I signed something bad. What now?',
+                'SignLens reads a request before you sign it; it cannot undo one already sent. If you typed your seed phrase anywhere, move what is left to a new wallet made from a new phrase. If you signed an approval, revoke it in your wallet or a tool you already trust. If an account changed owner, only the new owner controls it. Ignore anyone who offers to recover the funds for a fee.',
+            ],
+            [
                 'unknown',
                 'What happens with a program SignLens does not know?',
                 html`It is shown as unknown, and the request is <a href="/warnings/unknown-program">blocked by default</a>. You can still choose "Continue anyway". A block means SignLens cannot vouch for the program, not that the dapp is malicious.`,

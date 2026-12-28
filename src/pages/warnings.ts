@@ -282,6 +282,7 @@ function indexPage(): Page {
     const body = html`<h1>What SignLens warns about</h1>
 <p class="lead">Some of the worst transactions take nothing when you sign them: they hand over the right to take it later, and a preview of balance changes shows nothing. SignLens reads the transaction itself and names the danger right under the verdict.</p>
 <ul class="cards">${WARNINGS.map((w) => html`<li><h2><a href="/warnings/${w.slug}">${w.name}</a></h2><p>${w.gist}</p></li>`)}</ul>
+<p>Already signed something you regret? <a href="/faq#signed">What you can still do</a>.</p>
 <h2 id="all">What it warns about, by kind</h2>
 <p>SignLens has ${String(warningCodes())} findings that can warn about or block a request on Solana, Ethereum and Base. These are the main kinds. Developers: <a href="/finding-codes">the full list</a> has every code.</p>
 <div class="table stack"><table role="table">
