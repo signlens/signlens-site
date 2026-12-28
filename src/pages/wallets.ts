@@ -426,9 +426,15 @@ export function apiPage(): Page {
 <tr role="row"><td role="cell" data-label="Endpoint"><a href="#status"><code>GET /v1/health</code></a></td><td role="cell" data-label="Send"></td><td role="cell" data-label="Get">The engine and the build that is serving</td></tr>
 </tbody></table></div>
 <p>The base address is <code>${API}</code>.</p>
+<ul class="contents">
+<li><a href="#explain">The requests</a><ul><li><a href="#explain">Explain a Solana transaction</a></li><li><a href="#token-accounts">Token accounts you read</a></li><li><a href="#ethereum">Explain an Ethereum or Base request</a></li></ul></li>
+<li><a href="#answer">The answers</a><ul><li><a href="#answer">The answer</a></li><li><a href="#types">The document's types</a></li></ul></li>
+<li><a href="#limits">Using it</a><ul><li><a href="#limits">Limits</a></li><li><a href="#errors">Errors</a></li><li><a href="#status">What is running</a></li><li><a href="#kept">What is kept</a></li></ul></li>
+</ul>
 <h2 id="explain">Explain a Solana transaction</h2>
 <p><code>POST ${API}/v2/explain</code>, with a JSON body and <code>Content-Type: application/json</code>:</p>
 <pre tabindex="0" aria-label="The request">${curl()}</pre>
+<p><a href="#answer">What it answers</a>. The request's fields:</p>
 <div class="table stack named"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Field</th><th scope="col" role="columnheader">What it is</th></tr></thead>
 <tbody role="rowgroup">${FIELDS.map(([name, what]) => html`<tr role="row"><td role="cell" data-label="Field"><code>${name}</code></td><td role="cell" data-label="What it is">${html([what] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
@@ -480,8 +486,9 @@ export function apiPage(): Page {
 <dt>Everything else</dt><dd>Answered <code>200</code> with a verdict of <code>block</code>, or of <code>warn</code> for a call shown in the words its app publishes for it. A method that signs or sends nothing is an error with <code>400</code>.</dd>
 </dl>
 <h2 id="answer">The answer</h2>
-<p>A document with <code>"schema": "signlens-explanation/2"</code>:</p>
+<p>A document with <code>"schema": "signlens-explanation/2"</code>, cut down here to its first fields:</p>
 <pre tabindex="0" aria-label="The answer">${answer()}</pre>
+<details class="full"><summary>The whole answer to the Solana request above</summary><pre tabindex="0" aria-label="The whole answer">${wholeAnswer()}</pre></details>
 <dl class="facts">
 <dt><code>verdict</code></dt><dd><code>ok</code>, <code>warn</code> or <code>block</code>, from the most severe finding: <code>ok</code> with nothing above <code>info</code>, <code>warn</code> with a <code>warning</code> or a <code>high</code> finding, <code>block</code> with a <code>critical</code> one. An instruction the engine cannot explain, such as one of a program it has no description of, is a <code>critical</code> finding.</dd>
 <dt><code>summary</code></dt><dd>One line saying what the transaction does.</dd>
@@ -492,20 +499,6 @@ export function apiPage(): Page {
 <dt><code>raw.digest</code></dt><dd>The SHA-256 of the message that was explained, to check that the answer is about the bytes you sent.</dd>
 </dl>
 <p>Each message has its <code>text</code> and its <code>parts</code>, in which an amount, a token or an address is a value of its own, so that a wallet can draw it its own way.</p>
-<h3 id="types">The document's types</h3>
-<p>Everything a renderer has to handle in <code>signlens-explanation/2</code>. A <b>message</b> is <code>{id, parts, text}</code>: <code>id</code> names it, or is <code>null</code>; <code>text</code> is the parts joined. A <b>value</b>, an effect, a section's <code>kind</code> and a lifetime are <code>{"type": "…", "value": …}</code>, with no <code>value</code> where the type carries none. An <b>address</b> and an <b>amount</b> are the objects of the value table, wherever a field holds one. A <code>trust</code> or a <code>label_trust</code> is <code>"fact"</code>, <code>"verified"</code> or <code>"claimed"</code>. A field that has nothing is <code>null</code>.</p>
-<h4 id="types-document">The document</h4>
-${pairs('Field', 'What it holds', DOCUMENT)}
-<h4 id="types-parts">A message's parts</h4>
-${pairs('Part', 'What it is', PARTS)}
-<h4 id="types-values">Values</h4>
-${pairs('Type', 'Its value', VALUES)}
-<h4 id="types-effects">Effects</h4>
-${pairs('Type', 'Its value', EFFECTS)}
-<h4 id="types-sections">Sections</h4>
-${pairs('Type', 'What it holds', SECTIONS)}
-<p>The name <code>signlens-explanation/2</code> changes only when the shape changes incompatibly. A new <code>type</code>, a new optional field and a new finding code come under the same name: keep a default for a <code>type</code> you do not know, which an effect's <code>message</code> and a part's <code>text</code> give you, and draw a finding you do not know by its <code>severity</code>. Code that decides something keys on a finding's <code>code</code> or a message's <code>id</code>, never on the words, which change with the language.</p>
-<details class="full"><summary>The whole answer to this request</summary><pre tabindex="0" aria-label="The whole answer">${wholeAnswer()}</pre></details>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Ten explanations a minute for each client IP address, Solana and Ethereum together. Past that the answer is <code>429</code> with <code>Retry-After</code>. On a <code>429</code> or a <code>503</code>, wait the seconds <code>Retry-After</code> names, then send the same request again: a <code>429</code> names the wait until the limit admits the next request, a <code>503</code> names one second. Until an answer comes the client has no explanation. For more, write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
@@ -519,6 +512,19 @@ ${pairs('Type', 'What it holds', SECTIONS)}
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Status</th><th scope="col" role="columnheader">Code</th><th scope="col" role="columnheader">When</th></tr></thead>
 <tbody role="rowgroup">${ERRORS.map(([status, code, when]) => html`<tr role="row"><td role="cell" data-label="Status">${status}</td><td role="cell" data-label="Code"><code>${code}</code></td><td role="cell" data-label="When">${html([when] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
 </table></div>
+<h2 id="types">The document's types</h2>
+<p>Everything a renderer has to handle in <code>signlens-explanation/2</code>. A <b>message</b> is <code>{id, parts, text}</code>: <code>id</code> names it, or is <code>null</code>; <code>text</code> is the parts joined. A <b>value</b>, an effect, a section's <code>kind</code> and a lifetime are <code>{"type": "…", "value": …}</code>, with no <code>value</code> where the type carries none. An <b>address</b> and an <b>amount</b> are the objects of the value table, wherever a field holds one. A <code>trust</code> or a <code>label_trust</code> is <code>"fact"</code>, <code>"verified"</code> or <code>"claimed"</code>. A field that has nothing is <code>null</code>.</p>
+<h3 id="types-document">The document</h3>
+${pairs('Field', 'What it holds', DOCUMENT)}
+<h3 id="types-parts">A message's parts</h3>
+${pairs('Part', 'What it is', PARTS)}
+<h3 id="types-values">Values</h3>
+${pairs('Type', 'Its value', VALUES)}
+<h3 id="types-effects">Effects</h3>
+${pairs('Type', 'Its value', EFFECTS)}
+<h3 id="types-sections">Sections</h3>
+${pairs('Type', 'What it holds', SECTIONS)}
+<p>The name <code>signlens-explanation/2</code> changes only when the shape changes incompatibly. A new <code>type</code>, a new optional field and a new finding code come under the same name: keep a default for a <code>type</code> you do not know, which an effect's <code>message</code> and a part's <code>text</code> give you, and draw a finding you do not know by its <code>severity</code>. Code that decides something keys on a finding's <code>code</code> or a message's <code>id</code>, never on the words, which change with the language.</p>
 <h2 id="status">What is running</h2>
 <p><code>GET ${API}/v1/health</code> answers the engine's version, the build, how many programs its descriptions cover and the languages it carries.</p>
 <h2 id="kept">What is kept</h2>
