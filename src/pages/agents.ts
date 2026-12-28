@@ -193,8 +193,9 @@ export function forAgentsPage(): Page {
     const imitates = denied.reasons.find((reason) => reason.rule === 'recipients')?.code;
     if (typeof imitates !== 'string') throw new Error('agents: the example is no longer denied for its recipient');
     const body = html`<h1>SignLens for agents</h1>
-<p class="lead">SignLens checks a Solana transaction that an AI agent is about to sign against a policy the wallet's owner wrote, and answers allow or deny, with the reasons. It reads the transaction as it reads one for a person: every instruction decoded, who receives what, and which accounts are the agent's own. Your agent's code acts on the answer: it signs on allow and stops on deny. The check is one request to an API, open to try with no key. The policy travels with each request: the API keeps neither it nor the transaction, and holds no key of the wallet's.</p>
+<p class="lead">Before an AI agent signs a Solana transaction, SignLens checks it against a policy the wallet's owner wrote and answers allow or deny, with the reasons. Your code signs on allow and stops on deny. One request to an API, open to try with no key.</p>
 ${agentDiagram(denied.explanation.summary?.text ?? '', imitates)}
+<p>The API keeps neither the policy nor the transaction, and holds no key of the wallet's.</p>
 <h2 id="policy">What the owner says in a policy</h2>
 <p>An agent signs with nobody reading the wallet's window. Its owner says beforehand what it may do, in a small JSON document that travels with each request:</p>
 <ul>
@@ -205,12 +206,12 @@ ${agentDiagram(denied.explanation.summary?.text ?? '', imitates)}
 <li><b>How much slippage</b> a swap may state, and how much it may tip Jito.</li>
 </ul>
 <p><a href="/policy-check#policy">Every field of the policy</a>.</p>
-<h2 id="example">An example</h2>
-<p>This policy lets an agent send up to 1 SOL in a transaction, to one recipient. The transaction it is asked about sends 0.1 SOL to an address that shares its first and last four characters with that recipient and is a different address: <a href="/warnings/address-poisoning">address poisoning</a>.</p>
+<h2 id="try">Try it</h2>
+<p>Open to try with no key, at ten requests a minute for each client IP address. This policy lets an agent send up to 1 SOL in a transaction, to one recipient. The transaction it is asked about sends 0.1 SOL to an address that shares its first and last four characters with that recipient and is a different address: <a href="/warnings/address-poisoning">address poisoning</a>.</p>
 <pre tabindex="0" aria-label="The request">${curl(DENIED)}</pre>
 <p>The answer, with its explanation cut down to the verdict and the summary:</p>
 <pre tabindex="0" aria-label="The answer">${answerOf(DENIED)}</pre>
-<p>The decision is <code>${denied.decision}</code>, and <code>decision</code> is the field your code acts on. The explanation's <code>verdict</code> is what SignLens would tell a person reading the window: here <code>${denied.explanation.verdict}</code>, a finding to read before approving. An agent's wallet has nobody to read it, so the check turns it into a decision: a verdict of <code>block</code> always denies, a high or critical finding denies unless a switch of the policy permits it, and a transaction with a verdict of <code>ok</code> is still denied when it breaks one of the policy's rules. Each reason has a stable <code>code</code>, the <code>rule</code> of the policy it comes from, and what in the transaction caused it. The <code>explanation</code> is the whole document SignLens gives for the transaction, the same one <a href="/api#answer">a wallet shows a person</a>, so a log of the agent's decisions can say in words what was refused. The <code>policy.hash</code> identifies the policy that was judged, so the owner can tell that it was theirs.</p>
+<p>The decision is <code>${denied.decision}</code>, and <code>decision</code> is the field your code acts on. The explanation's <code>verdict</code> is what SignLens would tell a person reading the window: here <code>${denied.explanation.verdict}</code>, a finding to read before approving. An agent's wallet has nobody to read it, so the check turns it into a decision: a verdict of <code>block</code> always denies, a high or critical finding denies unless a switch of the policy permits it, and a transaction with a verdict of <code>ok</code> is still denied when it breaks one of the policy's rules. Each reason has a stable <code>code</code> (<code>finding.high</code> points at a finding of the explanation, which has <a href="/finding-codes">a code of its own</a>), the <code>rule</code> of the policy it comes from, and what in the transaction caused it. The <code>explanation</code> is the whole document SignLens gives for the transaction, the same one <a href="/api#answer">a wallet shows a person</a>, so a log of the agent's decisions can say in words what was refused. The <code>policy.hash</code> identifies the policy that was judged, so the owner can tell that it was theirs.</p>
 <p>A swap on Jupiter that stays inside its policy is <a href="/policy-check#allowed">allowed</a>.</p>
 <h2 id="reads">What the check reads</h2>
 <p>The check judges what the transaction does, not the fields it carries. It rests on the engine that explains transactions in the SignLens extension and for wallets:</p>
@@ -221,17 +222,16 @@ ${agentDiagram(denied.explanation.summary?.text ?? '', imitates)}
 <li><b>The addresses lookup tables load</b>, which you send with the request, so that no account of the transaction goes unread.</li>
 <li><b>The findings</b>: an <a href="/warnings/token-account-owner-change">account given away</a>, an <a href="/warnings/unlimited-token-approval">unlimited approval</a>, a <a href="/warnings/durable-nonce">signature that never expires</a>, a <a href="/warnings/address-poisoning">lookalike</a> of a recipient, a <a href="/warnings/swap-output-elsewhere">swap paid to someone else</a>.</li>
 </ul>
-<p>The decision is reproducible: the same transaction and the same policy give the same answer, and every reason points at the effect or the finding it rests on.</p>
-<h2 id="try">Try it</h2>
-<p>Paste the request above into a shell. The check answers at <code>POST ${API}/v2/check</code>, open to try with no key, at ten requests a minute for each client IP address. Call it from the code that holds the agent's key, before it signs:</p>
+<p>The decision is reproducible: the same request gives the same answer from the same build of the engine, and every reason points at what it rests on.</p>
+<h2 id="integrate">Put it before the signature</h2>
+<p>The check answers at <code>POST ${API}/v2/check</code>. Call it just before the signature: from the code that signs, or, when a wallet provider holds the agent's key, from the code that asks the provider for one.</p>
 <ol>
 <li>Build the transaction as you do now, and read the addresses its lookup tables load from your RPC.</li>
 <li>Send it with the owner's policy.</li>
 <li>Sign when the <code>decision</code> is <code>allow</code>. On <code>deny</code>, on anything but a <code>200</code>, and when the request times out or cannot reach the API, do not sign; the reasons of a deny say what to tell the owner.</li>
 </ol>
+<p id="where">Keep that code, and the policy the owner writes, in a service of your own that the model cannot change. The <code>policy.hash</code> in each answer says which policy was judged.</p>
 <p><a href="/policy-check">The reference</a> has the request's fields, the policy, the answer, every rule and its reason codes.</p>
-<h2 id="where">Where the call sits</h2>
-<p>Just before the signature: in the code that signs, or, when a wallet provider holds the agent's key, in the code that asks the provider for one. Keep that code, and the policy the owner writes, in a service of your own that the model cannot change. The <code>policy.hash</code> in each answer says which policy was judged.</p>
 <h2 id="contact">Talk to us</h2>
 <p>Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> about a program your agent needs or how the check fits your wallet. For production, an agent team gets a dedicated API, with limits and availability by agreement.</p>`;
     return {
