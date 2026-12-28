@@ -8,7 +8,7 @@ import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { asked, usedRequests } from './asked.ts';
 import { findingCodesDocument } from './codes.ts';
-import { COVERAGE, ETHEREUM_COVERAGE, PROGRAMS } from './coverage.ts';
+import { COVERAGE, ETHEREUM_COVERAGE, OTHER_WALLETS, PROGRAMS } from './coverage.ts';
 import { markdown } from './markdown.ts';
 import { fileFor, markdownFor, type Page, render, type Section } from './page.ts';
 import { clearSigningPage, comparePage, faqPage, howItWorksPage } from './pages/about.ts';
@@ -153,6 +153,7 @@ SignLens is a clear-signing engine a wallet integrates: the wallet sends what th
 
 - What a wallet integrates: one request. POST ${API}/v2/explain with the transaction in base64 and the user's addresses, or POST ${API}/v2/explain/evm with an Ethereum or Base wallet request. The answer is a JSON document, \`signlens-explanation/2\`: a verdict (ok, warn or block), a summary, findings with stable codes and severities, and each effect as a sentence with its amounts and addresses as values, in English or Simplified Chinese.
 - Is it replaceable by implementing sRFC 39? sRFC 39 is a draft format for programs to describe their own instructions. It is not the descriptions: on ${c.srfc39.read} its display rules were published on chain for eight of Solana's own programs and eight others, and for none of Jupiter, Kamino, Orca, Raydium, Meteora or Pump. A wallet that implements the format has a reader, and descriptions for ${c.srfc39.share} of what ordinary users signed, at most; SignLens fully explains ${c.share} of the same transactions.
+- And by ERC-7730, on Ethereum? It is a format too, with a public registry of descriptions. Of ${ETHEREUM_COVERAGE.apps.sample} calls ordinary wallets made to apps' own functions on Ethereum, everything in that registry on ${OTHER_WALLETS.erc7730.read} covers at most ${OTHER_WALLETS.erc7730.apps}; SignLens fully explained ${ETHEREUM_COVERAGE.apps.share}. Counted on the same transactions: ${ORIGIN}/coverage#wallets
 - Many routers that carry ordinary users' trades publish no interface and will never describe themselves. SignLens reads them from layouts worked out from the chain and checked against what their transactions moved.
 - A program's own description is its author's word. SignLens's descriptions are reviewed, dated and tested against mainnet transactions; an unknown program is blocked, not guessed at.
 - Display rules name an instruction. They do not find an owner change, an unlimited approval, a signature that never expires, a swap paid to someone else or a lookalike address. SignLens does.

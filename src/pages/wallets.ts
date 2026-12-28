@@ -3,7 +3,7 @@
 
 import { asked } from '../asked.ts';
 import { type Chain, type FindingCode, findingCodes } from '../codes.ts';
-import { COVERAGE, ETHEREUM_COVERAGE, measuredOrEdited, PROGRAMS } from '../coverage.ts';
+import { COVERAGE, ETHEREUM_COVERAGE, measuredOrEdited, OTHER_WALLETS, PROGRAMS } from '../coverage.ts';
 import { coverageChart, walletDiagram } from '../diagrams.ts';
 import { type Html, html } from '../html.ts';
 import type { Page } from '../page.ts';
@@ -270,6 +270,7 @@ ${coverageChart()}
 </ul>
 <h2 id="srfc-39">What a display standard alone does not give</h2>
 <p><a href="/clear-signing#srfc-39">sRFC 39</a> is a draft format in which a Solana program may describe its own instructions. It is a format; SignLens is the reviewed descriptions of ${String(PROGRAMS)} programs, the routers that publish no interface read from the chain, and the checks that find an owner change, an unlimited approval or a swap paid to someone else. <a href="/srfc-39">What a wallet gets from SignLens that sRFC 39 alone does not</a>, point by point, with Ledger's clear signing beside the two.</p>
+<p><a href="/clear-signing#srfc-39">ERC-7730</a> is the same idea on Ethereum: a format, and a public registry of the descriptions written in it so far. On the ${ETHEREUM_COVERAGE.apps.sample} calls to apps' own functions in our Ethereum sample, everything in that registry covers at most ${OTHER_WALLETS.erc7730.apps}; SignLens fully explained ${ETHEREUM_COVERAGE.apps.share}: <a href="/coverage#wallets">counted on the same transactions</a>.</p>
 <h2 id="hardware">Hardware wallets</h2>
 <p>A hardware wallet is a device and the app that talks to it. SignLens works in the app: on the desktop, the phone or the browser extension, it explains the transaction before the app sends it to the device, through the API or with the engine built in. That is where most of the reading happens today, since a device's screen has room for a few lines. SignLens does not run on a device's own chip.</p>
 <p>The extension already works this way in front of any wallet, a hardware wallet's browser extension included: <a href="/faq#ledger">with a Ledger or another hardware wallet</a>.</p>
