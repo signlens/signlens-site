@@ -1,3 +1,6 @@
+/** The Solana programs the live engine describes now, as its `/v1/health` counts them: 28 December 2026, build 9d2222e4. The measurement below keeps its own count. */
+export const PROGRAMS = 71;
+
 // The measurement the site's coverage claims rest on: one dated sample of
 // mainnet, the engine build it was measured on, and Ledger's catalog as
 // fetched that day. Change these together, from a new measurement only.

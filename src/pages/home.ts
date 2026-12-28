@@ -1,6 +1,6 @@
 // The home page: what SignLens is, in the first sentence, then the proof.
 
-import { COVERAGE, ETHEREUM_COVERAGE, measuredOrEdited } from '../coverage.ts';
+import { COVERAGE, ETHEREUM_COVERAGE, measuredOrEdited, PROGRAMS } from '../coverage.ts';
 import { requestDiagram } from '../diagrams.ts';
 import { findingLine, summaryHtml, VERIFIED_BADGE, verdictCard } from '../explanation.ts';
 import { html } from '../html.ts';
@@ -75,7 +75,7 @@ ${requestDiagram()}
 </section>
 <section class="band">
 <h2 id="works-with">What it explains</h2>
-<p>SignLens explains ${String(COVERAGE.programs)} Solana programs, among them Jupiter, Kamino, Meteora, Raydium, Orca and Pump, whichever site calls them. A program it does not know is blocked.</p>
+<p>SignLens explains ${String(PROGRAMS)} Solana programs, among them Jupiter, Kamino, Meteora, Raydium, Orca and Pump, whichever site calls them. A program it does not know is blocked.</p>
 <p id="ethereum">On Ethereum and, early, on Base it explains sends, approvals, permits and sign-ins, and Uniswap, Aave, Morpho and others.</p>
 <p><a href="/supported">The full list</a>.</p>
 </section>

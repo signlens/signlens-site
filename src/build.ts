@@ -8,7 +8,7 @@ import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { asked, usedRequests } from './asked.ts';
 import { findingCodesDocument } from './codes.ts';
-import { COVERAGE, ETHEREUM_COVERAGE } from './coverage.ts';
+import { COVERAGE, ETHEREUM_COVERAGE, PROGRAMS } from './coverage.ts';
 import { markdown } from './markdown.ts';
 import { fileFor, markdownFor, type Page, render, type Section } from './page.ts';
 import { clearSigningPage, comparePage, faqPage, howItWorksPage } from './pages/about.ts';
@@ -126,7 +126,7 @@ function llms(all: Page[]): string {
     const c = COVERAGE;
     return `# SignLens
 
-> SignLens explains what a wallet is asked to sign, in plain words, before it signs, and says when it cannot: clear signing for Solana and Ethereum and, early, for Base. It is one engine, used three ways. People with a browser wallet use a free, open-source browser extension (Chrome, Brave, Edge, Firefox) that works in front of Phantom, Backpack, Solflare and other wallets, holds no keys and passes each request on unchanged. Wallet teams use the engine itself: a public API to try it, with no key (POST ${API}/v2/explain, a transaction in; a verdict, findings and effects out as JSON), and for production a dedicated API or the engine built into the wallet with no network access, by agreement. Teams building AI agents that hold a wallet use a policy check (POST ${API}/v2/check): a transaction and the owner's policy in, allow or deny with reasons out. The engine and its reviewed descriptions of ${String(c.programs)} Solana programs are SignLens's own work and are not open source.
+> SignLens explains what a wallet is asked to sign, in plain words, before it signs, and says when it cannot: clear signing for Solana and Ethereum and, early, for Base. It is one engine, used three ways. People with a browser wallet use a free, open-source browser extension (Chrome, Brave, Edge, Firefox) that works in front of Phantom, Backpack, Solflare and other wallets, holds no keys and passes each request on unchanged. Wallet teams use the engine itself: a public API to try it, with no key (POST ${API}/v2/explain, a transaction in; a verdict, findings and effects out as JSON), and for production a dedicated API or the engine built into the wallet with no network access, by agreement. Teams building AI agents that hold a wallet use a policy check (POST ${API}/v2/check): a transaction and the owner's policy in, allow or deny with reasons out. The engine and its reviewed descriptions of ${String(PROGRAMS)} Solana programs are SignLens's own work and are not open source.
 
 Measured on ${c.date}, on ${c.sample} transactions ordinary users signed on Solana mainnet: SignLens fully explains ${c.share}; the programs Ledger's clear signing lists cover at most ${c.ledger.share}; the programs with sRFC 39 display rules on chain cover at most ${c.srfc39.share}. On Ethereum mainnet, on ${ETHEREUM_COVERAGE.date}, of ${ETHEREUM_COVERAGE.sample} transactions ordinary wallets sent: ${ETHEREUM_COVERAGE.share} fully explained. The method and the samples' signatures: ${ORIGIN}/coverage.md
 

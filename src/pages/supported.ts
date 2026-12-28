@@ -1,5 +1,5 @@
 // /supported: every program and app SignLens explains, by name.
-import { COVERAGE, measuredOrEdited } from '../coverage.ts';
+import { measuredOrEdited, PROGRAMS } from '../coverage.ts';
 import { html } from '../html.ts';
 import type { Page } from '../page.ts';
 
@@ -9,7 +9,7 @@ const WORKS_WITH: [string, string][] = [
         'Aggregator v6, Order Engine, Limit Order v2, recurring buys, Perpetuals, YOLO, Lend (Earn, Borrow, Flashloan), Lock, DAO staking and governance, Genie and merkle distributors, prediction market, Doves oracle',
     ],
     ['Kamino', 'Lend, Lending Vault, Liquidity, Farms, Limit Orders, Scope'],
-    ['Meteora', 'DLMM, DLMM Pro, DAMM v2, Dynamic Bonding Curve, Alpha Vault, Zap, liquidity distributor'],
+    ['Meteora', 'DLMM, DLMM Pro, DAMM v1 and v2, Dynamic Bonding Curve, Alpha Vault, Zap, liquidity distributor'],
     ['Raydium', 'AMM v4, CPMM, CLMM, LaunchLab, router'],
     ['Orca', 'Whirlpool'],
     ['marginfi', 'Project 0'],
@@ -70,7 +70,7 @@ const ETHEREUM: [string, string][] = [
 
 export function supportedPage(): Page {
     const body = html`<h1>What SignLens explains</h1>
-<p class="lead">SignLens has reviewed descriptions of ${String(COVERAGE.programs)} programs on Solana, and explains the requests listed below on <a href="#ethereum">Ethereum and, early, on Base</a>. It explains a program whichever site calls it: a Jupiter swap reads the same on jup.ag as in another site's swap widget.</p>
+<p class="lead">SignLens has reviewed descriptions of ${String(PROGRAMS)} programs on Solana, and explains the requests listed below on <a href="#ethereum">Ethereum and, early, on Base</a>. It explains a program whichever site calls it: a Jupiter swap reads the same on jup.ag as in another site's swap widget.</p>
 <h2 id="solana">On Solana</h2>
 <dl class="works">${WORKS_WITH.map(([project, what]) => html`<div><dt>${project}</dt><dd>${what}</dd></div>`)}</dl>
 <p>A program not on the list is shown as unknown, and its transaction <a href="/warnings/unknown-program">blocked</a>.</p>
