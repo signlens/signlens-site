@@ -158,7 +158,7 @@ ${shown('owner-change-phishing')}
         slug: 'blind-signing',
         published: '2026-10-25',
         name: 'Blind signing: Bybit, Radiant, WazirX',
-        title: 'Blind signing: what the Bybit, Radiant and WazirX signers saw',
+        title: 'Blind signing: what Bybit, Radiant and WazirX signers saw',
         description:
             'Three well-known hacks of 2024 and 2025 were signatures on transactions the signers could not read. What clear signing changes, and what it cannot.',
         h1: 'Blind signing: what the signers saw, and what they signed',
@@ -213,7 +213,7 @@ function indexPage(): Page {
 <p>Already signed something you regret? <a href="/faq#signed">What you can still do</a>.</p>`;
     return {
         path: '/incidents/',
-        title: 'Solana and Ethereum attacks that needed a signature | SignLens',
+        title: 'Solana and Ethereum attacks that were signed | SignLens',
         description:
             'The Bybit theft, the Drift takeover and owner-change phishing: what the victims signed, as SignLens reads it, and the limits of that.',
         updated: '2026-12-23',

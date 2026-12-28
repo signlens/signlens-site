@@ -55,7 +55,7 @@ export function pages(): Page[] {
 function check(all: Page[]): void {
     const titles = new Set<string>();
     for (const page of all) {
-        if (page.title.length > 65) throw new Error(`${page.path}: the title is ${page.title.length} characters`);
+        if (page.title.length > 60) throw new Error(`${page.path}: the title is ${page.title.length} characters`);
         if (page.description.length > 160) throw new Error(`${page.path}: the description is ${page.description.length} characters`);
         if (titles.has(page.title)) throw new Error(`${page.path}: the title is another page's`);
         titles.add(page.title);

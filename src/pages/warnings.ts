@@ -25,7 +25,7 @@ export const WARNINGS: Warning[] = [
         slug: 'token-account-owner-change',
         published: '2026-10-25',
         name: 'Accounts given away',
-        title: 'Solana owner-change phishing, and what SignLens shows | SignLens',
+        title: 'Solana owner-change phishing, explained | SignLens',
         description:
             'SetAuthority and Assign hand a token account or a whole wallet to someone else without moving a token, so a balance preview shows nothing. SignLens blocks it.',
         h1: 'Owner changes: a signature that gives an account away',
@@ -77,7 +77,7 @@ ${shown('unlimited-approval')}
         slug: 'durable-nonce',
         published: '2026-10-25',
         name: 'Signatures that never expire',
-        title: 'Durable nonces: Solana signatures that never expire | SignLens',
+        title: 'Durable nonces: signatures that never expire | SignLens',
         description:
             'A Solana transaction on a durable nonce stays valid until the nonce is used: whoever holds it can submit it next month. SignLens says "NO TIME LIMIT".',
         h1: 'Durable nonces: a signature that never expires',
