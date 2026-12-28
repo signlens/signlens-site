@@ -1,7 +1,7 @@
 // How SignLens works, what clear signing is, how SignLens compares, and the
 // questions people ask.
 
-import { COVERAGE } from '../coverage.ts';
+import { COVERAGE, measuredOrEdited } from '../coverage.ts';
 import { requestDiagram } from '../diagrams.ts';
 import { VERIFIED_BADGE } from '../explanation.ts';
 import { type Html, html } from '../html.ts';
@@ -75,14 +75,14 @@ ${shown('raydium-clmm-open-position')}
         title: 'How SignLens works: clear signing on Solana and Ethereum',
         description:
             'Dapps connect SignLens like a wallet, but it holds no keys: it explains each request in its own window, then passes it unchanged to your real wallet.',
-        updated: '2026-12-23',
+        updated: '2026-12-28',
         body,
     };
 }
 
 export function clearSigningPage(): Page {
     const h1 = 'Clear signing and blind signing on Solana';
-    const updated = '2026-12-28';
+    const updated = measuredOrEdited('2026-12-28');
     const body = html`<h1>${h1}</h1>
 ${published('2026-10-28', updated)}
 <p class="lead">Clear signing means seeing what a transaction will actually do, in plain words decoded from the bytes you are about to sign, before you approve it. You read the action itself: deposit 4,635 USDC into Kamino Lend as collateral, let this key spend your USDC, or make that key the owner of this account. Blind signing is approving a transaction you cannot read: you see a hash on a hardware wallet's screen, or you trust the dapp to tell the truth about what its bytes do. Most Solana wallets show something in between: the balance changes a transaction would cause. The costliest attacks change no balance when you sign them.</p>
@@ -185,7 +185,7 @@ export function comparePage(): Page {
         title: 'SignLens vs wallet previews, scam lists and explorers',
         description:
             'How SignLens compares with Solana wallet balance previews, scam blocklists, explorers and hardware clear signing, and why it works alongside them.',
-        updated: '2026-11-30',
+        updated: measuredOrEdited('2026-12-28'),
         body,
         sources: [
             ['Phantom: security at Phantom', 'https://phantom.com/learn/blog/security-at-phantom'],
@@ -388,7 +388,7 @@ ${FAQ.map((section) => html`<h2 id="${section.id}">${section.name}</h2>${section
         title: 'SignLens FAQ: clear signing on Solana and Ethereum',
         description:
             'Is SignLens a wallet? Which wallets does it work with? What is blind signing? What does it send to its server? Answers about SignLens.',
-        updated: '2026-12-23',
+        updated: measuredOrEdited('2026-12-28'),
         body,
         jsonLd: {
             '@context': 'https://schema.org',

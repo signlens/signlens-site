@@ -2,7 +2,7 @@
 // sample anyone can fetch again, and the same sample held against Ledger's
 // catalog and against the display rules published on chain.
 
-import { COVERAGE as C, ETHEREUM_COVERAGE as E, OTHER_WALLETS as W } from '../coverage.ts';
+import { COVERAGE as C, ETHEREUM_COVERAGE as E, measuredOrEdited, OTHER_WALLETS as W } from '../coverage.ts';
 import { coverageChart } from '../diagrams.ts';
 import type { Html } from '../html.ts';
 import { html } from '../html.ts';
@@ -89,7 +89,7 @@ ${wallet('The open standards alone: sRFC 39 on Solana, ERC-7730 on Ethereum', `$
         title: 'Coverage: 95.4% on Solana, 90.3% on Ethereum | SignLens',
         description:
             "SignLens fully explained 95.4% of 9,962 ordinary users' Solana transactions (Ledger's clear signing: at most 35.2%) and 90.3% of 10,153 on Ethereum.",
-        updated: C.iso,
+        updated: measuredOrEdited('2026-12-28'),
         section: 'wallets',
         body,
         sources: [

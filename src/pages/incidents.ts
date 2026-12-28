@@ -193,8 +193,7 @@ function incidentPage(i: Incident): Page {
 ${published(i.published)}
 ${i.body}
 <p>Other incidents: ${INCIDENTS.filter((o) => o !== i).map((o, n) => html`${n > 0 ? '; ' : ''}<a href="/incidents/${o.slug}">${o.name}</a>`)}.</p>`;
-    // The blind-signing page links to the Bybit page since that one was published.
-    const updated = ['bybit-2025', 'blind-signing'].includes(i.slug) ? '2026-12-23' : '2026-11-01';
+    const updated = '2026-12-28';
     return {
         path: `/incidents/${i.slug}`,
         title: i.title,
@@ -216,7 +215,7 @@ function indexPage(): Page {
         title: 'Solana and Ethereum attacks that were signed | SignLens',
         description:
             'The Bybit theft, the Drift takeover and owner-change phishing: what the victims signed, as SignLens reads it, and the limits of that.',
-        updated: '2026-12-23',
+        updated: '2026-12-28',
         body,
     };
 }

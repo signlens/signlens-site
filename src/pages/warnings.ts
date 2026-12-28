@@ -194,7 +194,7 @@ function warningPage(w: Warning): Page {
 ${published(w.published)}
 ${w.body}
 <p>Other warnings: ${WARNINGS.filter((o) => o !== w).map((o, i) => html`${i > 0 ? ', ' : ''}<a href="/warnings/${o.slug}">${o.name.toLowerCase()}</a>`)}.</p>`;
-    const updated = '2026-12-14';
+    const updated = '2026-12-28';
     return {
         path: `/warnings/${w.slug}`,
         title: w.title,

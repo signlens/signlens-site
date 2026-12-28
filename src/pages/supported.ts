@@ -1,5 +1,5 @@
 // /supported: every program and app SignLens explains, by name.
-import { COVERAGE } from '../coverage.ts';
+import { COVERAGE, measuredOrEdited } from '../coverage.ts';
 import { html } from '../html.ts';
 import type { Page } from '../page.ts';
 
@@ -85,7 +85,7 @@ export function supportedPage(): Page {
         title: 'Programs and apps SignLens explains, on Solana and Ethereum',
         description:
             'The Solana programs and the Ethereum and Base apps SignLens explains: Jupiter, Kamino, Meteora, Raydium, Orca, Pump, Uniswap, Aave, Morpho and the rest.',
-        updated: '2026-12-28',
+        updated: measuredOrEdited('2026-12-28'),
         wide: true,
         body,
     };

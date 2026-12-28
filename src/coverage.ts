@@ -60,6 +60,11 @@ export const ETHEREUM_COVERAGE = {
     unexplainedContracts: '555',
 } as const;
 
+/** When a page that prints these figures last changed (YYYY-MM-DD): the day it was edited, or the day a figure was measured if that is later. */
+export function measuredOrEdited(edited: string): string {
+    return [edited, COVERAGE.iso, ETHEREUM_COVERAGE.iso].sort().at(-1) ?? edited;
+}
+
 // Other wallets that publish their rules, held against the same samples:
 // at most what each could show in words, read from its public code and
 // lists. Not a test of a wallet or a device.

@@ -1,6 +1,6 @@
 // The home page: what SignLens is, in the first sentence, then the proof.
 
-import { COVERAGE, ETHEREUM_COVERAGE } from '../coverage.ts';
+import { COVERAGE, ETHEREUM_COVERAGE, measuredOrEdited } from '../coverage.ts';
 import { requestDiagram } from '../diagrams.ts';
 import { findingLine, summaryHtml, VERIFIED_BADGE, verdictCard } from '../explanation.ts';
 import { html } from '../html.ts';
@@ -97,7 +97,7 @@ ${installButtons()}
         title: 'SignLens: Solana and Ethereum transaction explainer',
         description:
             'A free browser extension that explains, in plain words, each Solana transaction and Ethereum request a dapp asks you to sign, and, early, requests on Base.',
-        updated: '2026-12-24',
+        updated: measuredOrEdited('2026-12-28'),
         wide: true,
         body,
         jsonLd: {

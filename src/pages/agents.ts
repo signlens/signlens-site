@@ -3,7 +3,7 @@
 // answer. Every request and answer shown is a recording (src/asked.ts).
 
 import { asked } from '../asked.ts';
-import { COVERAGE } from '../coverage.ts';
+import { COVERAGE, measuredOrEdited } from '../coverage.ts';
 import { agentDiagram, positionDiagram } from '../diagrams.ts';
 import { type Html, html } from '../html.ts';
 import type { Page } from '../page.ts';
@@ -37,7 +37,7 @@ const LISTED_PROGRAMS: [string, string][] = [
     ['Kamino Lend', 'KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD'],
 ];
 
-const UPDATED = '2026-12-16';
+const UPDATED = '2026-12-28';
 
 interface Check {
     schema: string;
@@ -239,7 +239,7 @@ ${agentDiagram(denied.explanation.summary?.text ?? '', imitates)}
         title: 'SignLens for agents: a policy check before an agent signs',
         description:
             "Send a Solana transaction and the wallet owner's policy; get allow or deny, with reasons, from the engine that explains transactions. Open to try, no key.",
-        updated: '2026-12-16',
+        updated: measuredOrEdited(UPDATED),
         section: 'agents',
         body,
     };

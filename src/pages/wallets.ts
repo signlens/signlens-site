@@ -3,7 +3,7 @@
 
 import { asked } from '../asked.ts';
 import { type Chain, type FindingCode, findingCodes } from '../codes.ts';
-import { COVERAGE, ETHEREUM_COVERAGE } from '../coverage.ts';
+import { COVERAGE, ETHEREUM_COVERAGE, measuredOrEdited } from '../coverage.ts';
 import { coverageChart, walletDiagram } from '../diagrams.ts';
 import { type Html, html } from '../html.ts';
 import type { Page } from '../page.ts';
@@ -11,7 +11,7 @@ import { load } from '../shown.ts';
 import { API, CONTACT_EMAIL, REPOSITORY } from '../site.ts';
 
 /** When the section's pages were last rewritten. */
-const UPDATED = '2026-12-24';
+const UPDATED = measuredOrEdited('2026-12-28');
 
 /** The transaction the examples ask about: an owner change, which a balance preview shows nothing of. */
 const EXAMPLE = 'token-account-handed-over';
@@ -282,7 +282,7 @@ ${coverageChart()}
         title: 'SignLens for wallets: a clear-signing engine and API',
         description:
             'A clear-signing engine for wallets, on Solana, Ethereum and, early, Base: verdict, findings and effects as JSON, from an API or inside the wallet.',
-        updated: '2026-12-24',
+        updated: UPDATED,
         section: 'wallets',
         body,
     };
@@ -318,7 +318,7 @@ ${comparisonTable()}
         path: '/srfc-39',
         title: 'SignLens and sRFC 39: beyond a display standard',
         description: `sRFC 39 is a format, not the descriptions. On ${COVERAGE.date} SignLens explained ${COVERAGE.share} of ${COVERAGE.sample} Solana transactions; sRFC 39's rules on chain at most ${COVERAGE.srfc39.share}.`,
-        updated: UPDATED,
+        updated: measuredOrEdited('2026-12-24'),
         section: 'wallets',
         body,
         sources: [['sRFC 39: Solana Clear Sign (draft)', 'https://github.com/solana-foundation/SRFCs/discussions/4']],

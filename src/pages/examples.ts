@@ -55,6 +55,7 @@ export const CATEGORIES: Category[] = [
         title: 'Adding liquidity on Solana, explained | SignLens',
         description:
             'Raydium CLMM, Orca Whirlpool and Meteora DLMM positions, as SignLens explains them before you sign: the pool, the range and the most each token can cost.',
+        updated: '2026-12-28',
         h1: 'Providing liquidity, explained before you sign',
         intro: 'Opening a liquidity position sends two tokens into a pool at once, and how much of each the pool takes depends on its price when the transaction lands. SignLens shows the most each side can cost (≤), the pool and the position, and the price range where the program says one.',
         examples: [
@@ -80,6 +81,7 @@ export const CATEGORIES: Category[] = [
         name: 'Staking',
         title: 'Solana staking transactions, explained | SignLens',
         description: 'Liquid staking with Jito, native stake delegation and JUP staking, as SignLens explains them before you sign.',
+        updated: '2026-12-28',
         h1: 'Staking, explained before you sign',
         intro: 'Staking hands SOL or a token to a pool, a validator or a lock, often for a token in return. SignLens names the pool and the token you get back, and says when a lock renews itself or the rate is set at execution.',
         examples: [
@@ -106,6 +108,7 @@ export const CATEGORIES: Category[] = [
         title: 'Solana swaps, perps and orders, explained | SignLens',
         description:
             'Jupiter swaps, Jupiter Perps positions and limit orders, and prediction-market orders, as SignLens explains them before you sign.',
+        updated: '2026-12-28',
         h1: 'Swaps, perps and orders, explained before you sign',
         intro: 'A swap says what you give and the least you accept. A leveraged order says its side, its size, its collateral and its trigger: the collateral leaves your wallet now, and a balance preview shows nothing else.',
         examples: [
@@ -181,7 +184,7 @@ export const CATEGORIES: Category[] = [
         h1: 'Ethereum requests, explained before you sign',
         intro: 'On Ethereum a dapp asks for two kinds of signature: a transaction, which is a call to a contract, and a message, which can hand over tokens without any transaction of yours. SignLens reads both: what you give, the least you receive, who is paid, and what a signature allows.',
         ethereum: true,
-        updated: '2026-12-23',
+        updated: '2026-12-28',
         examples: [
             {
                 slug: 'ethereum-uniswap-swap',
@@ -260,7 +263,7 @@ ${CATEGORIES.map(
         title: 'Solana and Ethereum transactions, explained | SignLens',
         description:
             'Real transactions on Kamino, Raydium, Orca, Jito, Jupiter, Pump.fun, Squads, Uniswap, Aave, Morpho and Seaport, as SignLens explains them.',
-        updated: '2026-12-23',
+        updated: '2026-12-28',
         body,
     };
 }

@@ -37,7 +37,7 @@ ${installButtons()}
         path: '/install',
         title: 'Install SignLens for Chrome and Firefox',
         description: `Install the SignLens ${VERSION} beta from the Chrome Web Store for Chrome, Brave and Edge, or from Firefox Add-ons, and connect it in front of your wallet.`,
-        updated: '2026-12-23',
+        updated: '2026-12-28',
         body,
     };
 }
@@ -120,7 +120,7 @@ export function privacyPage(): Page {
         title: 'Privacy | SignLens',
         description:
             'What the SignLens extension sends to its API, your RPC and the token list, what is kept, and what signlens.dev counts.',
-        updated: '2026-12-23',
+        updated: '2026-12-28',
         body,
     };
 }
@@ -144,7 +144,7 @@ export function securityPage(): Page {
         path: '/security',
         title: 'Security | SignLens',
         description: 'How to report a SignLens vulnerability, what SignLens never does, and how to verify a release package.',
-        updated: '2026-10-25',
+        updated: '2026-12-28',
         body,
     };
 }
