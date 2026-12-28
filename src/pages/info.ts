@@ -139,7 +139,7 @@ export function securityPage(): Page {
 <h2>Checking a release</h2>
 <p>Each release package is built reproducibly, on Linux, macOS and Windows, which must produce the same bytes, and is published with its SHA-256 and a build provenance attestation. The README's <a href="${REPOSITORY}#verifying-a-package">verifying a package</a> shows how to check both, and how to rebuild a release from its tag and get the same bytes.</p>
 <h2>Permissions</h2>
-<p>The extension stores its settings, and reaches the API, the RPC and the token list in the settings. It runs in the pages you visit to offer itself as a wallet to dapps there.</p>`;
+<p>The extension stores its settings, and reaches the SignLens API, the RPCs for Solana, Ethereum and Base, and the token list, all named on <a href="/privacy">the privacy page</a>. It runs in the pages you visit to offer itself as a wallet to dapps there.</p>`;
     return {
         path: '/security',
         title: 'Security | SignLens',
