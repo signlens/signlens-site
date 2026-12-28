@@ -915,8 +915,8 @@ ul.cards li p:last-child {
 }
 
 @media (min-width: 40rem) {
-    ul.cards.grid {
-        grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    ul.cards.pairs {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
@@ -1209,7 +1209,7 @@ footer.site nav h2 {
     box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 12%);
 }
 
-ul.cards.grid li {
+ul.cards.pairs li {
     display: flex;
     flex-direction: column;
     font-size: 0.95rem;

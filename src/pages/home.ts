@@ -55,13 +55,13 @@ ${requestDiagram()}
 <section class="band">
 <h2>It warns about what a balance preview cannot show</h2>
 <p>Some of the worst transactions take nothing when you sign them: they hand over the right to take it later. SignLens flags them right under the verdict. Each card ends with what it says of one, real or constructed.</p>
-<ul class="cards grid">${WARNINGS.filter((w) => SHOWN.includes(w.slug)).map((w) => html`<li><h3><a href="/warnings/${w.slug}">${w.name}</a></h3><p>${w.gist}</p>${findingLine(load(w.example).recording)}</li>`)}</ul>
+<ul class="cards pairs">${WARNINGS.filter((w) => SHOWN.includes(w.slug)).map((w) => html`<li><h3><a href="/warnings/${w.slug}">${w.name}</a></h3><p>${w.gist}</p>${findingLine(load(w.example).recording)}</li>`)}</ul>
 <p><a href="/warnings/">All seven, and what else it checks for</a>.</p>
 </section>
 <section class="band">
 <h2>Real attacks, read by SignLens</h2>
 <p>The transactions behind attacks that needed a signature, as SignLens reads them, and what that does and does not prove.</p>
-<ul class="cards grid">${INCIDENTS.map((i) => html`<li><h3><a href="/incidents/${i.slug}">${i.name}</a></h3><p>${i.gist}</p></li>`)}</ul>
+<ul class="cards pairs">${INCIDENTS.map((i) => html`<li><h3><a href="/incidents/${i.slug}">${i.name}</a></h3><p>${i.gist}</p></li>`)}</ul>
 </section>
 <section class="band">
 <h2>More than a balance preview</h2>
@@ -81,7 +81,7 @@ ${requestDiagram()}
 </section>
 <section class="band">
 <h2 id="for">Building a wallet or an agent?</h2>
-<ul class="cards grid doors">
+<ul class="cards pairs">
 <li id="for-wallets"><h3><a href="/for-wallets">Building a wallet</a></h3><p>The engine behind the extension, for your own screen: a verdict, the findings and each effect as JSON, from an API or built into your wallet. It fully explained ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed on Solana, and ${ETHEREUM_COVERAGE.share} of ${ETHEREUM_COVERAGE.sample} on Ethereum (<a href="/coverage">how it was measured</a>).</p><p><a href="/for-wallets">${NAME} for wallets</a>, and <a href="/api">the API</a>.</p></li>
 <li id="for-agents"><h3><a href="/for-agents">Building an agent</a></h3><p>Before your agent signs, send the transaction and the policy its wallet's owner wrote. The same engine answers allow or deny, with the reasons.</p><p><a href="/for-agents">${NAME} for agents</a>, and <a href="/policy-check">the policy check</a>.</p></li>
 </ul>
