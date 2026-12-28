@@ -406,6 +406,7 @@ const EVM_FIELDS: [string, string][] = [
         'positions',
         "The Uniswap liquidity positions the request names, as you read them from an RPC, at most 8: for each position manager, each position number with its pool's two tokens.",
     ],
+    ['contacts', "The user's address book, at most 64 names and addresses, as for a Solana transaction."],
     ['locale, render', 'As for a Solana transaction.'],
 ];
 
@@ -428,6 +429,18 @@ export function apiPage(): Page {
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Field</th><th scope="col" role="columnheader">What it is</th></tr></thead>
 <tbody role="rowgroup">${FIELDS.map(([name, what]) => html`<tr role="row"><td role="cell" data-label="Field"><code>${name}</code></td><td role="cell" data-label="What it is">${html([what] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
 </table></div>
+<p>The fields that are lists of objects, as they are written:</p>
+<pre tabindex="0" aria-label="The other fields of a request">"contacts": [{"name": "Bob", "address": "&lt;address&gt;"}],
+"token_hints": [{"mint": "&lt;mint&gt;", "symbol": "HMYD", "decimals": 6}],
+"simulation": {
+  "failure": null,
+  "units": 4200,
+  "changes": [
+    {"account": "&lt;token account&gt;", "owner": "&lt;its owner&gt;", "mint": "&lt;mint&gt;", "delta": "-996423"},
+    {"account": "&lt;wallet&gt;", "mint": null, "delta": "-5000"}
+  ]
+}</pre>
+<p>In <code>simulation</code>, <code>failure</code> is the error, or <code>null</code>; <code>units</code> the compute units used; each <code>delta</code> the account's balance after less before, in base units as a decimal string; and <code>mint</code> is <code>null</code> for SOL.</p>
 <p>Every field but <code>transaction</code> is optional. A field the API does not know is an error, so that a misspelt one is not silently dropped. A request is at most 64 KiB.</p>
 <h2 id="token-accounts">Token accounts you read</h2>
 <p>If you read the transaction's accounts from an RPC, for a simulation or a balance preview, send what you found:</p>
@@ -452,6 +465,10 @@ export function apiPage(): Page {
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Field</th><th scope="col" role="columnheader">What it is</th></tr></thead>
 <tbody role="rowgroup">${EVM_FIELDS.map(([name, what]) => html`<tr role="row"><td role="cell" data-label="Field"><code>${name}</code></td><td role="cell" data-label="What it is">${html([what] as unknown as TemplateStringsArray)}</td></tr>`)}</tbody>
 </table></div>
+<p>The fields read from the chain, as they are written:</p>
+<pre tabindex="0" aria-label="The fields read from the chain">"implementations": {"&lt;proxy&gt;": "&lt;implementation&gt;"},
+"facets": {"&lt;diamond&gt;": {"&lt;selector&gt;": "&lt;facet&gt;"}},
+"positions": {"&lt;position manager&gt;": {"&lt;number&gt;": ["&lt;lower token address&gt;", "&lt;higher token address&gt;"]}}</pre>
 <p>Only <code>method</code> and <code>params</code> are required. The answer is the same document as for Solana, with <code>"chain"</code> set to <code>eip155:1</code> for Ethereum or <code>eip155:8453</code> for Base.</p>
 <dl class="facts">
 <dt>Signatures</dt><dd><code>personal_sign</code> and <code>eth_signTypedData_v4</code>: a text, a Sign-In with Ethereum message with its site checked against <code>origin</code>, token permits, Permit2 allowances and transfers, UniswapX and Seaport orders, Safe transactions, and authorizations on Morpho.</dd>
