@@ -88,7 +88,6 @@ ${shown('unlimited-approval')}
 <h2>What SignLens shows</h2>
 <p>A high finding, "This signature has no time limit", and "NO TIME LIMIT" in what the transaction does, with the nonce account. A real transfer on a durable nonce:</p>
 ${shown('durable-nonce-transfer')}
-<p class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/window-dark.webp"><img src="/images/window-light.webp" width="440" height="575" alt="The SignLens window on a USDC transfer on a durable nonce: a high finding that the signature has no time limit, what the transaction does, the simulated outcome, and Reject and Continue to Phantom"></picture></p>
 <h2>What to do</h2>
 <p>Sign a durable-nonce transaction only when you meant to sign something to be sent later, and know who will hold it.</p>`,
         sources: [
