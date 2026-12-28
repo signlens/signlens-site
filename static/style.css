@@ -895,6 +895,13 @@ th {
     background: var(--raised);
 }
 
+/* A table that stays one on a phone gives its columns what room there is. */
+@media (max-width: 40rem) {
+    .table:not(.stack) :is(th, td) {
+        padding: 0.5rem 0.35rem;
+    }
+}
+
 ul.cards {
     list-style: none;
     padding: 0;
