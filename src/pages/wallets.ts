@@ -150,7 +150,7 @@ const ERRORS: [string, string, string][] = [
     [
         '400',
         'request',
-        'A field holds a value it does not take, or, for a Solana transaction or a check, is one the API does not know. For an Ethereum or Base request, also a body that is not JSON or lacks a required field. The message names the field by its place.',
+        'A field holds a value it does not take, or is one the API does not know. For an Ethereum or Base request, also a body that is not JSON or lacks a required field. The message names the field by its place.',
     ],
     ['400', 'key', 'An address that is not a base58 public key of 32 bytes.'],
     ['400', 'transaction', 'The transaction is not base64, is empty or over 4,096 bytes, or is not a well-formed Solana transaction.'],
@@ -486,7 +486,7 @@ export function apiPage(): Page {
 <pre tabindex="0" aria-label="The fields read from the chain">"implementations": {"&lt;proxy&gt;": "&lt;implementation&gt;"},
 "facets": {"&lt;diamond&gt;": {"&lt;selector&gt;": "&lt;facet&gt;"}},
 "positions": {"&lt;position manager&gt;": {"&lt;number&gt;": ["&lt;lower token address&gt;", "&lt;higher token address&gt;"]}}</pre>
-<p>Only <code>method</code> and <code>params</code> are required. The answer is the same document as for Solana, with <code>"chain"</code> set to <code>eip155:1</code> for Ethereum or <code>eip155:8453</code> for Base.</p>
+<p>Only <code>method</code> and <code>params</code> are required, and a field the API does not know is an error, as for a Solana transaction. The answer is the same document as for Solana, with <code>"chain"</code> set to <code>eip155:1</code> for Ethereum or <code>eip155:8453</code> for Base.</p>
 <dl class="facts">
 <dt>Signatures</dt><dd><code>personal_sign</code> and <code>eth_signTypedData_v4</code>: a text, a Sign-In with Ethereum message with its site checked against <code>origin</code>, token permits, Permit2 allowances and transfers, UniswapX and Seaport orders, Safe transactions, and authorizations on Morpho.</dd>
 <dt>Transactions</dt><dd><code>eth_sendTransaction</code>: a send of ETH; a token's or an NFT's transfer or approval; wrapping ETH; swaps, liquidity, lending, savings, staking, bridges and NFT orders at the apps SignLens has reviewed: <a href="/supported#ethereum">the list</a>.</dd>
