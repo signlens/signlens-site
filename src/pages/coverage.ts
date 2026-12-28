@@ -13,11 +13,11 @@ export function coveragePage(): Page {
     const wallet = (name: string, solana: string, ethereum: string, apps: string): Html =>
         html`<tr role="row"><td role="cell" data-label="">${name}</td><td role="cell" data-label="Solana">${solana}</td><td role="cell" data-label="Ethereum">${ethereum}</td><td role="cell" data-label="Ethereum: calls to apps' own functions">${apps}</td></tr>`;
     const body = html`<h1>Coverage: what share of transactions SignLens explains</h1>
-<p class="lead">On ${C.date}, SignLens fully explained ${C.explained} of ${C.sample} transactions that ordinary users signed on Solana mainnet: ${C.share}. Held against the same transactions, the programs Ledger's clear signing describes cover at most ${C.ledger.share}, and the display rules published on chain under sRFC 39 at most ${C.srfc39.share}. On <a href="#ethereum">Ethereum</a>, on ${E.date}, it fully explained ${E.explained} of ${E.sample}: ${E.share}. Both samples are on this page, so that anyone can check the figures.</p>
+<p class="lead">On ${C.date}, SignLens fully explained ${C.explained} of ${C.sample} transactions that ordinary users signed on Solana mainnet: ${C.share}. Held against the same transactions, the programs Ledger's clear signing describes cover at most ${C.ledger.share}, and the display rules published on chain under sRFC 39 at most ${C.srfc39.share}. On <a href="#ethereum">Ethereum</a>, on ${E.date}, it fully explained ${E.explained} of ${E.sample}: ${E.share}. Trezor, Ambire and the open standards are <a href="#wallets">counted on the same samples</a>, and both samples are on this page.</p>
 ${coverageChart(false)}
 <p class="fine">The sources and the limits of each figure are below. Ledger's and sRFC 39's are upper bounds. <a href="/srfc-39">The three side by side</a>, in more than their figures.</p>
-<h2 id="result">The result</h2>
-<div class="table stack"><table role="table">
+<h2 id="result">With and without lookup tables</h2>
+<div class="table"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Of ${C.sample} transactions</th><th scope="col" role="columnheader">Fully explained</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><td role="cell" data-label="How">With the contents of the transaction's lookup tables</td><td role="cell" data-label="Fully explained">${C.explained} (${C.share})</td></tr>
@@ -25,7 +25,7 @@ ${coverageChart(false)}
 </tbody></table></div>
 <p>A transaction counts as fully explained when the engine reports nothing it could not read: no unknown program, no instruction or route it could not decode, no amount or account it could not work out. A warning about what a transaction does is the explanation working, and does not count against it. One unreadable instruction among ten makes the whole transaction count as not explained.</p>
 <p>The stricter the test for an ordinary user, the higher the share:</p>
-<div class="table stack"><table role="table">
+<div class="table"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">The signer's transactions in the hour before</th><th scope="col" role="columnheader">Transactions</th><th scope="col" role="columnheader">Fully explained</th></tr></thead>
 <tbody role="rowgroup">${C.byActivity.map(([under, n, share]) => html`<tr role="row"><td role="cell" data-label="In the hour before">Fewer than ${under}</td><td role="cell" data-label="Transactions">${n}</td><td role="cell" data-label="Fully explained">${share}</td></tr>`)}</tbody></table></div>
 <h2 id="sample">How the sample was drawn</h2>
@@ -39,7 +39,7 @@ ${coverageChart(false)}
 <p>${C.unexplained} transactions. ${C.unknownProgram} of them call a program SignLens has no description of, and those are spread over about 170 programs, most of which appear three times or fewer in the sample. The largest, a trading terminal's own router, is 58 of them. SignLens does not guess at these: it says the program is unknown, and the extension blocks the request.</p>
 <h2 id="ledger">Compared with Ledger's clear signing</h2>
 <p>Ledger's Solana app has shown the transactions of programs Ledger has reviewed in words since 16 November 2026. Ledger serves the list of those programs and their instructions publicly. On ${C.date} it named ${String(C.ledger.programs)} programs. A transaction is counted for Ledger when every instruction it carries belongs to a listed program and is one of that program's listed instructions.</p>
-<div class="table stack"><table role="table">
+<div class="table"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Of ${C.sample} transactions</th><th scope="col" role="columnheader">Transactions</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><td role="cell" data-label="">SignLens fully explains</td><td role="cell" data-label="Transactions">${C.explained} (${C.share})</td></tr>
@@ -63,10 +63,10 @@ ${coverageChart(false)}
 <p>The rules were written down before the first transaction was fetched, and nothing was added to SignLens because of this sample. 81% of it is sends of ETH and the calls every token has, such as transfers and approvals, nearly all of them explained. Of the ${E.apps.sample} calls to apps' own functions, SignLens explains ${E.apps.explained}: ${E.apps.share}.</p>
 <p>A transaction counts as explained here when SignLens reads all of it from descriptions it has reviewed. One it shows only in the app's own words, or of which it reads what you give and not what comes back, carries a warning and does not count. The ${E.unexplained} it does not explain are calls of ${E.unexplainedContracts} contracts, none with more than 32 of them, and 18 creations of a contract. Messages, such as permits and orders, are not in the figure: they leave no transaction to sample.</p>
 <p><a href="${E.file}">The ${E.sample} transactions</a>, one to a line with its block. Measured on build <code>${E.build}</code> of the engine.</p>
-<h2 id="wallets">Compared with other wallets</h2>
+<h2 id="wallets">Compared with other wallets and the open standards</h2>
 <p>Ledger is not the only wallet that shows what a call does in words. On ${W.date} we read the public code and lists of the wallets that publish theirs, and counted, on the same two samples, the transactions each has a rule for.</p>
 <div class="table stack"><table role="table">
-<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">In words</th><th scope="col" role="columnheader">Solana</th><th scope="col" role="columnheader">Ethereum</th><th scope="col" role="columnheader">Ethereum: calls to apps' own functions</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Explained in words by</th><th scope="col" role="columnheader">Solana</th><th scope="col" role="columnheader">Ethereum</th><th scope="col" role="columnheader">Ethereum: calls to apps' own functions</th></tr></thead>
 <tbody role="rowgroup">
 ${wallet('SignLens, fully explained', C.share, E.share, E.apps.share)}
 ${wallet('Ledger, on the device', `${C.ledger.share} at most`, 'Not counted', 'Not counted')}
@@ -74,9 +74,9 @@ ${wallet('Trezor, on the device', `${W.trezor.solana} at most`, `${W.trezor.ethe
 ${wallet('Ambire, in the browser', 'Not supported', `${W.ambire.ethereum} at most`, `${W.ambire.apps} at most`)}
 ${wallet('The open standards alone: sRFC 39 on Solana, ERC-7730 on Ethereum', `${C.srfc39.share} at most`, `${W.erc7730.ethereum} at most`, `${W.erc7730.apps} at most`)}
 </tbody></table></div>
-<p>SignLens's figures are measured: the engine ran on every transaction, and one it could not read in full does not count. The others are upper bounds: a rule exists for the call, and whether the wallet showed it well was not tested. The last column says the most about apps, because sends, transfers and approvals are 81% of the Ethereum sample and every wallet here reads most of those. Ledger's list for Ethereum is not open to read, so no figure is given for it.</p>
+<p>SignLens's figures are measured: the engine ran on every transaction, and one it could not read in full does not count. The others are upper bounds: a rule exists for the call, and whether the wallet showed it well was not tested. The last column says the most about apps, because sends, transfers and approvals are 81% of the Ethereum sample, and Trezor and Ambire have rules for most of those too. Ledger's list for Ethereum is not open to read, so no figure is given for it.</p>
 <ul>
-<li>Trezor shows app calls in words on its own screen since September 2026, on Ethereum, Base and other networks, from a public list built on <a href="/clear-signing">ERC-7730</a>: ${W.trezor.formats} functions of ${W.trezor.contracts} contracts on Ethereum. On Solana it knows Solana's own programs and no app.</li>
+<li>Trezor has shown app calls in words on its own screen since September 2026, on Ethereum, Base and other networks, from a public list built on <a href="/clear-signing#srfc-39">ERC-7730</a>: ${W.trezor.formats} functions of ${W.trezor.contracts} contracts on Ethereum. On Solana it knows Solana's own programs and no app.</li>
 <li>Ambire, a browser wallet for Ethereum and networks like it, has its own rules for about 40 apps and carries the ERC-7730 registry inside the app (version ${W.ambire.version}).</li>
 <li>The open standards are what any wallet could show from published descriptions alone. On Solana those are <a href="#srfc-39">the sRFC 39 display rules on chain</a>. On Ethereum they are the public ERC-7730 registry, in its version of ${W.erc7730.read}, with every send and token call counted as read.</li>
 <li>Other wallets decode part of a call, show the names of a function and its arguments with raw values, or show a simulation of the result. Those are not counted here: raw values are not words, and a simulation says what would happen now, not what the signature allows.</li>
