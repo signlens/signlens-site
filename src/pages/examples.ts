@@ -61,7 +61,7 @@ export const CATEGORIES: Category[] = [
             {
                 slug: 'raydium-clmm-open-position',
                 title: 'Open a Raydium CLMM position',
-                lead: 'A concentrated-liquidity position with GOOGLx, a tokenised stock, and USDC. Both tokens are verified, so their names are the mints SignLens knows, not the names the tokens give themselves.',
+                lead: 'A concentrated-liquidity position with GOOGLx, a tokenised stock, and USDC. Both tokens are verified: SignLens knows them by their mint addresses, not by the names they give themselves.',
             },
             {
                 slug: 'orca-whirlpool-add-liquidity',
@@ -86,7 +86,7 @@ export const CATEGORIES: Category[] = [
             {
                 slug: 'jito-stake',
                 title: 'Stake SOL with Jito for JitoSOL',
-                lead: "This is how Jito's own staking page builds a stake: your wallet sends the SOL to a one-time key, the key deposits it in Jito's pool, and the JitoSOL comes back to your own account. SignLens knows the pool by its address, the JitoSOL stake pool, notes that another signer makes the deposit, and shows the JitoSOL landing in your account. How much JitoSOL you get is the pool's rate when the transaction executes, and SignLens says so rather than guess.",
+                lead: "This is how Jito's own staking page builds a stake: your wallet sends the SOL to a one-time key, the key deposits it in Jito's pool, and the JitoSOL comes back to your own account. SignLens notes that another signer makes the deposit, shows the JitoSOL landing in your account, and names the pool, the JitoSOL stake pool, in the full text. How much JitoSOL you get is the pool's rate when the transaction executes, and SignLens says so rather than guess.",
             },
             {
                 slug: 'native-stake',
@@ -127,7 +127,7 @@ export const CATEGORIES: Category[] = [
             {
                 slug: 'jupiter-prediction-market',
                 title: 'Buy YES contracts in a Jupiter prediction market',
-                lead: 'How many contracts, at most what price each, and the 5 JupUSD that pays for them.',
+                lead: 'How many contracts, that they are bought at the market price, and the 5 JupUSD that pays for them.',
             },
         ],
     },
@@ -201,7 +201,7 @@ export const CATEGORIES: Category[] = [
             {
                 slug: 'ethereum-aave-borrow',
                 title: 'Borrow USDT from Aave',
-                lead: 'A borrow brings tokens in, so a balance preview shows a gain. SignLens says it is a loan at a variable rate, and who owes it.',
+                lead: 'A borrow brings tokens in, so a balance preview shows a gain. SignLens says it is a loan that bears interest, and who owes it.',
             },
             {
                 slug: 'ethereum-morpho-borrow',
@@ -236,7 +236,7 @@ ${category.examples.map(
 <p>${example.lead}</p>
 ${category.ethereum ? shownRequest(example.slug) : shown(example.slug)}`,
 )}
-<p>More: ${CATEGORIES.filter((c) => c !== category).map((c, i) => html`${i > 0 ? ', ' : ''}<a href="/examples/${c.slug}">${c.name.toLowerCase()}</a>`)}. What SignLens <a href="/warnings/">warns about</a>.</p>`;
+<p>More: ${CATEGORIES.filter((c) => c !== category).map((c, i) => html`${i > 0 ? ', ' : ''}<a href="/examples/${c.slug}">${c.ethereum ? c.name : c.name.toLowerCase()}</a>`)}. What SignLens <a href="/warnings/">warns about</a>.</p>`;
     return {
         path: `/examples/${category.slug}`,
         title: category.title,
@@ -252,7 +252,7 @@ function indexPage(): Page {
 <ul class="cards">
 ${CATEGORIES.map(
     (c) =>
-        html`<li><h2><a href="/examples/${c.slug}">${c.name}</a></h2><p>${c.intro}</p><p class="muted">${c.examples.map((e, i) => html`${i > 0 ? ' · ' : ''}${e.title}`)}</p></li>`,
+        html`<li><h2><a href="/examples/${c.slug}">${c.name}</a></h2><p>${c.intro}</p><p class="muted">${c.examples.map((e, i) => html`${i > 0 ? ' · ' : ''}<a href="/examples/${c.slug}#${e.slug}">${e.title}</a>`)}</p></li>`,
 )}
 </ul>`;
     return {
