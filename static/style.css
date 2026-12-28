@@ -788,6 +788,23 @@ dl.works dd {
     border-radius: 0 0.5rem 0.5rem 0;
 }
 
+/* Where to install it, for a reader whose phone cannot. */
+.note.phone {
+    display: none;
+    text-align: left;
+}
+
+@media (max-width: 40rem) {
+    .note.phone {
+        display: block;
+    }
+
+    .stores .button.primary {
+        background: none;
+        color: var(--accent);
+    }
+}
+
 .table {
     overflow-x: auto;
 }

@@ -39,9 +39,10 @@ export function markdownFor(path: string): string {
     return `${path.slice(1)}.md`;
 }
 
-/** The two stores' buttons, and whatever else the page puts beside them. */
+/** The two stores' buttons, and whatever else the page puts beside them; on a phone, which cannot install it, a line that says where to. */
 export function installButtons(more: Html | string = ''): Html {
-    return html`<div class="actions"><a class="button primary" href="${CHROME}">Add to Chrome</a><a class="button primary" href="${FIREFOX}">Add to Firefox</a>${more}</div>`;
+    return html`<p class="note phone">SignLens runs in a browser on a computer. Open signlens.dev there to install it.</p>
+<div class="actions stores"><a class="button primary" href="${CHROME}">Add to Chrome</a><a class="button primary" href="${FIREFOX}">Add to Firefox</a>${more}</div>`;
 }
 
 /** The three parts of the site, in the first row of every page's menu. */
