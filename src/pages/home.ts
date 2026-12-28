@@ -56,7 +56,7 @@ ${requestDiagram()}
 <h2>It warns about what a balance preview cannot show</h2>
 <p>Some of the worst transactions take nothing when you sign them: they hand over the right to take it later. SignLens flags them right under the verdict. Each card ends with what it says of one, real or constructed.</p>
 <ul class="cards grid">${WARNINGS.filter((w) => SHOWN.includes(w.slug)).map((w) => html`<li><h3><a href="/warnings/${w.slug}">${w.name}</a></h3><p>${w.gist}</p>${findingLine(load(w.example).recording)}</li>`)}</ul>
-<p><a href="/warnings/">All seven, and everything it checks for</a>.</p>
+<p><a href="/warnings/">All seven, and what else it checks for</a>.</p>
 </section>
 <section class="band">
 <h2>Real attacks, read by SignLens</h2>

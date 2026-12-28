@@ -207,37 +207,28 @@ ${w.body}
     };
 }
 
-/** What the findings are about, in plain words, with the codes a reader is most likely to meet. */
-const GROUPS: [string, string, string[]][] = [
-    [
-        'Someone else gets control',
-        'A token account, a stake account, a Safe or your whole wallet is handed to another key or program, which can take what is in it later.',
-        [
-            'TOKEN_ACCOUNT_GIVEN_AWAY',
-            'ASSIGN_OWN_ACCOUNT',
-            'NONCE_OWN_ACCOUNT',
-            'STAKE_WITHDRAWER_CHANGE',
-            'SAFE_NEW_OWNER',
-            'SAFE_MODULE_ENABLED',
-            'SAFE_DELEGATE_CALL',
-        ],
-    ],
-    [
-        'Someone can spend later',
-        'An approval or a signed permit with no limit, or a signature that stays valid until somebody uses it.',
-        [
-            'APPROVAL_UNLIMITED',
-            'UNLIMITED_DELEGATE',
-            'PERMIT_UNLIMITED',
-            'APPROVAL_FOR_ALL',
-            'MORPHO_AUTHORIZATION_UNKNOWN',
-            'DURABLE_NONCE',
-        ],
-    ],
-    [
-        'What you should get goes elsewhere',
-        "A swap's output, a deposit, a position or a withdrawal is credited to an account that is not yours.",
-        [
+/** The kinds of finding, in plain words: what is wrong, what SignLens does about it, and the codes that hold it to that. */
+const GROUPS: { name: string | Html; gist: string; does: string; blocks: string[]; warns: string[] }[] = [
+    {
+        name: html`<a href="/warnings/token-account-owner-change">Someone else gets control</a>`,
+        gist: 'A token account, a stake account, a Safe or your whole wallet is handed to another key or program, which can take what is in it later.',
+        does: 'Blocks most, warns of the rest',
+        blocks: ['TOKEN_ACCOUNT_GIVEN_AWAY', 'ASSIGN_OWN_ACCOUNT', 'NONCE_OWN_ACCOUNT', 'STAKE_WITHDRAWER_CHANGE', 'SAFE_DELEGATE_CALL'],
+        warns: ['SAFE_NEW_OWNER', 'SAFE_MODULE_ENABLED'],
+    },
+    {
+        name: html`<a href="/warnings/unlimited-token-approval">Someone can spend later</a>`,
+        gist: 'An approval or a signed permit with no limit, or a signature that stays valid until somebody uses it.',
+        does: 'Warns; blocks an unknown account given control of your Morpho positions',
+        blocks: ['MORPHO_AUTHORIZATION_UNKNOWN'],
+        warns: ['APPROVAL_UNLIMITED', 'UNLIMITED_DELEGATE', 'PERMIT_UNLIMITED', 'APPROVAL_FOR_ALL', 'DURABLE_NONCE'],
+    },
+    {
+        name: html`<a href="/warnings/swap-output-elsewhere">What you should get goes elsewhere</a>`,
+        gist: "A swap's output, a deposit, a position or a withdrawal is credited to an account that is not yours.",
+        does: 'Warns',
+        blocks: [],
+        warns: [
             'OUTPUT_TO_OTHER_ACCOUNT',
             'OUTPUT_TO_ANOTHER',
             'RECIPIENT_NOT_YOU',
@@ -246,52 +237,55 @@ const GROUPS: [string, string, string[]][] = [
             'WITHDRAW_TO_ANOTHER',
             'LEFT_IN_ROUTER',
         ],
-    ],
-    [
-        'A bad price or a hidden cost',
-        'A swap that accepts next to nothing in return, a payment with no upper limit, or a large fee to another account.',
-        ['NO_MINIMUM_OUTPUT', 'NO_MINIMUM', 'NO_MAXIMUM', 'ORDER_NOTHING_IN_RETURN', 'FEE_PORTION', 'SHARE_TO_OTHER', 'SAFE_GAS_REFUND'],
-    ],
-    [
-        'Not who or where it seems',
-        'An address made to look like one you know, a sign-in for another site, or a request for another network.',
-        ['LOOKALIKE_ADDRESS', 'SIGN_IN_OTHER_SITE', 'RECIPIENT_TOKEN_CONTRACT', 'TRANSACTION_OTHER_CHAIN', 'TYPED_DATA_OTHER_CHAIN'],
-    ],
-    [
-        'Unknown or unreadable',
-        'A program or contract with no reviewed description, a bare hash, or a proposal whose content is not in what you sign.',
-        [
-            'UNKNOWN_PROGRAM',
-            'TRANSACTION_NOT_EXPLAINED',
-            'UNKNOWN_TYPED_DATA',
-            'OPAQUE_HASH',
-            'CONTRACT_UPGRADED_SINCE_REVIEW',
-            'PROPOSAL_CONTENT_NOT_SHOWN',
-        ],
-    ],
+    },
+    {
+        name: 'A bad price or a hidden cost',
+        gist: 'A swap that accepts next to nothing in return, a payment with no upper limit, or a large fee to another account.',
+        does: 'Warns; blocks an order that pays you nothing, and a Safe gas refund with no limit',
+        blocks: ['ORDER_NOTHING_IN_RETURN', 'SAFE_GAS_REFUND'],
+        warns: ['NO_MINIMUM_OUTPUT', 'NO_MINIMUM', 'NO_MAXIMUM', 'FEE_PORTION', 'SHARE_TO_OTHER'],
+    },
+    {
+        name: html`<a href="/warnings/address-poisoning">Not who or where it seems</a>`,
+        gist: 'An address made to look like one you know, a sign-in for another site, or a request for another network.',
+        does: 'Warns; blocks a sign-in for another site and a transaction for another network',
+        blocks: ['SIGN_IN_OTHER_SITE', 'TRANSACTION_OTHER_CHAIN'],
+        warns: ['LOOKALIKE_ADDRESS', 'RECIPIENT_TOKEN_CONTRACT', 'TYPED_DATA_OTHER_CHAIN'],
+    },
+    {
+        name: html`<a href="/warnings/unknown-program">Unknown or unreadable</a>`,
+        gist: 'A program or contract with no reviewed description, a bare hash, or a proposal whose content is not in what you sign.',
+        does: 'Blocks; warns of a proposal it cannot show',
+        blocks: ['UNKNOWN_PROGRAM', 'TRANSACTION_NOT_EXPLAINED', 'UNKNOWN_TYPED_DATA', 'OPAQUE_HASH', 'CONTRACT_UPGRADED_SINCE_REVIEW'],
+        warns: ['PROPOSAL_CONTENT_NOT_SHOWN'],
+    },
 ];
 
 /** How many codes can warn or block: every one that is not for information only. */
-export function warningCodes(): number {
+function warningCodes(): number {
     return findingCodes().codes.filter(({ severities }) => severities.some((s) => s !== 'info')).length;
 }
 
-function groupRow([name, gist, names]: (typeof GROUPS)[number]): Html {
-    const { codes } = findingCodes();
-    for (const name of names)
-        if (!codes.some(({ code, severities }) => code === name && severities.some((s) => s !== 'info')))
-            throw new Error(`warnings: ${name} is not a code the engine warns with`);
-    return html`<tr role="row"><td role="cell" data-label="What is wrong"><b>${name}</b><br><span>${gist}</span></td><td role="cell" data-label="Codes">${names.map((n, i) => html`${i > 0 ? ', ' : ''}<code>${n}</code>`)}</td></tr>`;
+/** Whether the engine's list has a code that can block, or one that only ever warns. */
+function holds(name: string, blocks: boolean): boolean {
+    const severities = findingCodes().codes.find(({ code }) => code === name)?.severities ?? [];
+    return blocks ? severities.includes('critical') : !severities.includes('critical') && severities.some((s) => s !== 'info');
+}
+
+function groupRow({ name, gist, does, blocks, warns }: (typeof GROUPS)[number]): Html {
+    for (const code of blocks) if (!holds(code, true)) throw new Error(`warnings: the engine does not block for ${code}`);
+    for (const code of warns) if (!holds(code, false)) throw new Error(`warnings: ${code} is not a code the engine only warns with`);
+    return html`<tr role="row"><td role="cell" data-label="What is wrong"><b>${name}</b><br><span>${gist}</span></td><td role="cell" data-label="What SignLens does">${does}</td></tr>`;
 }
 
 function indexPage(): Page {
-    const body = html`<h1>What a balance preview cannot show</h1>
-<p class="lead">Some of the worst Solana transactions take nothing when you sign them: they hand over the right to take it later. A wallet's preview of balance changes shows nothing for those. SignLens reads the instructions themselves and names them, right under the verdict.</p>
+    const body = html`<h1>What SignLens warns about</h1>
+<p class="lead">Some of the worst transactions take nothing when you sign them: they hand over the right to take it later, and a preview of balance changes shows nothing. SignLens reads the transaction itself and names the danger right under the verdict.</p>
 <ul class="cards">${WARNINGS.map((w) => html`<li><h2><a href="/warnings/${w.slug}">${w.name}</a></h2><p>${w.gist}</p></li>`)}</ul>
-<h2 id="all">Everything it checks for</h2>
-<p>SignLens has ${String(warningCodes())} findings that can warn about or block a request on Solana, Ethereum and Base. These are the kinds, with the codes you are most likely to meet. <a href="/finding-codes">The full list</a> has every code, how severe it is and what it means.</p>
+<h2 id="all">What it warns about, by kind</h2>
+<p>SignLens has ${String(warningCodes())} findings that can warn about or block a request on Solana, Ethereum and Base. These are the main kinds. Developers: <a href="/finding-codes">the full list</a> has every code.</p>
 <div class="table stack"><table role="table">
-<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What is wrong</th><th scope="col" role="columnheader">Codes</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What is wrong</th><th scope="col" role="columnheader">What SignLens does</th></tr></thead>
 <tbody role="rowgroup">${GROUPS.map(groupRow)}</tbody></table></div>`;
     return {
         path: '/warnings/',
