@@ -6,24 +6,17 @@ import { findingLine, summaryHtml, VERIFIED_BADGE, verdictCard } from '../explan
 import { html } from '../html.ts';
 import { installButtons, type Page } from '../page.ts';
 import { load, loadRequest } from '../shown.ts';
-import { CHROME, CONTACT_EMAIL, FIREFOX, NAME, ORIGIN, RELEASES, REPOSITORY, VERSION } from '../site.ts';
-import { comparisonTable } from './coverage.ts';
+import { CHROME, FIREFOX, NAME, ORIGIN, RELEASES, REPOSITORY, VERSION } from '../site.ts';
 import { INCIDENTS } from './incidents.ts';
-import { WARNINGS, warningCodes } from './warnings.ts';
+import { WARNINGS } from './warnings.ts';
+
+/** The warnings shown here; the rest are on their own page. */
+const SHOWN = ['token-account-owner-change', 'unlimited-token-approval', 'address-poisoning', 'unknown-program'];
 
 /** What a balance preview shows leaving the wallet, beside what SignLens says, for the table. */
 const TABLE: { on: string; slug: string; leaves: string; example: string; ethereum?: true }[] = [
     { on: 'Kamino', slug: 'kamino-lend-deposit', leaves: '4,635.28675 USDC', example: '/examples/lending' },
-    {
-        on: 'Raydium',
-        slug: 'raydium-clmm-open-position',
-        leaves: 'up to 33.874114 USDC and 0.00985543 GOOGLx',
-        example: '/examples/liquidity',
-    },
-    { on: 'Orca', slug: 'orca-whirlpool-add-liquidity', leaves: 'up to 2.0004 SOL and 0.0019912 ETH', example: '/examples/liquidity' },
-    { on: 'Jito', slug: 'jito-stake', leaves: '0.01 SOL', example: '/examples/staking' },
     { on: 'Jupiter', slug: 'jupiter-perps-limit-order', leaves: '1.922511449 SOL', example: '/examples/trading' },
-    { on: 'Aave, on Ethereum', slug: 'ethereum-aave-supply', leaves: '0.06037747 WBTC', example: '/examples/ethereum', ethereum: true },
     { on: 'Uniswap, on Ethereum', slug: 'ethereum-uniswap-swap', leaves: '250 USDT', example: '/examples/ethereum', ethereum: true },
 ];
 
@@ -34,22 +27,14 @@ export function homePage(): Page {
 <h1>Know what you're signing on Solana and Ethereum</h1>
 <p class="lead">${NAME} is a free browser extension that says in plain words what each Solana transaction and Ethereum request does before your wallet signs it, and blocks the ones it cannot read. Support for Base is early.</p>
 ${installButtons()}
+<p class="muted fine">For Chrome, Brave, Edge and Firefox on a computer. Beta, version ${VERSION}; <a href="/privacy">it asks SignLens's server for the explanation</a>.</p>
 <ul class="trust"><li>Holds no keys</li><li><a href="${REPOSITORY}">Open-source extension</a>, built reproducibly</li><li>Works with the wallet you already use: Phantom, Backpack, Solflare, MetaMask and others</li></ul>
-<p class="muted fine">The extension is a beta, version ${VERSION}, for Chrome, Brave, Edge and Firefox on a computer; <a href="/privacy">it asks SignLens's server for the explanation</a>.</p>
 </div>
 <div class="contrast">
 <div class="preview"><p class="label">A balance preview shows</p><p class="nothing">No tokens leave your wallet</p></div>
 <p class="label">SignLens shows, for the same transaction</p>
 ${verdictCard(handover, html`A constructed transaction, built to show this case: <a href="/warnings/token-account-owner-change">a signature that gives an account away</a>.`)}
 </div>
-</section>
-<section class="band">
-<h2 id="for">Who ${NAME} is for</h2>
-<ul class="cards grid doors">
-<li><h3><a href="/install">Using a browser wallet</a></h3><p>A free extension for Chrome, Brave, Edge and Firefox. It explains each request in plain words before Phantom, Backpack, Solflare, MetaMask or another wallet asks you to sign.</p><p><a href="/install">Install it</a>, or <a href="/examples/">see what it shows</a>.</p></li>
-<li><h3><a href="/for-wallets">Building a wallet</a></h3><p>The engine behind the extension, for your own screen: a verdict, the findings and each effect as JSON, from an API or built into your wallet. It fully explained ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed on Solana, and ${ETHEREUM_COVERAGE.share} of ${ETHEREUM_COVERAGE.sample} on Ethereum (<a href="/coverage">how it was measured</a>).</p><p><a href="/for-wallets">${NAME} for wallets</a>, and <a href="/api">the API</a>.</p></li>
-<li><h3><a href="/for-agents">Building an agent</a></h3><p>Before your agent signs, send the transaction and the policy its wallet's owner wrote. The same engine answers allow or deny, with the reasons.</p><p><a href="/for-agents">${NAME} for agents</a>, and <a href="/policy-check">the policy check</a>.</p></li>
-</ul>
 </section>
 <section class="band">
 <h2>How it works</h2>
@@ -61,6 +46,7 @@ ${requestDiagram()}
 <li><h3>Connect through SignLens</h3><p>When a dapp asks you to connect a wallet, choose <b>SignLens</b>, not your wallet itself. It connects, in turn, to your own wallet in the same page.</p></li>
 <li><h3>Read, then continue</h3><p>Every request opens the SignLens window first. Continue, and it is passed on, unchanged, to your wallet, where you approve or reject as usual.</p></li>
 </ol>
+<p><b>Not a wallet.</b> It holds no keys and signs nothing. Your wallet still asks you for every signature, as it did before.</p>
 <p><a href="/install">Installing it, step by step</a>, and <a href="/how-it-works">how it reads a transaction</a>.</p>
 </div>
 <figure><picture><source media="(prefers-color-scheme: dark)" srcset="/images/deposit-dark.webp"><img src="/images/deposit-light.webp" width="440" height="575" loading="lazy" alt="The SignLens window on a deposit: OK, Deposit 4,635.28675 USDC, with the verified badge, into Kamino Lend as collateral; what it does, from your wallet to Kamino Lend, the fee and how long it is valid; and Reject and Continue to Phantom"></picture></figure>
@@ -68,9 +54,9 @@ ${requestDiagram()}
 </section>
 <section class="band">
 <h2>It warns about what a balance preview cannot show</h2>
-<p>Some of the worst transactions take nothing when you sign them: they hand over the right to take it later. SignLens flags them right under the verdict. Each line below is what it says of a real or a constructed transaction.</p>
-<ul class="cards grid">${WARNINGS.map((w) => html`<li><h3><a href="/warnings/${w.slug}">${w.name}</a></h3><p>${w.gist}</p>${findingLine(load(w.example).recording)}</li>`)}</ul>
-<p>In all, ${String(warningCodes())} findings can warn about or block a request. <a href="/warnings/#all">What they check for</a>, and <a href="/finding-codes">the full list</a>.</p>
+<p>Some of the worst transactions take nothing when you sign them: they hand over the right to take it later. SignLens flags them right under the verdict. Each card ends with what it says of one, real or constructed.</p>
+<ul class="cards grid">${WARNINGS.filter((w) => SHOWN.includes(w.slug)).map((w) => html`<li><h3><a href="/warnings/${w.slug}">${w.name}</a></h3><p>${w.gist}</p>${findingLine(load(w.example).recording)}</li>`)}</ul>
+<p><a href="/warnings/">All seven, and everything it checks for</a>.</p>
 </section>
 <section class="band">
 <h2>Real attacks, read by SignLens</h2>
@@ -85,7 +71,7 @@ ${requestDiagram()}
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">On</th><th scope="col" role="columnheader">Leaves your wallet</th><th scope="col" role="columnheader">SignLens says</th></tr></thead>
 <tbody role="rowgroup">${TABLE.map((row) => html`<tr role="row"><td role="cell" data-label="On"><a href="${row.example}">${row.on}</a></td><td role="cell" data-label="Leaves your wallet">${row.leaves}</td><td role="cell" data-label="SignLens says">${summaryHtml((row.ethereum ? loadRequest(row.slug) : load(row.slug)).recording)}</td></tr>`)}</tbody>
 </table></div>
-<p>The badge ${VERIFIED_BADGE} marks a token or an account SignLens knows by its address, not by the name it gives itself; "≤" an amount the program may take less of. <a href="/examples/">More examples</a>, from lending to multisig proposals, on Solana and <a href="/examples/ethereum">on Ethereum</a>.</p>
+<p>The badge ${VERIFIED_BADGE} marks a token or an account SignLens knows by its address, not by the name it gives itself; "≥" the least that must come out. <a href="/examples/">More examples</a>, from lending to multisig proposals, on Solana and <a href="/examples/ethereum">on Ethereum</a>. <a href="/compare">How SignLens compares</a> with wallet previews, scam lists, explorers and hardware wallets.</p>
 </section>
 <section class="band">
 <h2 id="works-with">What it explains</h2>
@@ -94,24 +80,10 @@ ${requestDiagram()}
 <p><a href="/supported">The full list</a>.</p>
 </section>
 <section class="band">
-<h2 id="for-wallets">For wallets: the same engine, behind an API or in your wallet</h2>
-<p>The extension is one way to use ${NAME}. The engine behind it is available to wallets: send it what a dapp wants signed, on Solana and Ethereum and, early, on Base, and it answers with a verdict, a summary, the findings and each effect in words, as JSON for your own screen. Try it through the public API, with no key. For production, wallets use a dedicated API or build the engine into the wallet, where it runs with no network access; both are by agreement. The extension is open source so that anyone can check what it does; the engine and its descriptions are ${NAME}'s own work.</p>
-${comparisonTable()}
-<p class="fine">Measured on ${COVERAGE.date}; Ledger's and sRFC 39's figures are upper bounds. <a href="/coverage">The method and the sample</a>.</p>
-<p><a href="/for-wallets">${NAME} for wallets</a>, <a href="/srfc-39">what a wallet gets that sRFC 39 alone does not give</a>, <a href="/api">the API reference</a>, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
-</section>
-<section class="band">
-<h2 id="for-agents">For agents: a check before a wallet signs with nobody reading</h2>
-<p>An agent that holds a wallet signs without a person to read the window. Its owner can say beforehand what it may do: which programs, how much of each token in one transaction, who may receive, and whether it may approve a spender or hand over an account. ${NAME} checks each Solana transaction against that policy, as it reads the transaction for a person, and answers allow or deny with the reasons. <a href="/for-agents">${NAME} for agents</a>.</p>
-</section>
-<section class="band">
-<h2>What it isn't</h2>
-<ul>
-<li><b>Not a wallet.</b> It holds no keys and signs nothing. Your wallet still asks you for every signature, as it did before.</li>
-<li><b>Not a guarantee.</b> OK means SignLens read every instruction and found nothing to warn about, not that a trade is a good one or a token worth holding. If an explanation looks wrong, press Wrong under it and say why.</li>
-<li><b>Not a guess.</b> What it cannot read, it says it cannot read, and a program it does not know blocks the request. A simulation, or an account it reads, is shown as the claim of the Solana node that gave it, not as fact.</li>
-<li><b>The extension is not offline, in this beta.</b> It asks SignLens's server for the explanation, and the server sees the transaction; <a href="/privacy">the privacy page</a> says what it keeps. The engine itself needs no network, and <a href="/for-wallets#ways">runs offline inside a wallet</a>.</li>
-<li><b>Not on every chain yet.</b> SignLens explains Solana mainnet, Ethereum mainnet and, early, Base. It runs in Chrome, Brave, Edge and Firefox on a computer.</li>
+<h2 id="for">Building a wallet or an agent?</h2>
+<ul class="cards grid doors">
+<li id="for-wallets"><h3><a href="/for-wallets">Building a wallet</a></h3><p>The engine behind the extension, for your own screen: a verdict, the findings and each effect as JSON, from an API or built into your wallet. It fully explained ${COVERAGE.share} of ${COVERAGE.sample} transactions ordinary users signed on Solana, and ${ETHEREUM_COVERAGE.share} of ${ETHEREUM_COVERAGE.sample} on Ethereum (<a href="/coverage">how it was measured</a>).</p><p><a href="/for-wallets">${NAME} for wallets</a>, and <a href="/api">the API</a>.</p></li>
+<li id="for-agents"><h3><a href="/for-agents">Building an agent</a></h3><p>Before your agent signs, send the transaction and the policy its wallet's owner wrote. The same engine answers allow or deny, with the reasons.</p><p><a href="/for-agents">${NAME} for agents</a>, and <a href="/policy-check">the policy check</a>.</p></li>
 </ul>
 </section>
 <section class="band get">
