@@ -82,8 +82,9 @@ ${shown('raydium-clmm-open-position')}
 
 export function clearSigningPage(): Page {
     const h1 = 'Clear signing and blind signing on Solana';
+    const updated = '2026-12-28';
     const body = html`<h1>${h1}</h1>
-${published('2026-10-28')}
+${published('2026-10-28', updated)}
 <p class="lead">Clear signing means seeing what a transaction will actually do, in plain words decoded from the bytes you are about to sign, before you approve it. You read the action itself: deposit 4,635 USDC into Kamino Lend as collateral, let this key spend your USDC, or make that key the owner of this account. Blind signing is approving a transaction you cannot read: you see a hash on a hardware wallet's screen, or you trust the dapp to tell the truth about what its bytes do. Most Solana wallets show something in between: the balance changes a transaction would cause. The costliest attacks change no balance when you sign them.</p>
 <h2 id="today">What signing looks like on Solana today</h2>
 <dl class="facts">
@@ -111,7 +112,7 @@ ${shown('kamino-lend-deposit')}
 <p>It proposes that each program's IDL carry display rules: an intent for each instruction, such as "Transfer 10 wSOL to toly.sol.", labels for its accounts and arguments, and how to format amounts, dates and durations. Wallets would fetch them with the IDL; hardware wallets would carry them in their firmware or be given them while signing, and must be able to show the intent from the IDL and the instruction data alone.</p>
 <p>The open question is trust. An IDL is written by the program's own authors, and a drainer can describe its program as harmless: replies in the discussion propose curated lists of trusted programs, and verified builds to establish where an IDL comes from. Ledger, for now, is the curator: "Until dapp developers publish this metadata themselves, the Ledger curated registry carries it", and each description it sends the device is signed by Ledger. On 29 May 2026 Ledger proposed sRFC 41, which follows value from one instruction to the next to state what a whole transaction does; its clear signing reads both. As of November 2026 sRFC 39 is still a draft. On Ethereum the equivalent is ERC-7730, the clear-signing standard Ledger started and handed to the Ethereum Foundation on 12 May 2026.</p>
 <h2 id="now">Clear signing on Solana now</h2>
-<p>Ledger is one of the first to read display rules like sRFC 39's, on the device's own screen, for the programs it has reviewed. Everywhere else, clear signing on Solana means decoding a transaction before your wallet asks you to sign it. That is what SignLens does: dapps connect it like a wallet, and it explains each transaction in its own window, from a reviewed description of each program it knows, then passes it on unchanged to your wallet (<a href="/how-it-works">how it works</a>). A program it has no description of is not guessed at: the request is <a href="/warnings/unknown-program">blocked</a>. It is free, works in front of Phantom, Backpack, Solflare and other Solana wallets, and runs in Chrome, Brave, Edge and Firefox on a computer. <a href="/compare">How it compares</a> with wallet previews, scam lists, explorers and hardware wallets.</p>
+<p>Ledger is one of the first to read display rules like sRFC 39's, on the device's own screen, for the programs it has reviewed. Trezor shows Solana's own programs in words, and no app (<a href="/coverage#wallets">the wallets compared</a>). For the rest, clear signing on Solana means decoding a transaction before your wallet asks you to sign it. That is what SignLens does: dapps connect it like a wallet, and it explains each transaction in its own window, from a reviewed description of each program it knows, then passes it on unchanged to your wallet (<a href="/how-it-works">how it works</a>). A program it has no description of is not guessed at: the request is <a href="/warnings/unknown-program">blocked</a>. It is free, works in front of Phantom, Backpack, Solflare and other Solana wallets, and runs in Chrome, Brave, Edge and Firefox on a computer. <a href="/compare">How it compares</a> with wallet previews, scam lists, explorers and hardware wallets.</p>
 <p>How far each reaches can be measured. On ${COVERAGE.date}, of ${COVERAGE.sample} transactions ordinary users signed, the programs with display rules on chain covered at most ${COVERAGE.srfc39.share}, the programs Ledger lists at most ${COVERAGE.ledger.share}, and SignLens fully explained ${COVERAGE.share}: <a href="/coverage">the measurement and its limits</a>.</p>
 <p>With a Ledger, the two work together. SignLens explains the transaction in its window before your wallet sees it, and blocks a program it has no description of rather than letting it be signed blind; the Ledger then shows, on a screen the computer cannot change, what it has a reviewed description of.</p>
 <h2 id="before-you-sign">What to do before you sign</h2>
@@ -127,7 +128,7 @@ ${shown('kamino-lend-deposit')}
         title: 'Clear signing on Solana: what it is and why it matters',
         description:
             "Clear signing shows what a Solana transaction does, in words, before you sign it. Blind signing on Solana today, Ledger's clear signing, and sRFC 39.",
-        updated: '2026-11-30',
+        updated,
         body,
         sources: [
             ['sRFC 39: Solana Clear Sign (draft, Solana Foundation)', 'https://github.com/solana-foundation/SRFCs/discussions/4'],
@@ -157,7 +158,7 @@ ${shown('kamino-lend-deposit')}
                 'https://www.nccgroup.com/research/in-depth-technical-analysis-of-the-bybit-hack/',
             ],
         ],
-        jsonLd: article(h1, '2026-10-28', '2026-11-16'),
+        jsonLd: article(h1, '2026-10-28', updated),
     };
 }
 

@@ -85,10 +85,14 @@ const NAV: Record<Section, { links: [string, string][]; cta: [string, string] }>
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-/** "Published 25 October 2026", under the heading of an article. */
-export function published(date: string): Html {
-    const [year, month, day] = date.split('-').map(Number);
-    return html`<p class="dated">Published <time datetime="${date}">${day} ${MONTHS[(month ?? 1) - 1]} ${year}</time></p>`;
+function day(date: string): Html {
+    const [year, month, of] = date.split('-').map(Number);
+    return html`<time datetime="${date}">${of} ${MONTHS[(month ?? 1) - 1]} ${year}</time>`;
+}
+
+/** "Published 25 October 2026", under the heading of an article, and when it was updated if the page says so. */
+export function published(date: string, updated?: string): Html {
+    return html`<p class="dated">Published ${day(date)}${updated ? html`, updated ${day(updated)}` : ''}</p>`;
 }
 
 /** Structured data for an article: its headline and when it was published and last changed. */
