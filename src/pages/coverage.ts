@@ -74,7 +74,7 @@ ${wallet('Trezor, on the device', `${W.trezor.solana} at most`, `${W.trezor.ethe
 ${wallet('Ambire, in the browser', 'Not supported', `${W.ambire.ethereum} at most`, `${W.ambire.apps} at most`)}
 ${wallet('The open standards alone: sRFC 39 on Solana, ERC-7730 on Ethereum', `${C.srfc39.share} at most`, `${W.erc7730.ethereum} at most`, `${W.erc7730.apps} at most`)}
 </tbody></table></div>
-<p>SignLens's figures are measured: the engine ran on every transaction, and one it could not read in full does not count. The others are upper bounds: a rule exists for the call, and whether the wallet showed it well was not tested. The last column says the most about apps, because sends, transfers and approvals are 81% of the Ethereum sample, and Trezor and Ambire have rules for most of those too. Ledger's list for Ethereum is not open to read, so no figure is given for it.</p>
+<p>SignLens's figures are measured: the engine ran on every transaction, and one it could not read in full does not count. The others are upper bounds: a rule exists for the call, and whether the wallet showed it well was not tested. The figure for calls to apps' own functions says the most about apps, because sends, transfers and approvals are 81% of the Ethereum sample, and Trezor and Ambire have rules for most of those too. Ledger's list for Ethereum is not open to read, so no figure is given for it.</p>
 <ul>
 <li>Trezor has shown app calls in words on its own screen since September 2026, on Ethereum, Base and other networks, from a public list built on <a href="/clear-signing#srfc-39">ERC-7730</a>: ${W.trezor.formats} functions of ${W.trezor.contracts} contracts on Ethereum. On Solana it knows Solana's own programs and no app.</li>
 <li>Ambire, a browser wallet for Ethereum and networks like it, has its own rules for about 40 apps and carries the ERC-7730 registry inside the app (version ${W.ambire.version}).</li>
@@ -89,7 +89,7 @@ ${wallet('The open standards alone: sRFC 39 on Solana, ERC-7730 on Ethereum', `$
         title: 'Coverage: 95.4% on Solana, 90.3% on Ethereum | SignLens',
         description:
             "SignLens fully explained 95.4% of 9,962 ordinary users' Solana transactions (Ledger's clear signing: at most 35.2%) and 90.3% of 10,153 on Ethereum.",
-        updated: measuredOrEdited('2026-12-28'),
+        updated: measuredOrEdited('2026-12-29'),
         section: 'wallets',
         contents: true,
         body,

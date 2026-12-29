@@ -11,7 +11,7 @@ import { load } from '../shown.ts';
 import { API, CONTACT_EMAIL, REPOSITORY } from '../site.ts';
 
 /** When the section's pages were last rewritten. */
-const UPDATED = measuredOrEdited('2026-12-28');
+const UPDATED = measuredOrEdited('2026-12-29');
 
 /** The transaction the examples ask about: an owner change, which a balance preview shows nothing of. */
 const EXAMPLE = 'token-account-handed-over';
@@ -265,7 +265,7 @@ ${coverageChart()}
 <li><b>The user's own accounts, worked out and named</b>: from the wallet address you send, the engine derives the user's token accounts and calls them theirs ("Your USDC account"), by arithmetic and not on the dapp's word. That is how it can say that a swap pays its output to an account that is not the user's, or that the account being handed over is the user's own.</li>
 <li><b>Names checked by address</b>: a token is called USDC only when its address is Circle's.</li>
 <li><b>A document, not a picture</b>: every sentence comes with its parts, so your wallet shows it in its own design. It is worded in English or in Simplified Chinese, which a native speaker reviewed: send the user's languages in the request's <code>locale</code> field, and the answer says which one it used.</li>
-<li><b>Both Solana transaction formats</b>, the versioned one with lookup tables and the newer v1.</li>
+<li><b>All three Solana transaction formats</b>: legacy, v0 with lookup tables, and v1.</li>
 <li><b>A check for a wallet nobody reads for</b>: the same engine judges a Solana transaction against a policy the wallet's owner wrote, and answers allow or deny with reasons. <a href="/for-agents">SignLens for agents</a>.</li>
 </ul>
 <h2 id="srfc-39">What a display standard alone does not give</h2>

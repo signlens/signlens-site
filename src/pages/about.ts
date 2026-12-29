@@ -64,7 +64,7 @@ ${shown('raydium-clmm-open-position')}
 <dt>"raw units"</dt>
 <dd>An amount of a token whose decimals SignLens does not know, in the token's smallest units: 1,000,000 raw units of a token with six decimals is 1.</dd>
 <dt>Short addresses</dt>
-<dd>The first and last four characters of an address, such as <code>Ffz5…piwg</code>; hover it for the whole address, or open the full text. Scammers make addresses that share those characters with one you use (<a href="/warnings/address-poisoning">address poisoning</a>), and SignLens flags one that shares them with yours or a contact's.</dd>
+<dd>The first and last four characters of an address, such as <code>Ffz5…piwg</code>; hover it for the whole address. Scammers make addresses that share those characters with one you use (<a href="/warnings/address-poisoning">address poisoning</a>), and SignLens flags one that shares them with yours or a contact's.</dd>
 <dt>The full text</dt>
 <dd>Everything the engine printed: each instruction with its fields, the signers, the fee, and how long the signature stays valid.</dd>
 <dt>The line under it</dt>
@@ -75,7 +75,7 @@ ${shown('raydium-clmm-open-position')}
         title: 'How SignLens works: clear signing on Solana and Ethereum',
         description:
             'Dapps connect SignLens like a wallet, but it holds no keys: it explains each request in its own window, then passes it unchanged to your real wallet.',
-        updated: '2026-12-28',
+        updated: '2026-12-29',
         contents: true,
         body,
     };

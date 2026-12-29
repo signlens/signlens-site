@@ -37,7 +37,7 @@ const LISTED_PROGRAMS: [string, string][] = [
     ['Kamino Lend', 'KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD'],
 ];
 
-const UPDATED = '2026-12-28';
+const UPDATED = '2026-12-29';
 
 interface Check {
     schema: string;
