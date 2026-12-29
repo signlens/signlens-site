@@ -194,6 +194,7 @@ export function forAgentsPage(): Page {
     if (typeof imitates !== 'string') throw new Error('agents: the example is no longer denied for its recipient');
     const body = html`<h1>SignLens for agents</h1>
 <p class="lead">Before an AI agent signs a Solana transaction, SignLens checks it against a policy the wallet's owner wrote and answers allow or deny, with the reasons. Your code signs on allow and stops on deny. One request to an API, open to try with no key.</p>
+<div class="actions"><a class="button primary" href="#try">Try the check</a><a class="button" href="#contact">Contact</a></div>
 ${agentDiagram(denied.explanation.summary?.text ?? '', imitates)}
 <p>The API keeps neither the policy nor the transaction, and holds no key of the wallet's.</p>
 <h2 id="policy">What the owner says in a policy</h2>
@@ -232,7 +233,7 @@ ${agentDiagram(denied.explanation.summary?.text ?? '', imitates)}
 </ol>
 <p id="where">Keep that code, and the policy the owner writes, in a service of your own that the model cannot change. The <code>policy.hash</code> in each answer says which policy was judged.</p>
 <p><a href="/policy-check">The reference</a> has the request's fields, the policy, the answer, every rule and its reason codes.</p>
-<h2 id="contact">Talk to us</h2>
+<h2 id="contact">Contact</h2>
 <p>Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> about a program your agent needs or how the check fits your wallet. For production, an agent team gets a dedicated API, with limits and availability by agreement.</p>`;
     return {
         path: '/for-agents',

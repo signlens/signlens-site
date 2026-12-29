@@ -241,7 +241,7 @@ function measured(): string {
 export function forWalletsPage(): Page {
     const body = html`<h1>SignLens for wallets</h1>
 <p class="lead">SignLens is a clear-signing engine for wallets. Give it what a dapp asks your user to sign, on Solana and Ethereum and, early, on Base, and it answers with what your wallet can show before the user signs: a verdict, a one-line summary, the findings, and each effect in words, as JSON.</p>
-<div class="actions"><a class="button primary" href="#try">Try the API</a><a class="button" href="#contact">Write to us</a></div>
+<div class="actions"><a class="button primary" href="#try">Try the API</a><a class="button" href="#contact">Contact</a></div>
 ${walletDiagram(load(EXAMPLE))}
 ${coverageChart()}
 <h2 id="try">Try it</h2>
@@ -276,7 +276,7 @@ ${coverageChart()}
 <p>The extension already works this way in front of any wallet, a hardware wallet's browser extension included: <a href="/faq#ledger">with a Ledger or another hardware wallet</a>.</p>
 <h2 id="open">What is open, and what is not</h2>
 <p>The extension is open source under the Apache 2.0 licence (<a href="${REPOSITORY}">its repository</a>), and each release is built reproducibly, so anyone can check what it sends and that it passes a request on unchanged. The engine and its library of program descriptions are SignLens's own work and are not public: they are what the API serves and what a wallet licenses.</p>
-<h2 id="contact">Talk to us</h2>
+<h2 id="contact">Contact</h2>
 <p>Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> about a dedicated API for production, running the engine inside your wallet, a program or a contract you need explained, or a language.</p>`;
     return {
         path: '/for-wallets',
