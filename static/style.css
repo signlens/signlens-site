@@ -130,6 +130,16 @@ img {
     height: auto;
 }
 
+/* Words for a screen reader only. */
+.unseen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 .skip {
     position: absolute;
     left: -999px;
@@ -143,6 +153,17 @@ img {
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--accent);
     border-radius: 0.35rem;
+}
+
+.sources {
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+/* Each source tall enough to tap. */
+.sources a {
+    display: inline-block;
+    padding: 0.15rem 0;
 }
 
 /* The first letters of a long table's rows, each large enough to tap. */
@@ -1259,11 +1280,6 @@ ul.contents li a:hover {
         columns: 2;
         column-gap: 2rem;
     }
-}
-
-.sources {
-    font-size: 0.9rem;
-    overflow-wrap: anywhere;
 }
 
 dl.facts dt {

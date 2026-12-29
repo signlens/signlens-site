@@ -294,7 +294,7 @@ function comparisonTable(): Html {
     const row = (what: string, signlens: string, ledger: string, srfc: string): Html =>
         html`<tr role="row"><td role="cell" data-label="">${what}</td><td role="cell" data-label="SignLens">${signlens}</td><td role="cell" data-label="Ledger's clear signing">${ledger}</td><td role="cell" data-label="sRFC 39 alone">${srfc}</td></tr>`;
     return html`<div class="table stack"><table role="table">
-<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"></th><th scope="col" role="columnheader">SignLens</th><th scope="col" role="columnheader">Ledger's clear signing</th><th scope="col" role="columnheader">sRFC 39 alone</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="unseen">What is compared</span></th><th scope="col" role="columnheader">SignLens</th><th scope="col" role="columnheader">Ledger's clear signing</th><th scope="col" role="columnheader">sRFC 39 alone</th></tr></thead>
 <tbody role="rowgroup">
 ${row(`Of ${COVERAGE.sample} ordinary users' transactions, ${COVERAGE.date}`, `${COVERAGE.share} fully explained`, `${COVERAGE.ledger.share} at most`, `${COVERAGE.srfc39.share} at most`)}
 ${row('Where the descriptions come from', 'Written and reviewed by SignLens, tested on mainnet transactions', `Reviewed and signed by Ledger: ${COVERAGE.ledger.programs} programs`, "Each program's own authors; on chain for eight of Solana's own programs and eight others")}
