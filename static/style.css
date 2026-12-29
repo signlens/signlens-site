@@ -189,7 +189,26 @@ header.site .bar {
 .sections a:hover,
 .sections a[aria-current] {
     color: var(--text);
+}
+
+.sections a[aria-current] {
     font-weight: 600;
+}
+
+/* Each keeps the width it has in bold, so the row stands still from one part to the next. */
+@media (min-width: 40.01rem) {
+    .sections a {
+        display: inline-grid;
+        justify-items: center;
+    }
+
+    .sections a::after {
+        content: attr(data-label) / '';
+        height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        font-weight: 600;
+    }
 }
 
 header.site .sub {

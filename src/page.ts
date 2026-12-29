@@ -156,7 +156,7 @@ ${page.jsonLd ? raw(`<script type="application/ld+json">${JSON.stringify(page.js
 <a class="skip" href="#main">Skip to the content</a>
 <header class="site"><div class="bar">
 <a class="brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/icon.svg"><img src="/icon-light.svg" alt="" width="28" height="28"></picture>${NAME}</a>
-<div class="sections" role="navigation" aria-label="SignLens for">${SECTIONS.map(([name, href, label]) => html`<a href="${href}"${name === section ? raw(page.path === href ? ' aria-current="page"' : ' aria-current="true"') : ''}>${label}</a>`)}</div>
+<div class="sections" role="navigation" aria-label="SignLens for">${SECTIONS.map(([name, href, label]) => html`<a href="${href}" data-label="${label}"${name === section ? raw(page.path === href ? ' aria-current="page"' : ' aria-current="true"') : ''}>${label}</a>`)}</div>
 </div>
 <div class="bar sub">
 <nav aria-label="${SECTIONS.find(([name]) => name === section)?.[2] ?? ''}">${menu.links.map(([href, label]) => html`<a href="${href}"${current(page.path, href) ? raw(' aria-current="page"') : ''}>${label}</a>`)}<a class="cta" href="${menu.cta[0]}"${current(page.path, menu.cta[0]) ? raw(' aria-current="page"') : ''}>${menu.cta[1]}</a></nav>
