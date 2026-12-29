@@ -121,6 +121,7 @@ export function privacyPage(): Page {
         description:
             'What the SignLens extension sends to its API, your RPC and the token list, what is kept, and what signlens.dev counts.',
         updated: '2026-12-28',
+        contents: true,
         body,
     };
 }

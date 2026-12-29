@@ -24,6 +24,8 @@ export interface Page {
     section?: Section;
     /** The menu's entry for a page the menu does not hold: the page it is read from. */
     under?: string;
+    /** Lists the page's sections after its introduction, to jump to: for a long page whose body has no list of its own. */
+    contents?: boolean;
 }
 
 /** The site's three readers: people with a browser wallet, teams building a wallet, teams building an agent. */
@@ -121,6 +123,34 @@ function mark(page: Page, href: string): Html | string {
     return page.under === href ? raw(' aria-current="true"') : '';
 }
 
+/** A body with its sections listed after the lead and the paragraphs that go on from it: each subheading outside a list, and each heading that has none. A heading without an id is given one from its words. */
+function withContents(page: Page): Html {
+    const steps = /<ol[^>]*>[\s\S]*?<\/ol>/g;
+    const inSteps = [...page.body.value.matchAll(steps)].map((m) => [m.index, m.index + m[0].length] as const);
+    const found: { level: string; id: string; words: string }[] = [];
+    const body = page.body.value.replace(
+        /<h([23])(?: id="([^"]*)")?>(.*?)<\/h\1>/g,
+        (heading, level: string, id: string | undefined, words: string, at: number) => {
+            if (inSteps.some(([from, to]) => at > from && at < to)) return heading;
+            const named =
+                id ??
+                words
+                    .toLowerCase()
+                    .replace(/&[^;]*;/g, '')
+                    .replace(/[^a-z0-9]+/g, '-')
+                    .replace(/^-|-$/g, '');
+            found.push({ level, id: named, words });
+            return `<h${level} id="${named}">${words}</h${level}>`;
+        },
+    );
+    const entries = found.filter(({ level }, i) => level === '3' || found[i + 1]?.level !== '3');
+    const list = `<ul class="contents plain">${entries.map(({ id, words }) => `<li><a href="#${id}">${words}</a></li>`).join('')}</ul>`;
+    const lead = /<p class="lead">[\s\S]*?<\/p>(?:\s*<p>[\s\S]*?<\/p>)*/.exec(body);
+    if (lead === null) throw new Error(`${page.path}: no lead to list the sections after`);
+    const end = lead.index + lead[0].length;
+    return raw(`${body.slice(0, end)}\n${list}${body.slice(end)}`);
+}
+
 /** What a page ends with: the way in for its reader. */
 function next(page: Page, section: Section): Html | string {
     if (page.hidden || page.path === '/' || page.path === '/install' || page.path === '/for-wallets' || page.path === '/for-agents')
@@ -170,7 +200,7 @@ ${page.jsonLd ? raw(`<script type="application/ld+json">${JSON.stringify(page.js
 <nav aria-label="${SECTIONS.find(([name]) => name === section)?.[2] ?? ''}">${menu.links.map(([href, label]) => html`<a href="${href}"${mark(page, href)}>${label}</a>`)}<a class="cta" href="${menu.cta[0]}"${current(page.path, menu.cta[0]) ? raw(' aria-current="page"') : ''}>${menu.cta[1]}</a></nav>
 </div></header>
 <main id="main"${page.wide ? raw(' class="wide"') : ''}>
-${page.body}
+${page.contents ? withContents(page) : page.body}
 ${next(page, section)}
 ${page.sources ? html`<h2>Sources</h2><ul class="sources">${page.sources.map(([label, url]) => html`<li><a href="${url}">${label}</a></li>`)}</ul>` : ''}
 </main>

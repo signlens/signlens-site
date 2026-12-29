@@ -1175,13 +1175,35 @@ ul.contents {
     font-size: 0.95rem;
 }
 
-ul.contents > li {
-    break-inside: avoid;
-    margin-bottom: 1.25rem;
+ul.contents ul {
+    list-style: none;
+    padding: 0;
 }
 
-/* The section's name is a label over its questions; the questions read as a list, not as a block of links. */
-ul.contents > li > a {
+ul.contents li {
+    break-inside: avoid;
+    padding: 0.15rem 0;
+    line-height: 1.4;
+}
+
+/* On a phone each is as tall as a fingertip. */
+@media (max-width: 40rem) {
+    ul.contents li {
+        padding: 0;
+    }
+
+    ul.contents li a {
+        display: block;
+        padding: 0.5rem 0;
+    }
+}
+
+/* A section's name is a label over its questions. */
+ul.contents:not(.plain) > li {
+    margin: 0 0 1.25rem;
+}
+
+ul.contents:not(.plain) > li > a {
     display: block;
     margin-bottom: 0.3rem;
     font-size: 0.8rem;
@@ -1190,21 +1212,6 @@ ul.contents > li > a {
     text-transform: uppercase;
     text-decoration: none;
     color: var(--muted);
-}
-
-ul.contents ul {
-    list-style: none;
-    padding: 0;
-}
-
-ul.contents ul li {
-    margin: 0.3rem 0;
-    line-height: 1.4;
-}
-
-ul.contents ul a {
-    color: var(--text);
-    text-decoration: none;
 }
 
 ul.contents li a:hover {

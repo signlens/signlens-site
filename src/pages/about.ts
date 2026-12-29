@@ -76,6 +76,7 @@ ${shown('raydium-clmm-open-position')}
         description:
             'Dapps connect SignLens like a wallet, but it holds no keys: it explains each request in its own window, then passes it unchanged to your real wallet.',
         updated: '2026-12-28',
+        contents: true,
         body,
     };
 }

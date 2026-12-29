@@ -267,8 +267,8 @@ export function policyCheckPage(): Page {
     const body = html`<h1>The SignLens policy check</h1>
 <p class="lead">The policy check answers one question for the owner of a wallet an AI agent holds: does this Solana transaction, as SignLens explains it, stay inside the policy I wrote? Send the transaction and the policy to <code>POST ${API}/v2/check</code>; the answer is <code>allow</code> or <code>deny</code>, with reasons as stable codes and the explanation they rest on. <a href="/for-agents">What it is for</a>.</p>
 <ul class="contents">
-<li><a href="#request">Asking</a><ul><li><a href="#request">The request</a></li><li><a href="#fields">The request's fields</a></li><li><a href="#policy">The policy</a></li><li><a href="#token-caps">A policy with a token cap</a></li><li><a href="#sol">SOL and wrapped SOL</a></li><li><a href="#tips">A tip to Jito</a></li></ul></li>
-<li><a href="#answer">The answer</a><ul><li><a href="#answer">What it holds</a></li><li><a href="#allowed">An allowed transaction</a></li></ul></li>
+<li><a href="#request">Asking</a><ul><li><a href="#request">The request</a></li><li><a href="#answer">The answer</a></li><li><a href="#fields">The request's fields</a></li></ul></li>
+<li><a href="#policy">The policy</a><ul><li><a href="#policy">Its fields</a></li><li><a href="#token-caps">A policy with a token cap</a></li><li><a href="#sol">SOL and wrapped SOL</a></li><li><a href="#tips">A tip to Jito</a></li><li><a href="#allowed">An allowed transaction</a></li></ul></li>
 <li><a href="#rules">The rules</a><ul><li><a href="#rules">The rules and their reason codes</a></li><li><a href="#program-accounts">A program's own account</a></li><li><a href="#position">A position that is credited</a></li></ul></li>
 <li><a href="#limits">Using it</a><ul><li><a href="#limits">Limits</a></li><li><a href="#kept">What is kept</a></li></ul></li>
 </ul>

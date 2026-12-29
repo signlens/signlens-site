@@ -91,6 +91,7 @@ ${wallet('The open standards alone: sRFC 39 on Solana, ERC-7730 on Ethereum', `$
             "SignLens fully explained 95.4% of 9,962 ordinary users' Solana transactions (Ledger's clear signing: at most 35.2%) and 90.3% of 10,153 on Ethereum.",
         updated: measuredOrEdited('2026-12-28'),
         section: 'wallets',
+        contents: true,
         body,
         sources: [
             [
