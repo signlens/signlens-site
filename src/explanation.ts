@@ -269,6 +269,12 @@ function sectionsText(e: Explanation): string {
         .join('\n\n');
 }
 
+/** An Ethereum account in the capitals the explanation writes it in, which are its checksum; as it came when the explanation does not name it. */
+function asWritten(account: string, e: Explanation): string {
+    const named = JSON.stringify(e).match(/0x[0-9a-fA-F]{40}(?![0-9a-fA-F])/g) ?? [];
+    return named.find((address) => address !== account && address.toLowerCase() === account.toLowerCase()) ?? account;
+}
+
 /** The card for an Ethereum request, as the window shows it. */
 export function requestCard(request: Asked, recording: Recording): Html {
     const e = recording.explanation;
@@ -287,7 +293,7 @@ ${
         : ''
 }
 <details class="full"><summary>Every field, as the window lists it</summary><pre tabindex="0" aria-label="Every field">${sectionsText(e)}</pre></details>
-<figcaption>${origin}. Explained for <code>${short(String(request.body.account))}</code>, by ${recording.engine}, on ${day(recording.recorded)}. <a href="/how-it-works#reading">How to read this</a>.</figcaption>
+<figcaption>${origin}. Explained for <code>${short(asWritten(String(request.body.account), e))}</code>, by ${recording.engine}, on ${day(recording.recorded)}. <a href="/how-it-works#reading">How to read this</a>.</figcaption>
 </figure>`;
 }
 

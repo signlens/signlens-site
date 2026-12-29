@@ -1311,3 +1311,8 @@ ul.cards.pairs li {
     flex-direction: column;
     font-size: 0.95rem;
 }
+
+/* A card's last line, under its text, is level with its neighbour's. */
+ul.cards.pairs li p + p:last-child {
+    margin-top: auto;
+}
