@@ -666,6 +666,12 @@ ul.trust li::before {
         margin-left: calc(50% - 31rem);
     }
 
+    /* So is the table of the policy's rules, whose codes stay whole and leave its sentences little room. */
+    .table.rules {
+        width: 62rem;
+        margin-left: calc(50% - 31rem);
+    }
+
     .lane {
         max-width: none;
     }
@@ -912,6 +918,16 @@ td {
 
 th {
     background: var(--raised);
+}
+
+td[data-label='Denies when'] {
+    width: 50%;
+}
+
+@media (max-width: 40rem) {
+    td[data-label='Denies when'] {
+        width: auto;
+    }
 }
 
 /* A table that stays one on a phone gives its columns what room there is. */

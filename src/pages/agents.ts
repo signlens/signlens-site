@@ -326,7 +326,7 @@ export function policyCheckPage(): Page {
 <p>The decision is <code>${allowed.decision}</code>: the signer is the policy's wallet, the one program the transaction invokes is listed, the 4.22143 SOL the swap sells and the fee are together under <code>spend.native</code>, the swap has a minimum output, and the JUP arrives in the wallet.</p>
 <h2 id="rules">The rules and their reason codes</h2>
 <p>Everything is denied that is not shown to be allowed. The rules, in the order they are judged:</p>
-<div class="table stack"><table role="table">
+<div class="table stack rules"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Rule</th><th scope="col" role="columnheader">Denies when</th><th scope="col" role="columnheader">Reason codes</th></tr></thead>
 <tbody role="rowgroup">${RULES.map(([rule, when, list]) => html`<tr role="row"><td role="cell" data-label="Rule"><code>${rule}</code></td><td role="cell" data-label="Denies when">${html([when] as unknown as TemplateStringsArray)}</td><td role="cell" data-label="Reason codes">${codes(list)}</td></tr>`)}</tbody>
 </table></div>
