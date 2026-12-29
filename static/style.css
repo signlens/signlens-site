@@ -266,6 +266,12 @@ header.site nav a.cta:hover {
     font-weight: 600;
 }
 
+/* The page the button leads to is this one. */
+header.site nav a.cta[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+
 /* On a phone the menu sits under the name, in two short rows. */
 @media (max-width: 40rem) {
     header.site .bar {
@@ -1280,6 +1286,12 @@ footer.site nav div {
     footer.site nav a {
         padding: 0.45rem 0;
     }
+}
+
+footer.site nav a[aria-current] {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
 }
 
 footer.site nav h2 {

@@ -87,6 +87,50 @@ const NAV: Record<Section, { links: [string, string][]; cta: [string, string] }>
     },
 };
 
+/** The footer's columns: every page a reader may look for. */
+const FOOTER: [string, [string, string][]][] = [
+    [
+        'Browser extension',
+        [
+            ['/install', 'Install'],
+            ['/how-it-works', 'How it works'],
+            ['/supported', 'What it explains'],
+            ['/faq', 'FAQ'],
+            ['/privacy', 'Privacy'],
+            ['/security', 'Security'],
+            [REPOSITORY, 'Source on GitHub'],
+        ],
+    ],
+    [
+        'Learn',
+        [
+            ['/examples/', 'Examples'],
+            ['/warnings/', 'Warnings'],
+            ['/incidents/', 'Incidents'],
+            ['/clear-signing', 'Clear signing on Solana'],
+            ['/compare', 'Compared with wallet previews'],
+        ],
+    ],
+    [
+        'For wallets',
+        [
+            ['/for-wallets', 'SignLens for wallets'],
+            ['/srfc-39', 'Beyond sRFC 39'],
+            ['/coverage', 'Coverage'],
+            ['/api', 'API'],
+            ['/engine', 'The engine in a wallet'],
+            ['/finding-codes', 'Finding codes'],
+        ],
+    ],
+    [
+        'For agents',
+        [
+            ['/for-agents', 'SignLens for agents'],
+            ['/policy-check', 'The policy check'],
+        ],
+    ],
+];
+
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /** A date as the site writes it: "25 October 2026". */
@@ -207,31 +251,14 @@ ${page.sources ? html`<h2>Sources</h2><ul class="sources">${page.sources.map(([l
 </main>
 <footer class="site"><div class="bar">
 <nav aria-label="More">
-<div><h2>Browser extension</h2>
-<a href="/install">Install</a>
-<a href="/how-it-works">How it works</a>
-<a href="/supported">What it explains</a>
-<a href="/faq">FAQ</a>
-<a href="/privacy">Privacy</a>
-<a href="/security">Security</a>
-<a href="${REPOSITORY}">Source on GitHub</a></div>
-<div><h2>Learn</h2>
-<a href="/examples/">Examples</a>
-<a href="/warnings/">Warnings</a>
-<a href="/incidents/">Incidents</a>
-<a href="/clear-signing">Clear signing on Solana</a>
-<a href="/compare">Compared with wallet previews</a></div>
-<div><h2>For wallets</h2>
-<a href="/for-wallets">SignLens for wallets</a>
-<a href="/srfc-39">Beyond sRFC 39</a>
-<a href="/coverage">Coverage</a>
-<a href="/api">API</a>
-<a href="/engine">The engine in a wallet</a>
-<a href="/finding-codes">Finding codes</a></div>
-<div><h2>For agents</h2>
-<a href="/for-agents">SignLens for agents</a>
-<a href="/policy-check">The policy check</a></div>
-</nav>
+${FOOTER.map(
+    ([name, links]) => html`<div><h2>${name}</h2>
+${links.map(
+    ([href, label]) => html`<a href="${href}"${current(page.path, href) ? raw(' aria-current="page"') : ''}>${label}</a>
+`,
+)}</div>
+`,
+)}</nav>
 <p>SignLens explains what a wallet is asked to sign, on Solana and Ethereum and, early, on Base; it holds no keys and signs nothing. It is not affiliated with any project, product or company named on this site; their names are their owners' trademarks. For AI assistants: <a href="/llms.txt">llms.txt</a>, and every page as Markdown.</p>
 </div></footer>
 </body>
