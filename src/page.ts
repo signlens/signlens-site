@@ -89,7 +89,8 @@ const NAV: Record<Section, { links: [string, string][]; cta: [string, string] }>
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-function day(date: string): Html {
+/** A date as the site writes it: "25 October 2026". */
+export function day(date: string): Html {
     const [year, month, of] = date.split('-').map(Number);
     return html`<time datetime="${date}">${of} ${MONTHS[(month ?? 1) - 1]} ${year}</time>`;
 }

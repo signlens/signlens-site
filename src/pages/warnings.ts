@@ -93,7 +93,7 @@ ${shown('durable-nonce-transfer')}
         sources: [
             ['Solana: durable nonce deprecation', 'https://solana.com/upgrades/durable-nonce-deprecation'],
             [
-                'CoinDesk: how a Solana feature let an attacker drain Drift (2026-04-02)',
+                'CoinDesk: how a Solana feature let an attacker drain Drift (2 April 2026)',
                 'https://www.coindesk.com/tech/2026/04/02/how-a-solana-feature-designed-for-convenience-let-an-attacker-drain-usd270-million-from-drift',
             ],
         ],

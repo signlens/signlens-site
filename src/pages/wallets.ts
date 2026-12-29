@@ -6,7 +6,7 @@ import { type Chain, type FindingCode, findingCodes } from '../codes.ts';
 import { COVERAGE, ETHEREUM_COVERAGE, measuredOrEdited, OTHER_WALLETS, PROGRAMS } from '../coverage.ts';
 import { coverageChart, walletDiagram } from '../diagrams.ts';
 import { type Html, html } from '../html.ts';
-import type { Page } from '../page.ts';
+import { day, type Page } from '../page.ts';
 import { load } from '../shown.ts';
 import { API, CONTACT_EMAIL, REPOSITORY } from '../site.ts';
 
@@ -581,7 +581,7 @@ export function findingCodesPage(): Page {
 <p class="lead">Every finding in <a href="/api#answer">an explanation</a> has a stable <code>code</code>. These are the ${String(codes.length)} codes the SignLens engine raises: ${String(of('solana').length)} on Solana and ${String(of('evm').length)} on Ethereum and Base, ${String(both)} of them on both, each with the severities it can take and what it means. A wallet draws a finding from its <code>code</code> and its <code>severity</code>, and shows its <code>message</code>, which the engine words for the transaction at hand.</p>
 <p>Jump to: ${CODE_CHAINS.map(([chain, id, name]) => html`<a href="#${id}">${name}, ${String(of(chain).length)} codes</a> · `)}<a href="/finding-codes.json">the list as JSON</a></p>
 <p>Building an agent? <a href="/policy-check">The policy check</a> gives these codes in its reasons.</p>
-<p>The list is the engine's own, taken on ${copied} from build <code>${engine}</code>. A build is one state of the engine and its descriptions; <code>GET ${API}/v1/health</code> names the build that is serving, and <a href="/coverage">the coverage figure</a> names the build it was measured on, on the day it was measured. The same list as JSON, <code>signlens-finding-codes/1</code>: <a href="/finding-codes.json">finding-codes.json</a>.</p>
+<p>The list is the engine's own, taken on ${day(copied)} from build <code>${engine}</code>. A build is one state of the engine and its descriptions; <code>GET ${API}/v1/health</code> names the build that is serving, and <a href="/coverage">the coverage figure</a> names the build it was measured on, on the day it was measured. The same list as JSON, <code>signlens-finding-codes/1</code>: <a href="/finding-codes.json">finding-codes.json</a>.</p>
 <h2 id="severity">Severity and the verdict</h2>
 <p>A finding is <code>info</code>, <code>warning</code>, <code>high</code> or <code>critical</code>, and the verdict follows the most severe one: <code>ok</code> with nothing above <code>info</code>, <code>warn</code> with a <code>warning</code> or a <code>high</code> finding, <code>block</code> with a <code>critical</code> one. An instruction the engine cannot explain, such as one of a program it has no description of, is a <code>critical</code> finding, so it blocks. A code that lists more than one severity takes the one the transaction calls for. <a href="/policy-check">The policy check</a> denies on a <code>high</code> or <code>critical</code> finding unless a switch of the policy permits it.</p>
 ${CODE_CHAINS.map(

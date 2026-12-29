@@ -7,6 +7,7 @@
 import { readFileSync } from 'node:fs';
 import type { Asked } from './asked.ts';
 import { type Html, html } from './html.ts';
+import { day } from './page.ts';
 import { etherscan, explorer } from './site.ts';
 import type { TransactionFile } from './transaction.ts';
 
@@ -231,8 +232,8 @@ function caption(tx: TransactionFile, recording: Recording): Html {
     const read =
         tx.accounts.length === 0
             ? ''
-            : html`, with the ${tx.accounts.length === 1 ? 'account' : `${tx.accounts.length} accounts`} the explanation asked for, as an RPC returned them on ${tx.accountsRead}`;
-    return html`${origin}. Explained for <code>${short(tx.signer)}</code> as the signer, by ${recording.engine}, on ${recording.recorded}${read}.`;
+            : html`, with the ${tx.accounts.length === 1 ? 'account' : `${tx.accounts.length} accounts`} the explanation asked for, as an RPC returned them on ${tx.accountsRead && day(tx.accountsRead)}`;
+    return html`${origin}. Explained for <code>${short(tx.signer)}</code> as the signer, by ${recording.engine}, on ${day(recording.recorded)}${read}.`;
 }
 
 /** A value's words alone, for the list of fields. */
@@ -286,7 +287,7 @@ ${
         : ''
 }
 <details class="full"><summary>Every field, as the window lists it</summary><pre tabindex="0" aria-label="Every field">${sectionsText(e)}</pre></details>
-<figcaption>${origin}. Explained for <code>${short(String(request.body.account))}</code>, by ${recording.engine}, on ${recording.recorded}. <a href="/how-it-works#reading">How to read this</a>.</figcaption>
+<figcaption>${origin}. Explained for <code>${short(String(request.body.account))}</code>, by ${recording.engine}, on ${day(recording.recorded)}. <a href="/how-it-works#reading">How to read this</a>.</figcaption>
 </figure>`;
 }
 
