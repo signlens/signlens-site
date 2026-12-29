@@ -1099,8 +1099,10 @@ details.full summary {
     color: var(--accent);
 }
 
+/* It wraps, as a request or an answer on the page does. */
 details.full pre {
-    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     background: var(--raised);
     padding: 0.75rem;
     border-radius: 0.5rem;
@@ -1108,14 +1110,8 @@ details.full pre {
     line-height: 1.45;
 }
 
-/* A request or an answer folded away wraps as one on the page does. */
 main > details.full {
     margin: 0.75rem 0;
-}
-
-main > details.full pre {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
 }
 
 figure.explanation figcaption {
