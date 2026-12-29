@@ -107,6 +107,7 @@ h1,
 h2,
 h3 {
     line-height: 1.25;
+    text-wrap: balance;
 }
 
 h1 {
@@ -1086,6 +1087,7 @@ ul.findings li {
 
 /* A marker or a short address with its meaning on hover. */
 abbr.term {
+    white-space: nowrap;
     text-decoration: underline dotted;
     text-underline-offset: 0.2em;
     cursor: help;
@@ -1098,6 +1100,11 @@ abbr.term {
 /* Several actions, one a line under their count, as in the window. */
 figure.explanation ol.actions {
     font-weight: 600;
+}
+
+/* A short address or a token's name with the badge that vouches for it: never on two lines. */
+.whole {
+    white-space: nowrap;
 }
 
 /* What SignLens verified: a check in a ring, drawn so that no name can carry it. */

@@ -144,7 +144,14 @@ function valueHtml(value: Value): Html | string {
 
 /** An amount as the engine words it, with its marker, and its note after it. */
 function amountHtml(amount: Amount): Html {
-    return html`<b class="amount">${messageHtml(amount.words)}${marker(amount.asset.trust)}</b>${messageHtml(amount.note_words)}`;
+    const parts = amount.words?.parts ?? [];
+    const last = parts.at(-1);
+    // The token's name and its badge stay on one line.
+    const words =
+        amount.asset.trust === 'verified' && last
+            ? html`${parts.slice(0, -1).map(partHtml)}<span class="whole">${partHtml(last)}${VERIFIED_BADGE}</span>`
+            : html`${messageHtml(amount.words)}${marker(amount.asset.trust)}`;
+    return html`<b class="amount">${words}</b>${messageHtml(amount.note_words)}`;
 }
 
 /** An address: its label in bold and its short form, or the address itself; the signer's own label is green. */
@@ -156,7 +163,12 @@ function addressHtml(address: Address): Html {
         if (part.short) return keyHtml(address, true);
         return part.text;
     });
-    return html`<span class="address${self}">${parts}${marker(address.label_trust)}</span>`;
+    const at = address.words.parts.findIndex((part) => part.short);
+    const before = parts[at - 1];
+    if (address.address === null || address.label_trust !== 'verified' || typeof before !== 'string' || !before.endsWith('('))
+        return html`<span class="address${self}">${parts}${marker(address.label_trust)}</span>`;
+    // The short address, the brackets around it and its badge stay on one line.
+    return html`<span class="address${self}">${parts.slice(0, at - 1)}${before.slice(0, -1)}<span class="whole">(${parts.slice(at)}${VERIFIED_BADGE}</span></span>`;
 }
 
 /** The address itself, shortened with its whole on hover when `shorten`; or the words that stand in for it. */
