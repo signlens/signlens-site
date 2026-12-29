@@ -1,5 +1,5 @@
 {
-  "recorded": "2026-12-14",
+  "recorded": "2026-12-29",
   "engine": "the SignLens engine",
   "explanation": {
     "actions": [
@@ -1969,7 +1969,7 @@
               "text": "You pay a fee of "
             },
             {
-              "text": "0.000015183 SOL",
+              "text": "0.000020183 SOL",
               "value": {
                 "type": "amount",
                 "value": {
@@ -1983,12 +1983,12 @@
                   "bound": "exact",
                   "note": null,
                   "note_words": null,
-                  "units": "15183",
+                  "units": "20183",
                   "words": {
                     "id": "amount",
                     "parts": [
                       {
-                        "text": "0.000015183 "
+                        "text": "0.000020183 "
                       },
                       {
                         "text": "SOL",
@@ -1998,13 +1998,13 @@
                         }
                       }
                     ],
-                    "text": "0.000015183 SOL"
+                    "text": "0.000020183 SOL"
                   }
                 }
               }
             }
           ],
-          "text": "You pay a fee of 0.000015183 SOL"
+          "text": "You pay a fee of 0.000020183 SOL"
         },
         "type": "fee",
         "value": {
@@ -2019,12 +2019,12 @@
             "bound": "exact",
             "note": null,
             "note_words": null,
-            "units": "15183",
+            "units": "20183",
             "words": {
               "id": "amount",
               "parts": [
                 {
-                  "text": "0.000015183 "
+                  "text": "0.000020183 "
                 },
                 {
                   "text": "SOL",
@@ -2034,7 +2034,7 @@
                   }
                 }
               ],
-              "text": "0.000015183 SOL"
+              "text": "0.000020183 SOL"
             }
           },
           "payer": {
@@ -2759,10 +2759,10 @@
               "text": " (descriptor reviewed "
             },
             {
-              "text": "2026-10-07",
+              "text": "2026-12-26",
               "value": {
                 "type": "text",
-                "value": "2026-10-07"
+                "value": "2026-12-26"
               }
             },
             {
@@ -2783,7 +2783,7 @@
               "text": ")"
             }
           ],
-          "text": "Jupiter Perpetuals (descriptor reviewed 2026-10-07, upgradeable by 5myN…uAKx)"
+          "text": "Jupiter Perpetuals (descriptor reviewed 2026-12-26, upgradeable by 5myN…uAKx)"
         },
         "title": {
           "id": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu/instant_create_limit_order-intent",
@@ -4275,12 +4275,12 @@
                 "bound": "exact",
                 "note": null,
                 "note_words": null,
-                "units": "15183",
+                "units": "20183",
                 "words": {
                   "id": "amount",
                   "parts": [
                     {
-                      "text": "0.000015183 "
+                      "text": "0.000020183 "
                     },
                     {
                       "text": "SOL",
@@ -4290,7 +4290,7 @@
                       }
                     }
                   ],
-                  "text": "0.000015183 SOL"
+                  "text": "0.000020183 SOL"
                 }
               }
             }
@@ -4328,12 +4328,12 @@
                 "bound": "exact",
                 "note": null,
                 "note_words": null,
-                "units": "15000",
+                "units": "20000",
                 "words": {
                   "id": "amount",
                   "parts": [
                     {
-                      "text": "0.000015 "
+                      "text": "0.00002 "
                     },
                     {
                       "text": "SOL",
@@ -4343,7 +4343,7 @@
                       }
                     }
                   ],
-                  "text": "0.000015 SOL"
+                  "text": "0.00002 SOL"
                 }
               }
             }
@@ -4846,7 +4846,7 @@
       ],
       "text": "2 actions: Send 1.922511449 SOL to Your SOL account (4apM…SU6K); Place a long Jupiter Perps limit order of 10,457.567852 USD with 1.922511449 SOL collateral, triggered below 117.5 USD"
     },
-    "text": "2 actions: Send 1.922511449 SOL to Your SOL account (4apM…SU6K); Place a long Jupiter Perps limit order of 10,457.567852 USD with 1.922511449 SOL collateral, triggered below 117.5 USD\nOK\n\n== Transfer | System program\n  Amount: 1.922511449 SOL\n  From: Your wallet (AoLt…yfvM)\n  To: Your SOL account (4apM…SU6K)\n\n== Place limit order | Jupiter Perpetuals (descriptor reviewed 2026-10-07, upgradeable by 5myN…uAKx)\n  Side: long\n  Size: 10,457.567852 USD\n  Collateral: 1.922511449 SOL\n  Trigger price: 117.5 USD\n  Triggers when price is above: no\n  Position: 6Q4C9SGTpXfvrx61avYbsDaHhoX19RUrJKb9szZDKQLo\n  Market custody: 7xS2gz2bTp3fwCC7knJvUWTEU9Tycczu6VhJYKgi1wdz\n  From account: Your SOL account (4apM…SU6K)\n  Request time: 2026-10-07 07:56:27 UTC\n\n== Also [collapsed]\n  Compute unit limit: 181158\n  Compute unit price: 1,008 micro-lamports per compute unit\n  Create token account if missing: Token account: Your SOL account (4apM…SU6K)\n  Create token account if missing: Owner: Your wallet (AoLt…yfvM)\n  Create token account if missing: Mint: SOL mint (So11…1112)\n  Create token account if missing: Rent paid by: Your wallet (AoLt…yfvM)\n  Create token account if missing: Token program: Token program (Toke…Q5DA)\n  Sync wrapped SOL: Account: Your SOL account (4apM…SU6K)\n  Ed25519 signature check: Signer 1: in instruction 7's data\n  Ed25519 signature check: Message 1: 50 bytes in instruction 7\n  Oracle price update: Signed message: 0xb9011a82ec22315597a85cb2c85ed563d75777a86e107caee54d0e2cf7e3542c9ef320bac88e1f02c2e1137b2eafe8e77bab48b3f77d42452fa5a9a57c9cfd7b9bd3b70280efc1f480c5615af3fb673d42287e993da9fbc3506b6e41dfa32950820c2e6c320075d3c793c0e901743b5d060003010600000004002d1a93c20200000004f8ff05ea6e2800000000000c01c0e901743b5d0600\n  Oracle price update: Ed25519 instruction: 5\n  Oracle price update: Signature index: 0\n  Oracle price update: Fails the transaction on a stale price: no\n  Oracle price update: Posted by: Ag28fGtwtpnqassHURUBsQ1WfiyaWWzDDNs4Q28qHRjv\n  Oracle price update: Pyth Lazer treasury: Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak\n  Oracle price update: Additional accounts: 1, not named by this descriptor\n  Oracle price update: Aggregated feed: FYq2BWQ1V5P1WFBqr3qB2Kb5yHVvSv7upzKodgQE5zXh\n  Oracle price update: Pyth Lazer feed: A5d4aY4K4BYEtXdAY7WNBHTKxRMeyAA6RYHWVYEW22Fe\n  Oracle price update: Chainlink feed: FWLXDDgW2Qm2VuX8MdV99VYpo6X1HLEykUjfAsjz2G78\n  Oracle price update: RedStone feed: 9FboGHATJTgJA7fzG3fKeV1VuLqDsV5HtCGUR2PqZor3\n  Oracle price update: Refreshed by: Ag28fGtwtpnqassHURUBsQ1WfiyaWWzDDNs4Q28qHRjv\n  Close token account: Token account: Your SOL account (4apM…SU6K)\n  Close token account: SOL goes to: Your wallet (AoLt…yfvM)\n  Close token account: Owner: Your wallet (AoLt…yfvM)\n\n== Signers\n  Fee payer: Your wallet (AoLt…yfvM)\n  Signer: Ag28fGtwtpnqassHURUBsQ1WfiyaWWzDDNs4Q28qHRjv\n  Signer: perpSnt3NivMdD5DRFc7VmW6x7PuvQJGNyDTL74mEYx\n\n== Fee\n  Total: 0.000015183 SOL\n  Base: 0.000015 SOL\n  Priority: 0.000000183 SOL\n  Priority basis: 1,008 micro-lamports per compute unit × 181,158 compute units requested\n  Rent deposits: 0.001887475 SOL, or 0.00264195 SOL in all if the account this transaction creates when missing does not exist yet; refunded to whoever closes the accounts\n\n== Validity\n  Expires: in about a minute (recent blockhash)\n\nEffects:\n  - Transfer 1.922511449 SOL from Your wallet (AoLt…yfvM) to Your SOL account (4apM…SU6K)\n  - You send 1.922511449 SOL from Your wallet (AoLt…yfvM) to GMPbGwsvqHwUSEnJH55LsR35pBBRHSXCdPz8fxY3fHRH\n  - Create 8i8mYi5ECXQ53asWfabkkonDFD7QcMboD2r9tLB8bP1M, managed by Jupiter Perpetuals (PERP…qQJu), depositing 0.001133 SOL\n  - Create GMPbGwsvqHwUSEnJH55LsR35pBBRHSXCdPz8fxY3fHRH, managed by Token program (Toke…Q5DA), depositing 0.000754475 SOL\n  - Create Your SOL account (4apM…SU6K), managed by Token program (Toke…Q5DA), depositing 0.000754475 SOL unless it already exists\n  - The Pyth Lazer program charges its update fee to the posting signer, not to the transaction's other signers; the feeds written are among the additional accounts\n  - Close Your SOL account (4apM…SU6K) and send its SOL to Your wallet (AoLt…yfvM)\n  - You pay a fee of 0.000015183 SOL\n  - Valid for about a minute (recent blockhash)\n\nRaw: solana v0 (880 bytes)\n  digest: 1d71890cbff9e383175ee39fa6f67accb1221ca8821fc2f7f4342fba76f33888\n",
+    "text": "2 actions: Send 1.922511449 SOL to Your SOL account (4apM…SU6K); Place a long Jupiter Perps limit order of 10,457.567852 USD with 1.922511449 SOL collateral, triggered below 117.5 USD\nOK\n\n== Transfer | System program\n  Amount: 1.922511449 SOL\n  From: Your wallet (AoLt…yfvM)\n  To: Your SOL account (4apM…SU6K)\n\n== Place limit order | Jupiter Perpetuals (descriptor reviewed 2026-12-26, upgradeable by 5myN…uAKx)\n  Side: long\n  Size: 10,457.567852 USD\n  Collateral: 1.922511449 SOL\n  Trigger price: 117.5 USD\n  Triggers when price is above: no\n  Position: 6Q4C9SGTpXfvrx61avYbsDaHhoX19RUrJKb9szZDKQLo\n  Market custody: 7xS2gz2bTp3fwCC7knJvUWTEU9Tycczu6VhJYKgi1wdz\n  From account: Your SOL account (4apM…SU6K)\n  Request time: 2026-10-07 07:56:27 UTC\n\n== Also [collapsed]\n  Compute unit limit: 181158\n  Compute unit price: 1,008 micro-lamports per compute unit\n  Create token account if missing: Token account: Your SOL account (4apM…SU6K)\n  Create token account if missing: Owner: Your wallet (AoLt…yfvM)\n  Create token account if missing: Mint: SOL mint (So11…1112)\n  Create token account if missing: Rent paid by: Your wallet (AoLt…yfvM)\n  Create token account if missing: Token program: Token program (Toke…Q5DA)\n  Sync wrapped SOL: Account: Your SOL account (4apM…SU6K)\n  Ed25519 signature check: Signer 1: in instruction 7's data\n  Ed25519 signature check: Message 1: 50 bytes in instruction 7\n  Oracle price update: Signed message: 0xb9011a82ec22315597a85cb2c85ed563d75777a86e107caee54d0e2cf7e3542c9ef320bac88e1f02c2e1137b2eafe8e77bab48b3f77d42452fa5a9a57c9cfd7b9bd3b70280efc1f480c5615af3fb673d42287e993da9fbc3506b6e41dfa32950820c2e6c320075d3c793c0e901743b5d060003010600000004002d1a93c20200000004f8ff05ea6e2800000000000c01c0e901743b5d0600\n  Oracle price update: Ed25519 instruction: 5\n  Oracle price update: Signature index: 0\n  Oracle price update: Fails the transaction on a stale price: no\n  Oracle price update: Posted by: Ag28fGtwtpnqassHURUBsQ1WfiyaWWzDDNs4Q28qHRjv\n  Oracle price update: Pyth Lazer treasury: Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak\n  Oracle price update: Additional accounts: 1, not named by this descriptor\n  Oracle price update: Aggregated feed: FYq2BWQ1V5P1WFBqr3qB2Kb5yHVvSv7upzKodgQE5zXh\n  Oracle price update: Pyth Lazer feed: A5d4aY4K4BYEtXdAY7WNBHTKxRMeyAA6RYHWVYEW22Fe\n  Oracle price update: Chainlink feed: FWLXDDgW2Qm2VuX8MdV99VYpo6X1HLEykUjfAsjz2G78\n  Oracle price update: RedStone feed: 9FboGHATJTgJA7fzG3fKeV1VuLqDsV5HtCGUR2PqZor3\n  Oracle price update: Refreshed by: Ag28fGtwtpnqassHURUBsQ1WfiyaWWzDDNs4Q28qHRjv\n  Close token account: Token account: Your SOL account (4apM…SU6K)\n  Close token account: SOL goes to: Your wallet (AoLt…yfvM)\n  Close token account: Owner: Your wallet (AoLt…yfvM)\n\n== Signers\n  Fee payer: Your wallet (AoLt…yfvM)\n  Signer: Ag28fGtwtpnqassHURUBsQ1WfiyaWWzDDNs4Q28qHRjv\n  Signer: perpSnt3NivMdD5DRFc7VmW6x7PuvQJGNyDTL74mEYx\n\n== Fee\n  Total: 0.000020183 SOL\n  Base: 0.00002 SOL\n  Priority: 0.000000183 SOL\n  Priority basis: 1,008 micro-lamports per compute unit × 181,158 compute units requested\n  Rent deposits: 0.001887475 SOL, or 0.00264195 SOL in all if the account this transaction creates when missing does not exist yet; refunded to whoever closes the accounts\n\n== Validity\n  Expires: in about a minute (recent blockhash)\n\nEffects:\n  - Transfer 1.922511449 SOL from Your wallet (AoLt…yfvM) to Your SOL account (4apM…SU6K)\n  - You send 1.922511449 SOL from Your wallet (AoLt…yfvM) to GMPbGwsvqHwUSEnJH55LsR35pBBRHSXCdPz8fxY3fHRH\n  - Create 8i8mYi5ECXQ53asWfabkkonDFD7QcMboD2r9tLB8bP1M, managed by Jupiter Perpetuals (PERP…qQJu), depositing 0.001133 SOL\n  - Create GMPbGwsvqHwUSEnJH55LsR35pBBRHSXCdPz8fxY3fHRH, managed by Token program (Toke…Q5DA), depositing 0.000754475 SOL\n  - Create Your SOL account (4apM…SU6K), managed by Token program (Toke…Q5DA), depositing 0.000754475 SOL unless it already exists\n  - The Pyth Lazer program charges its update fee to the posting signer, not to the transaction's other signers; the feeds written are among the additional accounts\n  - Close Your SOL account (4apM…SU6K) and send its SOL to Your wallet (AoLt…yfvM)\n  - You pay a fee of 0.000020183 SOL\n  - Valid for about a minute (recent blockhash)\n\nRaw: solana v0 (880 bytes)\n  digest: 1d71890cbff9e383175ee39fa6f67accb1221ca8821fc2f7f4342fba76f33888\n",
     "verdict": "ok"
   }
 }

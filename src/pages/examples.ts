@@ -214,7 +214,7 @@ export const CATEGORIES: Category[] = [
             {
                 slug: 'ethereum-uniswap-position',
                 title: 'Open a Uniswap v4 liquidity position',
-                lead: 'The most of each token the position can take (≤), and that the position is an NFT issued to you: whoever holds it can take the liquidity out.',
+                lead: 'The most of each token the position can take (≤), and that the position is an NFT issued to you: whoever holds it can take the liquidity out. SignLens warns that the call sets no close limit on the price it goes in at.',
             },
             {
                 slug: 'ethereum-seaport-buy',

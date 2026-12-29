@@ -1,5 +1,5 @@
 {
-  "recorded": "2026-12-14",
+  "recorded": "2026-12-29",
   "engine": "the SignLens engine",
   "explanation": {
     "actions": [
@@ -1323,10 +1323,10 @@
               "text": " (descriptor reviewed "
             },
             {
-              "text": "2026-10-07",
+              "text": "2026-12-26",
               "value": {
                 "type": "text",
-                "value": "2026-10-07"
+                "value": "2026-12-26"
               }
             },
             {
@@ -1347,7 +1347,7 @@
               "text": ")"
             }
           ],
-          "text": "marginfi (Project 0) (descriptor reviewed 2026-10-07, upgradeable by J3oB…FD47)"
+          "text": "marginfi (Project 0) (descriptor reviewed 2026-12-26, upgradeable by J3oB…FD47)"
         },
         "title": {
           "id": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA/lending_account_borrow-intent",
@@ -2698,7 +2698,7 @@
       ],
       "text": "Borrow 30 USDS from a marginfi bank to Your USDS account (AxZk…cQEp)"
     },
-    "text": "Borrow 30 USDS from a marginfi bank to Your USDS account (AxZk…cQEp)\nOK\n\n== Borrow | marginfi (Project 0) (descriptor reviewed 2026-10-07, upgradeable by J3oB…FD47)\n  Borrow: 30 USDS\n  To account: Your USDS account (AxZk…cQEp)\n  marginfi account: BpaF2P4GahAXQ1TPVWJgW5Bx4j8mk8ENQTtjE6S13NX9\n  Bank: FDsf8sj6SoV313qrA91yms3u5b3P4hBxEPvanVs8LtJV\n  Group: 4qp6Fx6tnZkY5Wropq9wUYgtFxXKwE6viZxFHg3rdAG8\n  Additional accounts: 19, not named by this descriptor\n\n== Also [collapsed]\n  Compute unit limit: 351345\n  Compute unit price: 53,258 micro-lamports per compute unit\n  Create token account if missing: Token account: Your USDS account (AxZk…cQEp)\n  Create token account if missing: Owner: Your wallet (4c76…KBc6)\n  Create token account if missing: Mint: USDS mint (USDS…TwcA)\n  Create token account if missing: Rent paid by: Your wallet (4c76…KBc6)\n  Create token account if missing: Token program: Token program (Toke…Q5DA)\n  Guard: Checked account: Your wallet (4c76…KBc6)\n  Guard: Conditions: [Lamports(value: 49181434, operator: GreaterThanOrEqual), KnownOwner(value: System, operator: Equal), DataLength(value: 0, operator: Equal)]\n  Guard: Logging: plain-text message on failure only\n  Guard: Checked account: Your USDS account (AxZk…cQEp)\n  Guard: Conditions: [Amount(value: 27000000, operator: GreaterThanOrEqual), Delegate(value: none, operator: Equal), DelegatedAmount(value: 0, operator: LessThanOrEqual), TokenAccountOwnerIsDerived]\n  Guard: Logging: plain-text message on failure only\n\n== Signers\n  Fee payer: Your wallet (4c76…KBc6)\n\n== Fee\n  Total: 0.000023712 SOL\n  Base: 0.000005 SOL\n  Priority: 0.000018712 SOL\n  Priority basis: 53,258 micro-lamports per compute unit × 351,345 compute units requested\n  Rent deposits: up to 0.000754475 SOL, if the account this transaction creates when missing does not exist yet; refunded to whoever closes the account\n\n== Validity\n  Expires: in about a minute (recent blockhash)\n\nEffects:\n  - You receive 30 USDS into Your USDS account (AxZk…cQEp) from marginfi bank's liquidity vault (3Woz…Tvki)\n  - Create Your USDS account (AxZk…cQEp), managed by Token program (Toke…Q5DA), depositing 0.000754475 SOL unless it already exists\n  - You pay a fee of 0.000023712 SOL\n  - Valid for about a minute (recent blockhash)\n\nRaw: solana v0 (557 bytes)\n  digest: 3e3d548b965f0ecec807729b0339aada69384442d88ed016de4efe0ecac43eee\n",
+    "text": "Borrow 30 USDS from a marginfi bank to Your USDS account (AxZk…cQEp)\nOK\n\n== Borrow | marginfi (Project 0) (descriptor reviewed 2026-12-26, upgradeable by J3oB…FD47)\n  Borrow: 30 USDS\n  To account: Your USDS account (AxZk…cQEp)\n  marginfi account: BpaF2P4GahAXQ1TPVWJgW5Bx4j8mk8ENQTtjE6S13NX9\n  Bank: FDsf8sj6SoV313qrA91yms3u5b3P4hBxEPvanVs8LtJV\n  Group: 4qp6Fx6tnZkY5Wropq9wUYgtFxXKwE6viZxFHg3rdAG8\n  Additional accounts: 19, not named by this descriptor\n\n== Also [collapsed]\n  Compute unit limit: 351345\n  Compute unit price: 53,258 micro-lamports per compute unit\n  Create token account if missing: Token account: Your USDS account (AxZk…cQEp)\n  Create token account if missing: Owner: Your wallet (4c76…KBc6)\n  Create token account if missing: Mint: USDS mint (USDS…TwcA)\n  Create token account if missing: Rent paid by: Your wallet (4c76…KBc6)\n  Create token account if missing: Token program: Token program (Toke…Q5DA)\n  Guard: Checked account: Your wallet (4c76…KBc6)\n  Guard: Conditions: [Lamports(value: 49181434, operator: GreaterThanOrEqual), KnownOwner(value: System, operator: Equal), DataLength(value: 0, operator: Equal)]\n  Guard: Logging: plain-text message on failure only\n  Guard: Checked account: Your USDS account (AxZk…cQEp)\n  Guard: Conditions: [Amount(value: 27000000, operator: GreaterThanOrEqual), Delegate(value: none, operator: Equal), DelegatedAmount(value: 0, operator: LessThanOrEqual), TokenAccountOwnerIsDerived]\n  Guard: Logging: plain-text message on failure only\n\n== Signers\n  Fee payer: Your wallet (4c76…KBc6)\n\n== Fee\n  Total: 0.000023712 SOL\n  Base: 0.000005 SOL\n  Priority: 0.000018712 SOL\n  Priority basis: 53,258 micro-lamports per compute unit × 351,345 compute units requested\n  Rent deposits: up to 0.000754475 SOL, if the account this transaction creates when missing does not exist yet; refunded to whoever closes the account\n\n== Validity\n  Expires: in about a minute (recent blockhash)\n\nEffects:\n  - You receive 30 USDS into Your USDS account (AxZk…cQEp) from marginfi bank's liquidity vault (3Woz…Tvki)\n  - Create Your USDS account (AxZk…cQEp), managed by Token program (Toke…Q5DA), depositing 0.000754475 SOL unless it already exists\n  - You pay a fee of 0.000023712 SOL\n  - Valid for about a minute (recent blockhash)\n\nRaw: solana v0 (557 bytes)\n  digest: 3e3d548b965f0ecec807729b0339aada69384442d88ed016de4efe0ecac43eee\n",
     "verdict": "ok"
   }
 }

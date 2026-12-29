@@ -1,5 +1,5 @@
 {
-  "recorded": "2026-12-14",
+  "recorded": "2026-12-29",
   "engine": "the SignLens engine",
   "explanation": {
     "actions": [
@@ -1039,20 +1039,30 @@
               "text": " into "
             },
             {
-              "text": "Your wallet (Fefc…KWtL)",
+              "text": "Your sUSDai account (DYYq…W6EX)",
               "value": {
                 "type": "address",
                 "value": {
-                  "address": "FefcRMBBtggrDBLjZNkGY2V4aHgEFfA9CDBNVzhhKWtL",
+                  "address": "DYYqd1vPKpok9uCphc2ex2t8GYYmo6RzVDZ6y7pKW6EX",
                   "is_self": true,
                   "label": {
-                    "id": "accounts-your-wallet",
+                    "id": "accounts-your-token",
                     "parts": [
                       {
-                        "text": "Your wallet"
+                        "text": "Your "
+                      },
+                      {
+                        "text": "sUSDai",
+                        "value": {
+                          "type": "text",
+                          "value": "sUSDai"
+                        }
+                      },
+                      {
+                        "text": " account"
                       }
                     ],
-                    "text": "Your wallet"
+                    "text": "Your sUSDai account"
                   },
                   "label_trust": "verified",
                   "stand_in": null,
@@ -1060,17 +1070,27 @@
                     "id": "address-labelled",
                     "parts": [
                       {
-                        "text": "Your wallet",
+                        "text": "Your sUSDai account",
                         "value": {
                           "type": "words",
                           "value": {
-                            "id": "accounts-your-wallet",
+                            "id": "accounts-your-token",
                             "parts": [
                               {
-                                "text": "Your wallet"
+                                "text": "Your "
+                              },
+                              {
+                                "text": "sUSDai",
+                                "value": {
+                                  "type": "text",
+                                  "value": "sUSDai"
+                                }
+                              },
+                              {
+                                "text": " account"
                               }
                             ],
-                            "text": "Your wallet"
+                            "text": "Your sUSDai account"
                           }
                         }
                       },
@@ -1079,20 +1099,20 @@
                       },
                       {
                         "short": {
-                          "address": "FefcRMBBtggrDBLjZNkGY2V4aHgEFfA9CDBNVzhhKWtL",
+                          "address": "DYYqd1vPKpok9uCphc2ex2t8GYYmo6RzVDZ6y7pKW6EX",
                           "is_self": true,
                           "label": null,
                           "label_trust": "verified",
                           "stand_in": null,
                           "words": null
                         },
-                        "text": "Fefc…KWtL"
+                        "text": "DYYq…W6EX"
                       },
                       {
                         "text": ")"
                       }
                     ],
-                    "text": "Your wallet (Fefc…KWtL)"
+                    "text": "Your sUSDai account (DYYq…W6EX)"
                   }
                 }
               }
@@ -1168,7 +1188,7 @@
               }
             }
           ],
-          "text": "You receive ≥ 531.300593 sUSDai into Your wallet (Fefc…KWtL) from Jupiter Aggregator v6 (JUP6…TaV4)"
+          "text": "You receive ≥ 531.300593 sUSDai into Your sUSDai account (DYYq…W6EX) from Jupiter Aggregator v6 (JUP6…TaV4)"
         },
         "type": "transfer",
         "value": {
@@ -1263,16 +1283,26 @@
             }
           },
           "to": {
-            "address": "FefcRMBBtggrDBLjZNkGY2V4aHgEFfA9CDBNVzhhKWtL",
+            "address": "DYYqd1vPKpok9uCphc2ex2t8GYYmo6RzVDZ6y7pKW6EX",
             "is_self": true,
             "label": {
-              "id": "accounts-your-wallet",
+              "id": "accounts-your-token",
               "parts": [
                 {
-                  "text": "Your wallet"
+                  "text": "Your "
+                },
+                {
+                  "text": "sUSDai",
+                  "value": {
+                    "type": "text",
+                    "value": "sUSDai"
+                  }
+                },
+                {
+                  "text": " account"
                 }
               ],
-              "text": "Your wallet"
+              "text": "Your sUSDai account"
             },
             "label_trust": "verified",
             "stand_in": null,
@@ -1280,17 +1310,27 @@
               "id": "address-labelled",
               "parts": [
                 {
-                  "text": "Your wallet",
+                  "text": "Your sUSDai account",
                   "value": {
                     "type": "words",
                     "value": {
-                      "id": "accounts-your-wallet",
+                      "id": "accounts-your-token",
                       "parts": [
                         {
-                          "text": "Your wallet"
+                          "text": "Your "
+                        },
+                        {
+                          "text": "sUSDai",
+                          "value": {
+                            "type": "text",
+                            "value": "sUSDai"
+                          }
+                        },
+                        {
+                          "text": " account"
                         }
                       ],
-                      "text": "Your wallet"
+                      "text": "Your sUSDai account"
                     }
                   }
                 },
@@ -1299,20 +1339,20 @@
                 },
                 {
                   "short": {
-                    "address": "FefcRMBBtggrDBLjZNkGY2V4aHgEFfA9CDBNVzhhKWtL",
+                    "address": "DYYqd1vPKpok9uCphc2ex2t8GYYmo6RzVDZ6y7pKW6EX",
                     "is_self": true,
                     "label": null,
                     "label_trust": "verified",
                     "stand_in": null,
                     "words": null
                   },
-                  "text": "Fefc…KWtL"
+                  "text": "DYYq…W6EX"
                 },
                 {
                   "text": ")"
                 }
               ],
-              "text": "Your wallet (Fefc…KWtL)"
+              "text": "Your sUSDai account (DYYq…W6EX)"
             }
           }
         }
@@ -3461,10 +3501,10 @@
               "text": " (descriptor reviewed "
             },
             {
-              "text": "2026-12-10",
+              "text": "2026-12-22",
               "value": {
                 "type": "text",
-                "value": "2026-12-10"
+                "value": "2026-12-22"
               }
             },
             {
@@ -3485,7 +3525,7 @@
               "text": ")"
             }
           ],
-          "text": "Jupiter Aggregator v6 (descriptor reviewed 2026-12-10, upgradeable by CvQZ…tipQ)"
+          "text": "Jupiter Aggregator v6 (descriptor reviewed 2026-12-22, upgradeable by CvQZ…tipQ)"
         },
         "title": {
           "id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/route-intent",
@@ -3913,10 +3953,10 @@
               "text": " (descriptor reviewed "
             },
             {
-              "text": "2026-10-07",
+              "text": "2026-12-26",
               "value": {
                 "type": "text",
-                "value": "2026-10-07"
+                "value": "2026-12-26"
               }
             },
             {
@@ -3937,7 +3977,7 @@
               "text": ")"
             }
           ],
-          "text": "Jupiter Lend Borrow (descriptor reviewed 2026-10-07, upgradeable by 4Msg…ZMSJ)"
+          "text": "Jupiter Lend Borrow (descriptor reviewed 2026-12-26, upgradeable by 4Msg…ZMSJ)"
         },
         "title": {
           "id": "jupr81YtYssSyPt8jbnGuiWon5f6x9TcDEFxYe3Bdzi/operate-intent",
@@ -4965,7 +5005,7 @@
       ],
       "text": "4 actions: Flash-borrow 594.305139 USDC from Jupiter Lend, to be repaid in this transaction; Swap 594.305139 USDC for ≥ 531.300593 sUSDai via Jupiter; Deposit 531.302808 sUSDai of collateral and borrow 594.305139 USDC in a Jupiter Lend Borrow position; and 1 more"
     },
-    "text": "4 actions: Flash-borrow 594.305139 USDC from Jupiter Lend, to be repaid in this transaction; Swap 594.305139 USDC for ≥ 531.300593 sUSDai via Jupiter; Deposit 531.302808 sUSDai of collateral and borrow 594.305139 USDC in a Jupiter Lend Borrow position; and 1 more\nOK\n\n== Flash loan | Jupiter Lend Flashloan (descriptor reviewed 2026-10-07, upgradeable by 4Msg…ZMSJ)\n  Borrow: 594.305139 USDC\n  To account: Your USDC account (88J9…RTAZ)\n  Vault: BmkUoKMFYBxNSzWXyUjyMJjMAaVz4d8ZnxwwmhDCUXFB\n\n== Swap | Jupiter Aggregator v6 (descriptor reviewed 2026-12-10, upgradeable by CvQZ…tipQ)\n  Send: 594.305139 USDC\n  Receive: ≥ 531.300593 sUSDai\n  Quoted: 531.832426 sUSDai\n  Max slippage: 0.1%\n  Route:\n    - 100% via JupiterLendDexSwap (leg 0 to 1)\n  From account: Your USDC account (88J9…RTAZ)\n  To account: Your sUSDai account (DYYq…W6EX)\n  Additional accounts: 28, not named by this descriptor\n\n== Borrow | Jupiter Lend Borrow (descriptor reviewed 2026-10-07, upgradeable by 4Msg…ZMSJ)\n  Collateral deposited: 531.302808 sUSDai\n  Borrowed: 594.305139 USDC\n  Position: H5Q8Rsd6t1c3xdVQT8HJBp2cikymNvbBNCRAUKDPfvZA\n  Vault: FtbFRbo78cfH1bRXQQtEuj2GFFQjnwyYhvgQyyRzSvD7\n  Collateral token: sUSDai mint (sUSD…AKYE)\n  Debt token: USDC mint (EPjF…Dt1v)\n  Additional accounts: 4, not named by this descriptor\n\n== Repay flash loan | Jupiter Lend Flashloan (descriptor reviewed 2026-10-07, upgradeable by 4Msg…ZMSJ)\n  Repay: 594.305139 USDC\n  From account: Your USDC account (88J9…RTAZ)\n  Vault: BmkUoKMFYBxNSzWXyUjyMJjMAaVz4d8ZnxwwmhDCUXFB\n\n== Also [collapsed]\n  Compute unit limit: 427548\n  Compute unit price: 100,000 micro-lamports per compute unit\n  Open bin array: Tick record: 8V9d7MaoWHjwGMTMCgpJABdgjEdN5k4c4duGSiqtx8Wz\n  Open bin array: Tick: -198\n\n== Signers\n  Fee payer: Your wallet (Fefc…KWtL)\n\n== Fee\n  Total: 0.000047755 SOL\n  Base: 0.000005 SOL\n  Priority: 0.000042755 SOL\n  Priority basis: 100,000 micro-lamports per compute unit × 427,548 compute units requested\n  Rent deposits: 0.000476375 SOL; refunded to whoever closes the account\n\n== Validity\n  Expires: in about a minute (recent blockhash)\n\nEffects:\n  - You receive 594.305139 USDC into Your USDC account (88J9…RTAZ) from Jupiter Lend Flashloan (jupg…N6XS)\n  - The program checks through the instructions sysvar that a payback follows in the same transaction; the transaction fails otherwise\n  - You send 594.305139 USDC from Your wallet (Fefc…KWtL) to Jupiter Aggregator v6 (JUP6…TaV4)\n  - You receive ≥ 531.300593 sUSDai into Your wallet (Fefc…KWtL) from Jupiter Aggregator v6 (JUP6…TaV4)\n  - You send ≤ 531.302809 sUSDai from Your wallet (Fefc…KWtL) to Jupiter Lend liquidity vault for the collateral token (GzjL…bXsW)\n  - You receive 594.305139 USDC into Your USDC account (88J9…RTAZ) from Jupiter Lend liquidity vault for the debt token (BmkU…UXFB)\n  - You send 594.305139 USDC from Your wallet (Fefc…KWtL) to Jupiter Lend Flashloan (jupg…N6XS)\n  - Create 8V9d7MaoWHjwGMTMCgpJABdgjEdN5k4c4duGSiqtx8Wz, managed by Jupiter Lend Borrow (jupr…Bdzi), depositing 0.000476375 SOL\n  - You pay a fee of 0.000047755 SOL\n  - Valid for about a minute (recent blockhash)\n\nRaw: solana v0 (865 bytes)\n  digest: 8180645656414f4b2e1eac1c9ca0d8398879759c89485c5dd52bf15b1003331c\n",
+    "text": "4 actions: Flash-borrow 594.305139 USDC from Jupiter Lend, to be repaid in this transaction; Swap 594.305139 USDC for ≥ 531.300593 sUSDai via Jupiter; Deposit 531.302808 sUSDai of collateral and borrow 594.305139 USDC in a Jupiter Lend Borrow position; and 1 more\nOK\n\n== Flash loan | Jupiter Lend Flashloan (descriptor reviewed 2026-10-07, upgradeable by 4Msg…ZMSJ)\n  Borrow: 594.305139 USDC\n  To account: Your USDC account (88J9…RTAZ)\n  Vault: BmkUoKMFYBxNSzWXyUjyMJjMAaVz4d8ZnxwwmhDCUXFB\n\n== Swap | Jupiter Aggregator v6 (descriptor reviewed 2026-12-22, upgradeable by CvQZ…tipQ)\n  Send: 594.305139 USDC\n  Receive: ≥ 531.300593 sUSDai\n  Quoted: 531.832426 sUSDai\n  Max slippage: 0.1%\n  Route:\n    - 100% via JupiterLendDexSwap (leg 0 to 1)\n  From account: Your USDC account (88J9…RTAZ)\n  To account: Your sUSDai account (DYYq…W6EX)\n  Additional accounts: 28, not named by this descriptor\n\n== Borrow | Jupiter Lend Borrow (descriptor reviewed 2026-12-26, upgradeable by 4Msg…ZMSJ)\n  Collateral deposited: 531.302808 sUSDai\n  Borrowed: 594.305139 USDC\n  Position: H5Q8Rsd6t1c3xdVQT8HJBp2cikymNvbBNCRAUKDPfvZA\n  Vault: FtbFRbo78cfH1bRXQQtEuj2GFFQjnwyYhvgQyyRzSvD7\n  Collateral token: sUSDai mint (sUSD…AKYE)\n  Debt token: USDC mint (EPjF…Dt1v)\n  Additional accounts: 4, not named by this descriptor\n\n== Repay flash loan | Jupiter Lend Flashloan (descriptor reviewed 2026-10-07, upgradeable by 4Msg…ZMSJ)\n  Repay: 594.305139 USDC\n  From account: Your USDC account (88J9…RTAZ)\n  Vault: BmkUoKMFYBxNSzWXyUjyMJjMAaVz4d8ZnxwwmhDCUXFB\n\n== Also [collapsed]\n  Compute unit limit: 427548\n  Compute unit price: 100,000 micro-lamports per compute unit\n  Open bin array: Tick record: 8V9d7MaoWHjwGMTMCgpJABdgjEdN5k4c4duGSiqtx8Wz\n  Open bin array: Tick: -198\n\n== Signers\n  Fee payer: Your wallet (Fefc…KWtL)\n\n== Fee\n  Total: 0.000047755 SOL\n  Base: 0.000005 SOL\n  Priority: 0.000042755 SOL\n  Priority basis: 100,000 micro-lamports per compute unit × 427,548 compute units requested\n  Rent deposits: 0.000476375 SOL; refunded to whoever closes the account\n\n== Validity\n  Expires: in about a minute (recent blockhash)\n\nEffects:\n  - You receive 594.305139 USDC into Your USDC account (88J9…RTAZ) from Jupiter Lend Flashloan (jupg…N6XS)\n  - The program checks through the instructions sysvar that a payback follows in the same transaction; the transaction fails otherwise\n  - You send 594.305139 USDC from Your wallet (Fefc…KWtL) to Jupiter Aggregator v6 (JUP6…TaV4)\n  - You receive ≥ 531.300593 sUSDai into Your sUSDai account (DYYq…W6EX) from Jupiter Aggregator v6 (JUP6…TaV4)\n  - You send ≤ 531.302809 sUSDai from Your wallet (Fefc…KWtL) to Jupiter Lend liquidity vault for the collateral token (GzjL…bXsW)\n  - You receive 594.305139 USDC into Your USDC account (88J9…RTAZ) from Jupiter Lend liquidity vault for the debt token (BmkU…UXFB)\n  - You send 594.305139 USDC from Your wallet (Fefc…KWtL) to Jupiter Lend Flashloan (jupg…N6XS)\n  - Create 8V9d7MaoWHjwGMTMCgpJABdgjEdN5k4c4duGSiqtx8Wz, managed by Jupiter Lend Borrow (jupr…Bdzi), depositing 0.000476375 SOL\n  - You pay a fee of 0.000047755 SOL\n  - Valid for about a minute (recent blockhash)\n\nRaw: solana v0 (865 bytes)\n  digest: 8180645656414f4b2e1eac1c9ca0d8398879759c89485c5dd52bf15b1003331c\n",
     "verdict": "ok"
   }
 }

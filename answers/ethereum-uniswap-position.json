@@ -1,5 +1,5 @@
 {
-  "recorded": "2026-12-23",
+  "recorded": "2026-12-29",
   "engine": "the SignLens engine",
   "answer": {
     "actions": [],
@@ -621,7 +621,22 @@
         }
       }
     ],
-    "findings": [],
+    "findings": [
+      {
+        "code": "POOL_PRICE_UNCHECKED",
+        "instruction": null,
+        "message": {
+          "id": "evm-position-price-open",
+          "parts": [
+            {
+              "text": "This call shows no close limit on the price it goes in at. If the pool's price is moved just before, others can take much or even most of what is added to it"
+            }
+          ],
+          "text": "This call shows no close limit on the price it goes in at. If the pool's price is moved just before, others can take much or even most of what is added to it"
+        },
+        "severity": "warning"
+      }
+    ],
     "locale": {
       "asked": [],
       "direction": "ltr",
@@ -760,6 +775,38 @@
                   ],
                   "text": "≤ 2,000.815109 USDC"
                 }
+              }
+            }
+          },
+          {
+            "help": null,
+            "label": {
+              "id": "evm-label-pool",
+              "parts": [
+                {
+                  "text": "Pool"
+                }
+              ],
+              "text": "Pool"
+            },
+            "trust": "fact",
+            "value": {
+              "type": "words",
+              "value": {
+                "id": "evm-position-pool",
+                "parts": [
+                  {
+                    "text": "Fee 0.025%, tick spacing "
+                  },
+                  {
+                    "text": "3",
+                    "value": {
+                      "type": "text",
+                      "value": "3"
+                    }
+                  }
+                ],
+                "text": "Fee 0.025%, tick spacing 3"
               }
             }
           },
@@ -950,6 +997,6 @@
       ],
       "text": "Open a Uniswap v4 position with up to 1,804.096346 EURC and up to 2,000.815109 USDC"
     },
-    "verdict": "ok"
+    "verdict": "warn"
   }
 }
