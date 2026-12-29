@@ -15,7 +15,8 @@
     --measure: 46rem;
 }
 
-@media (prefers-color-scheme: dark) {
+/* On a screen only: paper is white whatever the reader's theme. */
+@media screen and (prefers-color-scheme: dark) {
     :root {
         --ground: #14181f;
         --raised: #1e242e;
