@@ -834,8 +834,30 @@ dl.works dd {
 
 .how img,
 .shot img {
+    display: block;
     border: 1px solid var(--line);
     border-radius: 0.75rem;
+}
+
+/* A picture that opens at full size, one for each theme. */
+a.picture {
+    display: inline-block;
+    border-radius: 0.75rem;
+    cursor: zoom-in;
+}
+
+a.picture.dark {
+    display: none;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+    a.picture.light {
+        display: none;
+    }
+
+    a.picture.dark {
+        display: inline-block;
+    }
 }
 
 .note {

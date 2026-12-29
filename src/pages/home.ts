@@ -4,7 +4,7 @@ import { COVERAGE, ETHEREUM_COVERAGE, measuredOrEdited, PROGRAMS } from '../cove
 import { requestDiagram } from '../diagrams.ts';
 import { findingLine, summaryHtml, VERIFIED_BADGE, verdictCard } from '../explanation.ts';
 import { html } from '../html.ts';
-import { installButtons, type Page } from '../page.ts';
+import { installButtons, type Page, picture } from '../page.ts';
 import { load, loadRequest } from '../shown.ts';
 import { CHROME, FIREFOX, NAME, ORIGIN, RELEASES, REPOSITORY, VERSION } from '../site.ts';
 import { INCIDENTS } from './incidents.ts';
@@ -49,7 +49,7 @@ ${requestDiagram()}
 <p><b>Not a wallet.</b> It holds no keys and signs nothing. Your wallet still asks you for every signature, as it did before.</p>
 <p><a href="/install">Installing it, step by step</a>, and <a href="/how-it-works">how it reads a transaction</a>.</p>
 </div>
-<figure><picture><source media="(prefers-color-scheme: dark)" srcset="/images/deposit-dark.webp"><img src="/images/deposit-light.webp" width="440" height="575" loading="lazy" alt="The SignLens window on a deposit: OK, Deposit 4,635.28675 USDC, with the verified badge, into Kamino Lend as collateral; what it does, from your wallet to Kamino Lend, the fee and how long it is valid; and Reject and Continue to Phantom"></picture></figure>
+<figure>${picture('deposit', 440, 575, 'The SignLens window on a deposit: OK, Deposit 4,635.28675 USDC, with the verified badge, into Kamino Lend as collateral; what it does, from your wallet to Kamino Lend, the fee and how long it is valid; and Reject and Continue to Phantom')}</figure>
 </div>
 </section>
 <section class="band">

@@ -5,7 +5,7 @@ import { COVERAGE, measuredOrEdited } from '../coverage.ts';
 import { requestDiagram } from '../diagrams.ts';
 import { VERIFIED_BADGE } from '../explanation.ts';
 import { type Html, html } from '../html.ts';
-import { article, type Page, published } from '../page.ts';
+import { article, type Page, picture, published } from '../page.ts';
 import { shown } from '../shown.ts';
 import { API, CONTACT_EMAIL, REPOSITORY, SECURITY_EMAIL } from '../site.ts';
 
@@ -19,9 +19,9 @@ ${requestDiagram()}
 <li><h3>You connect "SignLens" in the dapp</h3><p>SignLens connects, in turn, to your own wallet in the same page: Phantom, Backpack, Solflare or another Solana wallet.</p></li>
 <li><h3>The dapp asks for a signature</h3><p>SignLens keeps its own copy of the transaction, fetches the extra addresses it refers to from a Solana node (the RPC in the settings), simulates it there, and asks SignLens's server to explain it.</p><p>When the explanation names accounts that would explain more, such as the proposal a multisig approval or a DAO vote refers to, SignLens reads them from the same node and asks again.</p></li>
 <li><h3>The window opens before your wallet does</h3><p>The verdict and a one-line summary at the top, or, when the transaction does several things, how many, with each on a line of its own; the findings; what the transaction does to you, as a list; each instruction with its fields; and the engine's full text.</p>
-<p class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/window-dark.webp"><img src="/images/window-light.webp" width="440" height="575" alt="The SignLens window on a USDC transfer on a durable nonce: a high finding that the signature has no time limit, what the transaction does, the simulated outcome, and Reject and Continue to Phantom"></picture></p></li>
+<p class="shot">${picture('window', 440, 575, 'The SignLens window on a USDC transfer on a durable nonce: a high finding that the signature has no time limit, what the transaction does, the simulated outcome, and Reject and Continue to Phantom')}</p></li>
 <li><h3>You decide</h3><p>Reject, and the dapp is told you refused. Continue, and the exact bytes SignLens explained go to the wallet the window names, which asks you as usual.</p><p>A page that changes its transaction afterwards changes nothing, and if you choose another wallet in the settings meanwhile, nothing is signed. The popup lists the requests and what became of each.</p>
-<p class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/popup-dark.webp"><img src="/images/popup-light.webp" width="360" height="392" loading="lazy" alt="The SignLens popup: the API ready, explaining in English and Simplified Chinese, and three requests, a warning passed on, an OK swap passed on, and a blocked swap rejected"></picture></p></li>
+<p class="shot">${picture('popup', 360, 392, 'The SignLens popup: the API ready, explaining in English and Simplified Chinese, and three requests, a warning passed on, an OK swap passed on, and a blocked swap rejected')}</p></li>
 </ol>
 <h2 id="verdict">The verdict</h2>
 <ul>

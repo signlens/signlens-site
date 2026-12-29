@@ -49,6 +49,13 @@ export function installButtons(more: Html | string = ''): Html {
 <div class="actions stores"><a class="button primary" href="${CHROME}">Add to Chrome</a><a class="button primary" href="${FIREFOX}">Add to Firefox</a>${more}</div>`;
 }
 
+/** A picture of the extension, which opens at its full size: the light one and the dark one, of which the reader's theme shows one. */
+export function picture(name: string, width: number, height: number, alt: string): Html {
+    const one = (theme: 'light' | 'dark'): Html =>
+        html`<a class="picture ${theme}" href="/images/${name}-${theme}.webp" title="Open the picture at full size"><img src="/images/${name}-${theme}.webp" width="${String(width)}" height="${String(height)}" loading="lazy" alt="${alt}"></a>`;
+    return html`${one('light')}${one('dark')}`;
+}
+
 /** The three parts of the site, in the first row of every page's menu. */
 const SECTIONS: [Section, string, string][] = [
     ['extension', '/', 'Browser extension'],

@@ -71,9 +71,9 @@ function hasClass(element: Element, name: string): boolean {
     return (element.attributes.class ?? '').split(' ').includes(name);
 }
 
-/** Whether an element is drawn and says nothing, as the arrows and buttons of a diagram are. */
+/** Whether an element is drawn and says nothing, as the arrows and buttons of a diagram are, or says again for the dark theme what the one before it says. */
 function drawnOnly(node: Node): boolean {
-    return typeof node !== 'string' && node.attributes['aria-hidden'] === 'true';
+    return typeof node !== 'string' && (node.attributes['aria-hidden'] === 'true' || (hasClass(node, 'picture') && hasClass(node, 'dark')));
 }
 
 function textOf(node: Node): string {
