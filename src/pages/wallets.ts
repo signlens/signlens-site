@@ -554,11 +554,22 @@ const CODE_CHAINS: [Chain, string, string][] = [
     ['evm', 'ethereum', 'Ethereum and Base'],
 ];
 
-/** The rows of one chain, each with an id to be linked by: the code, after `evm-` in the second table, since some codes are in both. */
+/** The id a row is linked by: the code, after `evm-` in the second table, since some codes are in both. */
+function rowId(chain: Chain, code: string): string {
+    return chain === 'evm' ? `evm-${code}` : code;
+}
+
+/** The letters the codes of one chain begin with, each a link to its first row. */
+function letters(chain: Chain, codes: FindingCode[]): Html {
+    const first = codes.filter(({ code }, i) => code[0] !== codes[i - 1]?.code[0]);
+    return html`<p class="letters">${first.map(({ code }) => html`<a href="#${rowId(chain, code)}">${code[0]}</a> `)}</p>`;
+}
+
+/** The rows of one chain. */
 function codeRows(chain: Chain, codes: FindingCode[]): Html[] {
     return codes.map(
         ({ code, severities, meaning }) =>
-            html`<tr role="row" id="${chain === 'evm' ? `evm-${code}` : code}"><td role="cell" data-label="Code"><code>${code}</code></td><td role="cell" data-label="Severity">${severities.join(', ')}</td><td role="cell" data-label="Meaning">${meaning}</td></tr>`,
+            html`<tr role="row" id="${rowId(chain, code)}"><td role="cell" data-label="Code"><code>${code}</code></td><td role="cell" data-label="Severity">${severities.join(', ')}</td><td role="cell" data-label="Meaning">${meaning}</td></tr>`,
     );
 }
 
@@ -569,12 +580,14 @@ export function findingCodesPage(): Page {
     const body = html`<h1>SignLens finding codes</h1>
 <p class="lead">Every finding in <a href="/api#answer">an explanation</a> has a stable <code>code</code>. These are the ${String(codes.length)} codes the SignLens engine raises: ${String(of('solana').length)} on Solana and ${String(of('evm').length)} on Ethereum and Base, ${String(both)} of them on both, each with the severities it can take and what it means. A wallet draws a finding from its <code>code</code> and its <code>severity</code>, and shows its <code>message</code>, which the engine words for the transaction at hand.</p>
 <p>Jump to: ${CODE_CHAINS.map(([chain, id, name]) => html`<a href="#${id}">${name}, ${String(of(chain).length)} codes</a> · `)}<a href="/finding-codes.json">the list as JSON</a></p>
+<p>Building an agent? <a href="/policy-check">The policy check</a> gives these codes in its reasons.</p>
 <p>The list is the engine's own, taken on ${copied} from build <code>${engine}</code>. A build is one state of the engine and its descriptions; <code>GET ${API}/v1/health</code> names the build that is serving, and <a href="/coverage">the coverage figure</a> names the build it was measured on, on the day it was measured. The same list as JSON, <code>signlens-finding-codes/1</code>: <a href="/finding-codes.json">finding-codes.json</a>.</p>
 <h2 id="severity">Severity and the verdict</h2>
 <p>A finding is <code>info</code>, <code>warning</code>, <code>high</code> or <code>critical</code>, and the verdict follows the most severe one: <code>ok</code> with nothing above <code>info</code>, <code>warn</code> with a <code>warning</code> or a <code>high</code> finding, <code>block</code> with a <code>critical</code> one. An instruction the engine cannot explain, such as one of a program it has no description of, is a <code>critical</code> finding, so it blocks. A code that lists more than one severity takes the one the transaction calls for. <a href="/policy-check">The policy check</a> denies on a <code>high</code> or <code>critical</code> finding unless a switch of the policy permits it.</p>
 ${CODE_CHAINS.map(
     ([chain, id, name]) => html`<h2 id="${id}">${name}</h2>
-<div class="table stack named"><table role="table">
+${letters(chain, of(chain))}
+<div class="table stack plain"><table role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Code</th><th scope="col" role="columnheader">Severity</th><th scope="col" role="columnheader">Meaning</th></tr></thead>
 <tbody role="rowgroup">${codeRows(chain, of(chain))}</tbody>
 </table></div>`,
@@ -585,6 +598,7 @@ ${CODE_CHAINS.map(
         title: 'SignLens finding codes: every code, severity and meaning',
         description: `The ${String(codes.length)} finding codes of a SignLens explanation, on Solana and on Ethereum and Base: each code, the severities it takes and what it means.`,
         updated: copied,
+        under: '/api',
         section: 'wallets',
         body,
     };

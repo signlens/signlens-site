@@ -22,6 +22,8 @@ export interface Page {
     hidden?: boolean;
     /** Whose part of the site the page is in, which sets its menu and what it ends with; the extension's when left out. */
     section?: Section;
+    /** The menu's entry for a page the menu does not hold: the page it is read from. */
+    under?: string;
 }
 
 /** The site's three readers: people with a browser wallet, teams building a wallet, teams building an agent. */
@@ -113,6 +115,12 @@ function current(path: string, href: string): string | null {
     return path === href || (href.endsWith('/') && path.startsWith(href)) ? 'page' : null;
 }
 
+/** How the menu marks an entry: the page itself, the page this one is read from, or not at all. */
+function mark(page: Page, href: string): Html | string {
+    if (current(page.path, href)) return raw(' aria-current="page"');
+    return page.under === href ? raw(' aria-current="true"') : '';
+}
+
 /** What a page ends with: the way in for its reader. */
 function next(page: Page, section: Section): Html | string {
     if (page.hidden || page.path === '/' || page.path === '/install' || page.path === '/for-wallets' || page.path === '/for-agents')
@@ -159,7 +167,7 @@ ${page.jsonLd ? raw(`<script type="application/ld+json">${JSON.stringify(page.js
 <div class="sections" role="navigation" aria-label="SignLens for">${SECTIONS.map(([name, href, label]) => html`<a href="${href}" data-label="${label}"${name === section ? raw(page.path === href ? ' aria-current="page"' : ' aria-current="true"') : ''}>${label}</a>`)}</div>
 </div>
 <div class="bar sub">
-<nav aria-label="${SECTIONS.find(([name]) => name === section)?.[2] ?? ''}">${menu.links.map(([href, label]) => html`<a href="${href}"${current(page.path, href) ? raw(' aria-current="page"') : ''}>${label}</a>`)}<a class="cta" href="${menu.cta[0]}"${current(page.path, menu.cta[0]) ? raw(' aria-current="page"') : ''}>${menu.cta[1]}</a></nav>
+<nav aria-label="${SECTIONS.find(([name]) => name === section)?.[2] ?? ''}">${menu.links.map(([href, label]) => html`<a href="${href}"${mark(page, href)}>${label}</a>`)}<a class="cta" href="${menu.cta[0]}"${current(page.path, menu.cta[0]) ? raw(' aria-current="page"') : ''}>${menu.cta[1]}</a></nav>
 </div></header>
 <main id="main"${page.wide ? raw(' class="wide"') : ''}>
 ${page.body}
@@ -191,8 +199,7 @@ ${page.sources ? html`<h2>Sources</h2><ul class="sources">${page.sources.map(([l
 <a href="/finding-codes">Finding codes</a></div>
 <div><h2>For agents</h2>
 <a href="/for-agents">SignLens for agents</a>
-<a href="/policy-check">The policy check</a>
-<a href="/finding-codes">Finding codes</a></div>
+<a href="/policy-check">The policy check</a></div>
 </nav>
 <p>SignLens explains what a wallet is asked to sign, on Solana and Ethereum and, early, on Base; it holds no keys and signs nothing. It is not affiliated with any project, product or company named on this site; their names are their owners' trademarks. For AI assistants: <a href="/llms.txt">llms.txt</a>, and every page as Markdown.</p>
 </div></footer>

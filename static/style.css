@@ -144,6 +144,20 @@ img {
     border-radius: 0.35rem;
 }
 
+/* The first letters of a long table's rows, each large enough to tap. */
+.letters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-left: -0.6rem;
+}
+
+.letters a {
+    min-width: 2.25rem;
+    padding: 0.3rem 0.5rem;
+    text-align: center;
+}
+
 header.site {
     border-bottom: 1px solid var(--line);
 }
@@ -235,7 +249,7 @@ header.site nav a {
 }
 
 header.site nav a:hover,
-header.site nav a[aria-current='page'] {
+header.site nav a[aria-current] {
     color: var(--accent);
     text-decoration: underline;
 }
@@ -892,7 +906,8 @@ dl.works dd {
         color: var(--muted);
     }
 
-    /* Rows that say themselves what their first and last cells are. */
+    /* Rows that say themselves what their cells are, or what their first and last are. */
+    .table.stack.plain td::before,
     .table.stack.named td:first-child::before,
     .table.stack.named td:last-child::before {
         content: none;
@@ -919,6 +934,19 @@ td {
 
 th {
     background: var(--raised);
+}
+
+/* The row a link names, with the ones above it in sight. */
+tr:target {
+    background: var(--raised);
+    box-shadow: inset 4px 0 var(--accent);
+    scroll-margin-top: 4rem;
+}
+
+@media (max-width: 40rem) {
+    .table.stack tr:target {
+        padding-left: 0.75rem;
+    }
 }
 
 td[data-label='Denies when'] {
