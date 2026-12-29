@@ -1,6 +1,6 @@
 {
-  "copied": "2026-12-28",
-  "engine": "b6d0cbb3",
+  "copied": "2026-12-29",
+  "engine": "00f7afdb",
   "document": {
     "schema": "signlens-finding-codes/1",
     "codes": [
@@ -1430,7 +1430,7 @@
         "severities": [
           "critical"
         ],
-        "meaning": "The request signs bytes that are not text, with nothing that says what they stand for."
+        "meaning": "The request signs bytes that are not text, or a text that only writes such bytes out, with nothing that says what they stand for."
       },
       {
         "code": "OPAQUE_HASH",
@@ -1440,7 +1440,7 @@
         "severities": [
           "critical"
         ],
-        "meaning": "The request signs 32 bytes, which can be the hash of anything."
+        "meaning": "The request signs 32 bytes, or their digits as a text, which can be the hash of anything."
       },
       {
         "code": "OPTIONAL_ACCOUNT_AMBIGUOUS",
@@ -1483,6 +1483,17 @@
         "meaning": "An order belongs to an account the user does not control."
       },
       {
+        "code": "ORDER_NEXT_TO_NOTHING",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high",
+          "critical"
+        ],
+        "meaning": "The order signed asks next to nothing for the one offering: always (critical), or at some time while it is open (high)."
+      },
+      {
         "code": "ORDER_NOTHING_IN_RETURN",
         "chains": [
           "evm"
@@ -1521,6 +1532,16 @@
           "high"
         ],
         "meaning": "An order belongs to, or is placed by, a key that is not the user's."
+      },
+      {
+        "code": "ORDER_PAID_IN_ITEMS",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "The order signed offers an item and asks for items of other collections, with no money beside them or next to none. What they are worth is not known."
       },
       {
         "code": "ORDER_PARTLY_FILLED",
@@ -1741,6 +1762,17 @@
           "info"
         ],
         "meaning": "A pool of the trade runs code of its own on every swap."
+      },
+      {
+        "code": "POOL_PRICE_UNCHECKED",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "info",
+          "warning"
+        ],
+        "meaning": "Liquidity goes in at the price its pool has then, which was not compared with the market's: at a wrong one, others can take most of what is added."
       },
       {
         "code": "POSITION_FOR_ANOTHER",
@@ -2287,6 +2319,27 @@
         "meaning": "The transaction hands a token what another account signed: the tokens moved, or the allowance given, are that account's."
       },
       {
+        "code": "SIGNED_TEXT_INSTRUCTION",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning",
+          "high"
+        ],
+        "meaning": "The text is an instruction a service is known to act on once it is signed: a transfer or a new key (high), a fee or another change."
+      },
+      {
+        "code": "SIGNED_TEXT_MAKES_KEY",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "A service is known to turn the signature over the text into a private key, which whoever gets the signature can make too."
+      },
+      {
         "code": "SIGN_IN_CAPABILITIES",
         "chains": [
           "evm"
@@ -2381,6 +2434,26 @@
         "meaning": "The host's simulation failed, so the transaction would not execute as shown."
       },
       {
+        "code": "SPENDER_RUNS_ANY_CALL",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "high"
+        ],
+        "meaning": "The spender approved makes any call for anyone, so that anyone can take what it may take."
+      },
+      {
+        "code": "SPENDER_UNKNOWN",
+        "chains": [
+          "evm"
+        ],
+        "severities": [
+          "warning"
+        ],
+        "meaning": "A spender is approved who is not one of the user's accounts or contacts, nor a contract known to take tokens only from those who ask it to."
+      },
+      {
         "code": "STAKE_AUTHORITY_NOT_YOU",
         "chains": [
           "solana"
@@ -2451,7 +2524,7 @@
           "high",
           "critical"
         ],
-        "meaning": "The withdraw authority of a stake account changes hands."
+        "meaning": "The withdraw authority of a stake account changes hands, or that of a new one is not the signer's."
       },
       {
         "code": "STAKE_WITHDRAW_TO_OTHER",
@@ -2551,7 +2624,7 @@
         "severities": [
           "info"
         ],
-        "meaning": "The request signs a text, which moves nothing by itself."
+        "meaning": "The request signs a text. What the site does with the signature is not known."
       },
       {
         "code": "TITAN_AMOUNT_FROM_LEDGER",
