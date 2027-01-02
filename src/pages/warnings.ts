@@ -102,16 +102,16 @@ ${shown('durable-nonce-transfer')}
         slug: 'address-poisoning',
         published: '2026-10-25',
         name: 'Lookalike addresses',
-        title: 'Address poisoning on Solana: lookalike addresses | SignLens',
+        title: 'Address poisoning: lookalike addresses, explained | SignLens',
         description:
             "Scammers plant addresses that start and end like yours or your contacts'. SignLens compares every recipient with your own addresses and your address book.",
         h1: 'Address poisoning: an address that only looks like the right one',
         gist: "An address that shares only its first and last four characters with yours or a contact's: the address-poisoning trick. SignLens flags it.",
         example: 'lookalike-recipient',
         body: html`<p class="lead">People check an address by its first and last few characters. Address poisoning exploits that: a scammer sends you a tiny transfer from an address that starts and ends like one you use, so that the next time you copy a recipient from your history, you copy theirs.</p>
-<p>It works at scale. Bitquery counted 4,497,798 Solana wallets targeted between 30 October 2025 and 7 October 2026; among the wallets poisoned up to July 2026, at least 1,104 paid a lookalike, at least $940,106 in all. In December 2024 Scam Sniffer reported two victims losing 272 SOL this way.</p>
+<p>It works at scale. Bitquery counted 4,497,798 Solana wallets targeted between 30 October 2025 and 7 October 2026; among the wallets poisoned up to July 2026, at least 1,104 paid a lookalike, at least $940,106 in all. In December 2024 Scam Sniffer reported two victims losing 272 SOL this way. On Ethereum, one wallet sent 1,155 WBTC to a lookalike in May 2024 (<a href="/incidents/address-poisoning-2024">the case, read by SignLens</a>).</p>
 <h2>What SignLens shows</h2>
-<p>SignLens holds your own addresses and an address book you keep in its settings. It compares every address a transaction pays, delegates to, hands authority to or closes an account into with those, four characters at each end, and a lookalike is a high finding. A constructed example, with "Bob" in the address book:</p>
+<p>SignLens holds your own addresses and an address book you keep in its settings. It compares every address a transaction pays, delegates to, hands authority to or closes an account into with those, on Solana and Ethereum, four characters at each end, and a lookalike is a high finding. A constructed example, with "Bob" in the address book:</p>
 ${shown('lookalike-recipient')}
 <p>A recipient in your book is shown by its name; one nobody has named is shown as an address.</p>
 <h2>What to do</h2>

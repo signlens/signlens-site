@@ -15,15 +15,16 @@ ${installButtons()}
 <li>From then on every request opens the SignLens window first. Continue, and your wallet asks you as usual.</li>
 </ol>
 <h3 id="ethereum">On Ethereum</h3>
-<p>SignLens is in the wallet list beside MetaMask or Rabby. To sign with MetaMask while Phantom or Backpack is your Solana wallet, choose MetaMask under "Pass Ethereum requests to" in the settings. <a href="/how-it-works#ethereum">How it works on Ethereum</a>.</p>
+<p>SignLens is in the wallet list beside MetaMask or Rabby. To sign with MetaMask while Phantom or Backpack is your Solana wallet, choose MetaMask under "Ethereum wallet" in the settings. <a href="/how-it-works#ethereum">How it works on Ethereum</a>.</p>
 <h3 id="settings">The settings</h3>
 <p>In the popup's settings you can:</p>
 <ul>
 <li>choose the language SignLens and its explanations are in;</li>
-<li>change which of your wallets it passes requests to;</li>
+<li>choose the Solana wallet and the Ethereum wallet it passes requests to;</li>
 <li>list your own addresses, so that explanations can say "you";</li>
 <li>keep an address book, so that transfers name the people you pay and <a href="/warnings/address-poisoning">lookalikes</a> stand out;</li>
-<li>choose the Solana node SignLens asks for what a transaction refers to (the RPC), and the RPCs for Ethereum and Base;</li>
+<li>under Advanced, set your own RPCs for Solana, Ethereum and Base, the nodes SignLens asks for what a transaction refers to;</li>
+<li>see what each server is sent, under "What is sent, and where";</li>
 <li>turn "Explain Ethereum requests" off;</li>
 <li>turn off "Show the explanation and ask first": then only the requests SignLens would refuse open the window, and the rest go straight on to your wallet.</li>
 </ul>
@@ -44,7 +45,7 @@ ${installButtons()}
 
 export function privacyPage(): Page {
     const body = html`<h1>Privacy</h1>
-<p class="lead">What the SignLens extension and this site send, to whom, and what is kept. Last changed 10 December 2026.</p>
+<p class="lead">What the SignLens extension and this site send, to whom, and what is kept. Last changed 29 December 2026.</p>
 <h2>The extension</h2>
 <h3>What goes to the SignLens API</h3>
 <p>In this beta, SignLens's server computes the explanation. For each transaction a dapp asks you to sign, the extension sends the SignLens API:</p>
@@ -69,11 +70,12 @@ export function privacyPage(): Page {
 <li>the request as the site made it: the text to sign, the typed data (a token approval or an order, for instance) or the transaction;</li>
 <li>the chain your wallet says it is on;</li>
 <li>at most eight of your Ethereum addresses from the settings, so that the explanation can say "you";</li>
+<li>at most 64 Ethereum addresses from your address book, each with a stand-in for its name, as above;</li>
 <li>your languages, as above;</li>
 <li>with a sign-in message, the site you are on, to be checked against the site the message names: in Firefox only once you allow it, which Firefox asks when you turn Ethereum requests on, and which "Permissions and data" in its add-ons manager changes. Without it, the window says that the site could not be checked;</li>
-<li>for a transaction, what it read from your RPC, below: which code each contract the transaction calls runs, when the contract is a proxy, and the two tokens of a Uniswap liquidity position the transaction names only by its number.</li>
+<li>for a transaction, what it read from your RPC, below: which code each contract the transaction calls runs, when that code can be replaced, for the contract or for the function called; for each Uniswap or Aerodrome liquidity position the transaction names only by its number, its two tokens and, for a position of Uniswap v3 or Aerodrome, who holds it; and, when simulation is on, what your RPC says the transaction would do.</li>
 </ul>
-<p>Your Solana addresses and your address book do not go with an Ethereum request.</p>
+<p>Your Solana addresses and the Solana addresses in your address book do not go with an Ethereum request.</p>
 <p>For an Ethereum request the API logs the time, how long it took, the verdict, the finding codes, the request's method (such as <code>personal_sign</code>) and its chain, the size, and for a message the Keccak-256 hash that is signed, and keeps nothing else: never the text, the typed data, your addresses or the site. Whoever has the message, the site that asked among them, can compute the same hash, and so match a log line to it.</p>
 <h3>Your IP address</h3>
 <p>Every request reaches the API through Cloudflare, which sees your IP address, as it does for any site it serves. The API uses the address only to count your requests against its limit, in memory and as a keyed hash, and logs it nowhere.</p>
@@ -89,10 +91,11 @@ export function privacyPage(): Page {
 <p>Simulation, account lookup and token lookup are on by default; the settings turn them off, and the RPC and the token list can be your own.</p>
 <p>With Ethereum requests on, the RPCs for Ethereum and Base, by default the public <code>ethereum-rpc.publicnode.com</code> and <code>base-rpc.publicnode.com</code>, are asked for each transaction:</p>
 <ul>
-<li>which code each contract it calls runs, when the contract is a proxy;</li>
-<li>for each Uniswap liquidity position it names only by number, at most eight, its two tokens and, for a v3 position, who holds it.</li>
+<li>which code each contract it calls runs, when that code can be replaced, for the contract or for the function called;</li>
+<li>for each Uniswap or Aerodrome liquidity position it names only by number, at most eight, its two tokens and, for a position of Uniswap v3 or Aerodrome, who holds it;</li>
+<li>when simulation is on, what the transaction would do.</li>
 </ul>
-<p>They see those contracts' addresses, those positions' numbers and your IP address, and nothing else of the request. The settings can point them at your own.</p>
+<p>They see those contracts' addresses, which of their functions is called, those positions' numbers and your IP address. For the simulation they also see your address, the whole transaction, and any spender it would give an allowance to; the setting turns that off, and then they see nothing else of the request. The settings can point them at your own.</p>
 <h3>Feedback</h3>
 <p>The feedback strip under an explanation sends nothing until you rate it, and says what a rating sends before you give one. A rating sends, for each transaction explained:</p>
 <ul>

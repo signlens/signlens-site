@@ -128,6 +128,52 @@ ${shownRequest('bybit-message')}
         ],
     },
     {
+        slug: 'address-poisoning-2024',
+        published: '2026-12-23',
+        name: 'The $68M lookalike address, May 2024',
+        title: 'The $68M address-poisoning loss, read by SignLens',
+        description:
+            'On 3 May 2024 a wallet on Ethereum sent 1,155 WBTC to an address that only looked like the right one. The transfer, as SignLens reads it.',
+        h1: 'The $68 million sent to a lookalike address, read by SignLens',
+        gist: 'A wallet tested an address with a small transfer. Three minutes later a lookalike of that address appeared in its history, and the 1,155 WBTC went there.',
+        body: html`<p class="lead">On 3 May 2024 a wallet on Ethereum sent 1,155 WBTC, about $68 million, to an address its owner had not meant. No key was stolen and no contract tricked it: the address began and ended like the right one. Every step is on chain.</p>
+<h2>What happened</h2>
+<dl class="facts">
+<dt>09:14:47 UTC: the test</dt>
+<dd>The wallet sent 0.05 ETH to <code>0xd9A1b0B1e1aE382DbDc898Ea68012FfcB2853a91</code>, as people do before a large transfer.</dd>
+<dt>09:17:59 UTC: the plant</dt>
+<dd>A transfer of 0 ETH reached the wallet from <code>0xd9A1C3788D81257612E2581A6ea0aDa244853a91</code>. Shortened, as wallets and explorers show them, both addresses are 0xd9A1…3a91.</dd>
+<dt>10:31:35 UTC: the loss</dt>
+<dd>The wallet sent 1,155.28802767 WBTC to the second address.</dd>
+<dt>Afterwards</dt>
+<dd>The owner negotiated with the attacker through messages on chain, and nearly all of the money was returned within days.</dd>
+</dl>
+<h2>The transfer, as SignLens reads it</h2>
+<p>SignLens compares every address a request pays or gives rights to with your own addresses and with the address book you keep in its settings. Here the address the wallet had tested is in the address book, as "Bob":</p>
+${shownRequest('ethereum-poisoned-send')}
+<h2>What this does and does not show</h2>
+<p>The transfer itself is an ordinary one: nothing in it says that the address is wrong. What gives it away is the address it imitates, so SignLens can warn when it knows that one. Save the addresses you pay in the address book, and a lookalike of any of them stands out. <a href="/warnings/address-poisoning">How address poisoning works</a>.</p>`,
+        sources: [
+            [
+                'CoinDesk: $68M lost through address poisoning (3 May 2024)',
+                'https://www.coindesk.com/business/2024/05/03/exploiter-steals-68m-worth-of-crypto-through-address-poisoning',
+            ],
+            [
+                'Cointelegraph: nearly all funds sent back after negotiations',
+                'https://cointelegraph.com/news/wbtc-address-poisoner-all-funds-negotiations',
+            ],
+            [
+                'The test transfer on Etherscan',
+                'https://etherscan.io/tx/0xb18ab131d251f7429c56a2ae2b1b75ce104fe9e83315a0c71ccf2b20267683ac',
+            ],
+            [
+                "The lookalike's transfer on Etherscan",
+                'https://etherscan.io/tx/0x87c6e5d56fea35315ba283de8b6422ad390b6b9d8d399d9b93a9051a3e11bf73',
+            ],
+            ['The loss on Etherscan', 'https://etherscan.io/tx/0x3374abc5a9c766ba709651399b6e6162de97ca986abc23f423a9d893c8f5f570'],
+        ],
+    },
+    {
         slug: 'owner-change-phishing-2025',
         published: '2026-10-25',
         name: 'Owner-change phishing, November 2025',

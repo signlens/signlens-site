@@ -154,7 +154,12 @@ test("every Ethereum card says the engine's words, and its request is the transa
             .replace(/&lt;/g, '<')
             .replace(/&gt;/g, '>')
             .replace(/&amp;/g, '&');
-    const slugs = ['bybit-hash', 'bybit-message', ...(CATEGORIES.find((c) => c.ethereum)?.examples.map((e) => e.slug) ?? [])];
+    const slugs = [
+        'bybit-hash',
+        'bybit-message',
+        'ethereum-poisoned-send',
+        ...(CATEGORIES.find((c) => c.ethereum)?.examples.map((e) => e.slug) ?? []),
+    ];
     assert.ok(slugs.length > 2);
     for (const slug of slugs) {
         const { request, recording } = loadRequest(slug);

@@ -52,11 +52,11 @@ const ETHEREUM: [string, string][] = [
     ['Seaport', 'taking or cancelling an order'],
     [
         'Other swaps',
-        "1inch, KyberSwap, CoW Swap's orders that sell ETH, Transit, Metric, and ParaSwap at the pools of one exchange; on Ethereum also 0x, Curve, Sushi, OpenOcean, Fraxswap, SWFT, xyswap and zRouter",
+        "1inch, 0x, LI.FI, KyberSwap, Sushi, CoW Swap's orders that sell ETH, Transit, Metric, and ParaSwap at the pools of one exchange; on Ethereum also Rango, Curve, OpenOcean, Fraxswap, SWFT, xyswap and zRouter",
     ],
     [
         'Bridges and deposits',
-        "Relay, Across and Circle's USDC transfers; on Ethereum also the bridges of Base, Arbitrum and Robinhood Chain, USDT's own (USDT0 and Legacy Mesh), Celer, Gas.zip, THORChain, MAYAChain, Harbor and Aster",
+        "Relay, Across, LI.FI, Rango, Gas.zip and Circle's USDC transfers; on Ethereum also the bridges of Base, Arbitrum and Robinhood Chain, USDT's own (USDT0 and Legacy Mesh), Celer, THORChain, MAYAChain, Harbor and Aster",
     ],
     [
         'Staking',
